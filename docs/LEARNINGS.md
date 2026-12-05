@@ -10,6 +10,35 @@ Format:
 **Rule.** The thing to do (or not do) next time.
 ```
 
+## Where a lesson goes
+
+The form of this log is the kit's (`claude-kit/practices/docs-and-hygiene.md`, D17a; the `lessons`
+skill): an entry ends with `**Promoted:**` naming where its practice stands; a lesson true of any
+project also goes to the kit; a blind audit moves the `Audited:` line every ten entries.
+
+| the lesson is about                                                                | its home                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| how we work here, and why                                                          | CLAUDE.md ▸ "Working habits" and "How the docs and skills evolve"                                                                                                                                                                          |
+| a step, a command, a ground rule                                                   | CLAUDE.md ▸ "Recipes"; a step of figure research, this repo's `research` skill (`.claude/skills/research/SKILL.md`); a step true of any project, the kit's skill for that job (`ship`, `save`, `tidy`, `orchestrate`, `research-practice`) |
+| a choice between options, with its reasons                                         | an ADR in `docs/decisions/`                                                                                                                                                                                                                |
+| what the product does (a behavior)                                                 | `docs/UX-SPEC.md`, in the same change (non-negotiable 8)                                                                                                                                                                                   |
+| a look, a token, a component or layout pattern                                     | `docs/DESIGN-SYSTEM.md`                                                                                                                                                                                                                    |
+| code structure or a code convention                                                | `docs/ARCHITECTURE.md` ▸ "Conventions"                                                                                                                                                                                                     |
+| a test, a helper, how a thing is tested                                            | `docs/TESTING.md`                                                                                                                                                                                                                          |
+| a unit, an alias, a category                                                       | `docs/UNITS-CATALOG.md`                                                                                                                                                                                                                    |
+| sourcing or deciding a figure or a fact                                            | `docs/RESEARCH.md` and the `research` skill                                                                                                                                                                                                |
+| hosting, domains, analytics, search consoles, and a way into one of their accounts | `docs/DEPLOYMENT.md` (this repo has no "Access" section)                                                                                                                                                                                   |
+| a page's search contract                                                           | `docs/SEO.md`                                                                                                                                                                                                                              |
+| work to do and its order                                                           | `docs/PLAN.md`                                                                                                                                                                                                                             |
+| my notes and what changed for them                                                 | `docs/research/findings-0-first-pass.md` (the findings log), a section per pass; a tidy as "Tidy pass, …"                                                                                                                                  |
+| where things stand                                                                 | CLAUDE.md ▸ "Pick up here"                                                                                                                                                                                                                 |
+| a pitfall of a package, a platform, a tool                                         | `docs/LEARNINGS.md`, promoted to the doc where the rule lives                                                                                                                                                                              |
+| a rule that keeps coming back                                                      | promoted from `docs/LEARNINGS.md` into CLAUDE.md, an ADR, or the doc where the rule lives, linked back                                                                                                                                     |
+| a component added or changed                                                       | its inventory row in `docs/DESIGN-SYSTEM.md`, with the pattern                                                                                                                                                                             |
+| a decision that replaces another                                                   | the new ADR and its index row; the replaced ADR gets a note in its status line                                                                                                                                                             |
+| this machine: a path, a permission, what breaks                                    | the kit's `docs/MACHINES.md`                                                                                                                                                                                                               |
+| true of any project                                                                | the kit: `practices/README.md` ▸ "How a lesson gets in"                                                                                                                                                                                    |
+
 ---
 
 ## Index by topic
@@ -34,31 +63,43 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** First environment check found git 2.55 but no Node, npm, pnpm, or GitHub CLI, and no git identity configured.
 **Rule.** Record the tooling check in the plan's setup checklist. After `winget` installs, restart the terminal and the desktop app's shell so PATH updates take effect.
 
+**Promoted:** `docs/PLAN.md` ▸ "14. Setup checklist" (the installs, by winget); kit `docs/MACHINES.md` ▸ sean-ryzen7 (a shell opened before an install misses its PATH)
+
 ## 2026-10-06 — Reference sites use Copyscape
 
 **What happened.** Both inspiration sites carry Copyscape "do not copy" badges.
 **Rule.** Treat them as coverage research only. Verify factors against NIST and BIPM, not against the sites. Never copy text, code, markup, or unit descriptions. Recorded as ADR 0004.
 **Superseded** (2026-10-15): the sites are references used freely, and every factor is still checked against the standards on our own (ADR 0020).
 
+**Promoted:** `CLAUDE.md` ▸ "Non-negotiables" 1 and `docs/decisions/0020-references-and-our-own-checks.md` (superseded 2026-10-15: the sites are references used freely; every factor is still checked against its standard)
+
 ## 2026-10-06 — Bash tool commands over ~8 KB fail on this machine
 
 **What happened.** Multi-file heredoc writes of 8 KB or more failed with "unexpected EOF while looking for matching quote", pointing at arbitrary lines. Controlled tests showed the same failure for any command of about 8.7 KB, with or without heredocs or quotes, while a 7.3 KB heredoc and small commands containing apostrophes worked. The cause is the command transport on Windows, not the content.
 **Rule.** Write files larger than a few KB with the Write tool. Keep Bash tool commands well under 7 KB and write one file per command.
+
+**Promoted:** kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here" ("Bash tool commands over about 8 KB fail"); a machine fact, no home in this repo
 
 ## 2026-10-06 — pnpm 12 blocks dependency install scripts until approved
 
 **What happened.** `pnpm add` failed with ERR_PNPM_IGNORED_BUILDS for esbuild. The older `onlyBuiltDependencies` key in pnpm-workspace.yaml was ignored; `allowBuilds: { esbuild: true }` worked.
 **Rule.** Approve build scripts per package under `allowBuilds` in pnpm-workspace.yaml with a comment saying why. Never approve everything.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Build and runtime" (install scripts approved by name under `allowBuilds`); kit `practices/testing-gates-and-shipping.md` ▸ "Mechanisms worth copying" (kit: pending)
+
 ## 2026-10-06 — TypeScript 7 drops the JavaScript compiler API
 
 **What happened.** `typescript@7.0.2` (npm `latest`) ships only the native `tsc` plus `unstable/*` APIs; `lib/typescript.js` is gone. typescript-eslint (wants <6.1) and @astrojs/check (wants ^5 || ^6) cannot load it.
 **Rule.** Stay on TypeScript 6.x, the bridge release with identical semantics and a config already clean for 7, until typescript-eslint and @astrojs/check support 7. Then bump one line. Check `pnpm view <tool> peerDependencies.typescript` before upgrading. See ADR 0005.
 
+**Promoted:** `docs/decisions/0005-toolchain-policy.md` ▸ "Decision" 3 (TypeScript 6.x until typescript-eslint and @astrojs/check support 7); kit `practices/testing-gates-and-shipping.md` ▸ "Mechanisms worth copying" (kit: pending)
+
 ## 2026-10-06 — ESLint 10 and the JSX accessibility plugin
 
 **What happened.** eslint-plugin-astro 3.x requires ESLint 10; eslint-plugin-jsx-a11y 6.10.2 declares ESLint ≤ 9. A grep of the plugin found none of the context APIs ESLint 10 removed, and it runs cleanly.
 **Rule.** Keep ESLint 10. The peer override lives in pnpm-workspace.yaml with its reason. Re-check when jsx-a11y publishes a new major, or move to eslint-plugin-jsx-a11y-x if the Astro plugin adopts it.
+
+**Promoted:** `docs/decisions/0005-toolchain-policy.md` ▸ "Decision" 2 and "Consequences" (the jsx-a11y override, its reason in `pnpm-workspace.yaml`); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-06 — Interactions that must work before hydration
 
@@ -71,6 +112,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** `.claude/launch.json` with backslash paths failed ("C:rogram Files"); the launcher re-escapes backslashes. pnpm's global shim is a native `pnpm.exe`, and the app's shell does not have Node on PATH.
 **Rule.** In `.claude/launch.json` (gitignored, machine-specific) use forward slashes and run pnpm through Node explicitly: `C:/Program Files/nodejs/node.exe` with `C:/Users/<you>/AppData/Roaming/npm/node_modules/pnpm/bin/pnpm.mjs dev --host 127.0.0.1 --port 4321`. Screenshots time out while the app window is hidden; verify with page text instead.
+
+**Promoted:** kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here" ("The Claude desktop preview launcher"); the screenshot timeout beside it (kit: pending)
 
 ## 2026-10-06 — Backslash escapes in files written through tool calls
 
@@ -96,11 +139,15 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The first milestone 2 build measured 91.4 KB gzipped against the 90 KB budget. React Aria's press, hover, and focus machinery was bundled for a Button and a chip's remove control. Native `<button>` elements with Tailwind `hover:` and `active:` variants brought the page to 79.1 KB.
 **Rule.** Measure before adopting a component library and again after each milestone (`pnpm bundle`). Native elements first; a library only for a measured need, recorded in an ADR (0006).
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Component rules" (a library only for a measured need, recorded in an ADR); `docs/decisions/0006-smart-input-combobox.md`
+
 ## 2026-10-06 — Typing before hydration is lost on a server-rendered island
 
 **What happened.** Browser tests typed into the converter before React attached; the controlled inputs reset to empty when hydration finished. The island now marks itself with `data-hydrated` through a `useSyncExternalStore` hook, and tests wait for it.
 **Rule.** Any island that takes typed input needs a ready mark for tests, and an inline listener that captures early keystrokes for users (built 2026-10-08, docs/UX-SPEC.md §13). `useSyncExternalStore` with a server snapshot of `false` is the effect-free way to know you are on the client.
 **Since then.** On Preact, compat's `useSyncExternalStore` ignores the server snapshot, so `useIsHydrated` is a store that turns true when first subscribed (ADR 0007, and "preact/compat's useSyncExternalStore has no server snapshot" below).
+
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (`ready(page)` after every `goto`, before typing); `docs/UX-SPEC.md` ▸ "13. Edge cases" (typing before the code loads is kept); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
 
 ## 2026-10-06 — A browser test found a real handoff bug
 
@@ -133,6 +180,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Both smart inputs told the converter which category they were browsing through one `onBrowse(category)` callback. When one box's scope changed while it was closed, its effect reported `null` after the other box had reported its category, and the global label blanked. A browser test caught it; the reducer tests could not.
 **Rule.** When several children report state to a parent, key the report by child (`onBrowse(boxId, value)`) and derive the combined value in the parent. Never let a child's "nothing" overwrite a sibling's "something".
 **Superseded in part (2026-10-06).** `onBrowse` is gone, and so, later, the Back row and two boxes (ADR 0013). The general rule stands.
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (reports keyed by child); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-06 — Rounded shells need overflow-hidden
 
@@ -182,11 +231,15 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Sean felt the field was cramped and slightly misaligned but could not say why. Measuring the boxes in the browser showed the 44 px chip and copy button sat 4 px from the top and bottom of a 52 px row but 12 px from the right edge, and the swap button had a 1 px edge beside 2 px fields. A 64 px field gives the chip and button the same 8 px on three sides, and corners that nest (`rounded-nested`, the field's radius minus border and inset) stop the inner curves looking swollen.
 **Rule.** When something "looks off", measure before restyling: read `getBoundingClientRect` for every edge and compare the insets. Keep an inner element's inset equal on the sides it shares with its container, give nested corners the outer radius minus the inset, and give every bordered control the same edge weight.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Corners" (concentric nested corners), "Fields" (Row: the chip 8 px from top, bottom, and right) and "Edges and borders" (2 px is a control's edge); `CLAUDE.md` ▸ "Working habits" (Measure, never count)
+
 ## 2026-10-06 — A header outside a scrolling list drifts by the scrollbar's width
 
 **What happened.** The category name on the list's Back row sat 10 px right of the symbol column below it, because the list's scrollbar narrowed the rows but not the header above the scroll container. Moving the Back row inside the list, as its first option pinned with `sticky top-0`, made both share one content box, and it also made the arrow keys able to reach it: `aria-activedescendant` must point inside the listbox the combobox controls, so a Back button outside the list could never be the active row.
 **Rule.** Anything that must align with scrolling rows lives inside the same scroll container. Use `scroll-padding-top` on the list so a row scrolled into view is not hidden under the pinned one.
 **Since then.** The list and its Back row are gone (ADR 0012); the rule stands for any pinned row.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (a row lined up with scrolling rows lives in their scroll container)
 
 ## 2026-10-06 — Chrome makes a scrolling list a Tab stop
 
@@ -198,6 +251,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** A component was rewritten with a block that used a new constant, and the constant was added by a second command a moment later. Vite transformed the file between the two writes and kept serving that version: "backRow is not defined" crashed the island in the browser pane and in the next Playwright run, although the file on disk was correct and every static check passed.
 **Rule.** Make each file change in one write. If a page or the browser suite fails in a way the source cannot explain, read the browser console, then restart the dev server before touching code (see the earlier entry on stale modules).
+
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (a file changed in one write; a dev server restarted before code is touched); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
 
 ## 2026-10-06 — jsx-a11y cannot see attributes passed through a spread
 
@@ -229,6 +284,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Sean wanted the shortcuts map to appear on hover. WCAG 1.4.13 asks that content shown on hover or focus can be dismissed without moving the pointer, can be hovered itself without disappearing, and stays until the user leaves or dismisses it. A tooltip-style "show while hovered" fails the first two, and hover alone leaves keyboard and touch users out.
 **Rule.** Hover opens a peek after a short pause and closes it shortly after the pointer leaves the whole shell (trigger and panel are one element, so moving onto the panel keeps it). A click pins it, Escape always closes it, and touch never peeks because a tap is a click. Delegate with `pointerover` and `pointerout` and compare `relatedTarget`, because `pointerenter` does not bubble and the inline script runs before the elements exist.
 **Retired** 2026-10-15: the shortcuts map opens on a click only (Sean), so nothing on the page shows content on hover now. The rule stands for any hover content added later.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "States" (content shown on hover, WCAG 1.4.13; retired 2026-10-15 for the shortcuts map, kept for any hover content added later); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-06 — A focus-within edge lingers on a ghost trigger
 
@@ -302,6 +359,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** CI warned that checkout, setup-node, and pnpm/action-setup v4 target Node 20. That is each action's own runtime (`runs.using` in its `action.yml`), separate from the Node 24 our code runs on. The current majors (checkout 7, setup-node 7, upload-artifact 7, pnpm/action-setup 6) run on Node 24 with our inputs unchanged. But pnpm/action-setup's `v6` tag still points at 6.0.10, and pnpm 12 support only arrived in 6.1.0 (pnpm/action-setup#289, open).
 **Rule.** Before bumping an action, resolve its major tag to a release (`gh api repos/<owner>/<repo>/git/refs/tags/v6`) and read the notes up to the newest. When the tag lags, pin the exact release with the reason in the workflow (6.1.0 is an immutable release, so that tag cannot move), and go back to the major tag at a milestone review once it catches up. Weigh `pnpm/setup` then too: the successor for pnpm 11 and later, it also installs Node, so it would replace two steps.
 
+**Promoted:** `docs/TESTING.md` ▸ "CI" (a major tag resolved before a bump; a lagging tag pinned with its reason); kit `practices/testing-gates-and-shipping.md` ▸ "CI" (kit: pending)
+
 ## 2026-10-06 — CI runs on a named Ubuntu image
 
 **What happened.** `ubuntu-latest` moves from Ubuntu 24.04 to 26.04 between October 19 and November 19, 2026 (actions/runner-images#14748), so during the rollout one commit could run on either image. Playwright supports 26.04 from 1.61, including the system packages `--with-deps` installs; the lockfile has 1.63.
@@ -344,6 +403,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** An edit script used `text.replace(old, newText)` where `newText` held the regex `'[eE][+−-]$'`. JavaScript reads `$'` in a replacement string as "the rest of the original text", so the second half of the file was pasted in again.
 **Rule.** In scripts that edit files, pass a function as the replacement (`text.replace(old, () => newText)`) or use `split(old).join(newText)`, which take the text literally. The repository's edit helper already does.
 
+**Promoted:** nothing in this repo: a pitfall of any edit script; kit `practices/testing-gates-and-shipping.md` ▸ "Mechanisms worth copying" (kit: pending)
+
 ## 2026-10-06 — One undo history for everything the user does in the converter
 
 **What happened.** The calculator first kept its own entry in component state. Undo after sending its number then had two candidates, the send in the converter's history and the last key in the calculator's, and either choice surprised in some order of events.
@@ -361,6 +422,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** `pnpm build` twice produced no `dist/index.html` after a command had left the shell's working directory inside `apps/web/dist/_astro`. Windows will not delete a folder that is a process's working directory, so the build could not clear its output.
 **Rule.** Inspect build output with paths from the repository root (`ls apps/web/dist/_astro`), not by changing into it.
+
+**Promoted:** nothing in this repo: a Windows fact; kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here" (kit: pending)
 
 ## 2026-10-06 — Taking a layer out of flow collapses its box
 
@@ -397,10 +460,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** `@astrojs/preact` 6.0.6 came out the day of the switch; installing it made pnpm add a release-age exception to `pnpm-workspace.yaml`.
 **Rule.** Take the newest release old enough to pass the policy (6.0.5 here) rather than adding an exception, unless the newer one fixes something we need.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Build and runtime" (no release-age exception); kit `practices/testing-gates-and-shipping.md` ▸ "Mechanisms worth copying" (kit: pending)
+
 ## 2026-10-06 — Measure a framework switch on a branch before deciding it
 
 **What happened.** The case for Preact had been an estimate ("about 30 KB back"). A spike in a separate worktree measured 55.3 KB back, a faster time to interactive, and the four compat differences above, with the full suite green, before the owner chose.
 **Rule.** For a change of foundation, run the spike on its own branch and worktree (its own dev server port), and bring the owner measured numbers and the list of source changes it took.
+
+**Promoted:** kit `practices/testing-gates-and-shipping.md` ▸ "Branches and worktrees" (kit: pending); `docs/decisions/0007-preact-compat.md` ▸ "Context" is the worked example
 
 ## 2026-10-06 — Fit moving text instead of clipping it
 
@@ -419,10 +486,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Fitting a phrase leaves its final text in the line, and the first flip came a frame later, so the finished phrase flashed before its own change began.
 **Rule.** After measuring with the real text, write the first animation frame in the same task, before the browser paints.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" (the first frame written in the measuring task)
+
 ## 2026-10-06 — Closed details are not laid out; buttons center their text
 
 **What happened.** Measuring phrases inside a closed `<details>` returned zero widths, so everything "fit"; and the lab's cells, being buttons, centered two-line phrases that the header sets flush left.
 **Rule.** Measure only what is rendered: show or hide a measured group with state, not `<details>`. Give a measured line its own `text-left`, so the container it sits in cannot change it.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" (only what is rendered is measured); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-06 — A background tab pauses requestAnimationFrame
 
@@ -446,6 +517,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** Checking the calculator in the browser pane, the computer tool's `type` action left the display unchanged: it inserts text, which a focused button ignores, so no keydown reached the calculator's listener. `key` sent real presses but "shift+6" arrived as "6", not "^". Five keydown events dispatched in one script also all read the entry from before the first, since Preact renders between tasks, not between events of one task.
 **Rule.** Drive key handlers in the pane with `key` actions (or on-screen buttons for shifted symbols), and in scripts one task per key. Playwright's `keyboard.type` sends real key events and is the reference.
+
+**Promoted:** nothing in this repo: a fact of the preview pane's tools; kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
 
 ## 2026-10-06 — Size a control to the widest of its labels with a stacked grid
 
@@ -482,20 +555,28 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Setting up hosting, Vercel's documentation showed it maps a `lockfileVersion: 9.0` lockfile to pnpm 9 or 10 and offers no newer pnpm on its own, while this repository pins pnpm 12.9.1, whose settings (`allowBuilds`) pnpm 10 does not read.
 **Rule.** Turn on Corepack in the Vercel project (`ENABLE_EXPERIMENTAL_COREPACK=1`) so the root `packageManager` field decides, and keep what the Astro preset does not cover in `apps/web/vercel.json` rather than the dashboard. After bumping pnpm, check the version in the next build log (docs/DEPLOYMENT.md).
 
+**Promoted:** `docs/DEPLOYMENT.md` ▸ "How it works" (pnpm through Corepack) and "The Vercel project" step 3 (`ENABLE_EXPERIMENTAL_COREPACK`); kit `practices/testing-gates-and-shipping.md` ▸ "Deploys" (kit: pending)
+
 ## 2026-10-07 — A page kept out of search names no canonical address
 
 **What happened.** The first launch build gave the not-found page a canonical link to `/404/`, though it answers every unknown address, and gave the `/dev` pages both `noindex` and a canonical link, which tell search engines opposite things.
 **Rule.** One prop decides both: `Base`'s `noindex` writes the robots tag in place of the canonical link. A browser test checks the converter page names its canonical address and the dev pages name none.
+
+**Promoted:** `docs/SEO.md` ▸ "1. The contract" (a page left out of the sitemap is `noindex` and names no canonical address); kit `practices/frontend-and-design-system.md` ▸ "SEO" (kit: pending)
 
 ## 2026-10-07 — Tab leaving the page for the browser is correct
 
 **What happened.** Sean noticed that Tab and Shift+Tab, past the first or last control, move focus into Chrome's own controls (the tabs, the address bar, Ask Gemini) and asked whether focus should stay in the app.
 **Rule.** Never hold focus inside a page: that is a keyboard trap (WCAG 2.1.2), and keyboard users need the Tab cycle to reach the address bar and other tabs. Only a modal dialog holds focus, and only while it is open. Within the page, order the DOM so Tab reaches what matters first, as the boxes do (docs/UX-SPEC.md §8).
 
+**Promoted:** `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" (Tab leaves the page; only a modal holds focus); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+
 ## 2026-10-07 — Move focus to another field after the commit renders
 
 **What happened.** Enter that commits a unit now moves the caret to the other box. Focusing it inside the key handler would run its focus handler with the props from before the commit: a box that just got its category would highlight the row the unscoped list had there, the Back row, instead of the best match.
 **Rule.** When an action moves focus to a component its own state change affects, record the request in state and move focus in a layout effect once the commit has rendered, still before the next key (the converter's `entered`). A browser test checks the other box opens with its best match highlighted.
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" ("Moving focus to a field another render creates waits for that render the same way"); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-07 — Vercel hides plain GitHub checks behind "Show All Checks"
 
@@ -522,6 +603,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** In a custom hook, do the DOM work in a module-level function and pass it the ref object itself (`fitField(name, texts)`), reading `.current` there. The hook body then neither changes an argument nor depends on a `.current`.
 **See also** "A memoized callback that reads only a ref's current loses its memoization".
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (a ref handed whole to a module-level function); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+
 ## 2026-10-07 — A column spanning two rows stretches the first
 
 **What happened.** The table layout's calculator spans the rows of the box and the table. With both rows `auto`, a calculator taller than the two together would spread its extra height over both, opening a gap between the box and the table.
@@ -532,6 +615,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** The table layout opens its list once a unit is being typed. Keying that off the parser's `query` would have flashed the list open on the way to a number: `parse` reads `-` and `.` as queries before a digit follows, `1e` and `1e-` as the number 1 with the query `e` or `e-` before the exponent's digits, and `2(3` as 2 with the query `(3`.
 **Rule.** Behavior that should follow "a unit is being typed" checks the query for a character numbers and sums are not written with (a letter or a symbol), and treats a lone `e`, `E`, `e-`, or `e+` right after a number as an exponent on its way (`typingUnit`, now in the converter's `state.ts`). A browser test types each of these and checks the list stays closed.
+
+**Promoted:** `docs/UX-SPEC.md` ▸ "3. Listing units" (The matches: typing reaches a unit only at a letter or symbol, never a sign, a decimal mark, an operator, or an exponent on its way)
 
 ## 2026-10-07 — A layout test tuned to one machine's font failed on CI's
 
@@ -545,11 +630,15 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Render islands with `client:load`, as the other labs do, so their classes reach the page's CSS. When a new file's classes are still missing in a long-running dev server, saving `src/styles/global.css`, with no change, makes Tailwind rescan; restarting the server does too.
 **Came back (2026-10-08).** New layout classes in an existing island (`grid-rows-subgrid`, `md:*:row-span-3`) were missing from the long-running dev server's page CSS, and the open calculator's keys spilled past its card in the owner's tab while a fresh headless load looked right. Re-saving `src/styles/global.css` unchanged made Tailwind rescan. **Promoted** to CLAUDE.md, "Commands".
 
+**Promoted:** `CLAUDE.md` ▸ "Commands" (re-save `src/styles/global.css` to make Tailwind rescan); `docs/ARCHITECTURE.md` ▸ "Islands and the inline script" (`client:load`, never `client:only`)
+
 ## 2026-10-07 — A menu that closes on blur shuts before a pick lands
 
 **What happened.** The selection lab's category menu closes when focus leaves it, and applies a pointer's pick on release. Picking did nothing: pressing an option's label moved focus off the focused radio (a label takes no focus), the menu closed on that blur, and the release landed on a menu already gone.
 **Rule.** In a menu that closes when focus leaves, keep focus put when a choice is pressed (`preventDefault` on `mousedown` inside the panel), as the smart input's list does for its rows. Apply the pick on release, not on click, where radios are involved: the arrow keys check radios with a click of their own.
 **See also** "A panel that closes on blur closes when its focused control disables or leaves".
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (a shell never closes on a bare blur; a press on a choice keeps focus put); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-07 — A test that reads a duration's text fails against the build
 
@@ -557,16 +646,22 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** A test of a CSS value checks what it means (a zero duration, `/^0m?s$/`), not how one tool happens to write it. The suite should pass against a built site too, since that is what ships.
 **See also** "The build writes 400ms as .4s".
 
+**Promoted:** `docs/TIDY-CHECKLIST.md` ▸ "Tests" (assert what a value means, `/^0m?s$/`); `CLAUDE.md` ▸ "Working habits" (Verify on the built site); `docs/TESTING.md` ▸ "End to end" (`smoke.spec.ts`: `0ms` in dev, `0s` once minified)
+
 ## 2026-10-07 — getByRole's name matches part of a name
 
 **What happened.** The table layout's tests found its box with `getByRole('combobox', { name: 'Value' })`. Before hydration the page carries both layouts, and in the two-box layout the locator matched "First value" and "Second value" too: Playwright matches an accessible name as a case-insensitive substring unless told otherwise.
 **Rule.** When one name is contained in another on the same page ("Value" in "First value"), pass `exact: true`, or scope the locator to a container.
 **Came back (2026-10-08).** Four selectors for the calculator icon, "Calculator", also matched its own close button, "Close calculator", and worked only because the calculator was closed whenever they ran. The third tidy pass made them exact. **Promoted** to docs/TESTING.md, "End to end".
 
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (a locator named `exact: true` where one name holds another, or scoped to a container); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
+
 ## 2026-10-07 — A radio group with nothing checked focuses the first without checking it
 
 **What happened.** The category menu, opened before any category was chosen, moved focus onto its first radio, as the theme menu does; but with nothing checked, Enter read the checked radio, found none, and closed without choosing Length, the choice visibly in focus. In a radio group with nothing checked, focus lands on a radio without checking it, and the first arrow press checks the next one.
 **Rule.** A menu of radios that chooses on Enter takes the radio Enter was pressed on (`event.target`), not `:checked`, which is the same radio once anything is checked and the right one before.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (a menu of radios: arrows preview only what costs nothing; Enter takes `event.target`); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-07 — A cursor kept across a change it did not make lands on a stale row
 
@@ -574,10 +669,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Tie a cursor to the view it was set in (here a key for the start, the matches, or one category's units) and treat it as resting whenever the view has changed. Code that moves the view on purpose and wants the cursor somewhere (choosing a category puts it on the first unit) sets the cursor with the view it is about to show.
 **Since then.** The same day, choosing a category came to highlight no unit (Sean), so nothing sets a cursor for a view about to show; the cursor rests after every change of view.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "The converter" (`TableLayout.tsx`: the cursor tied to the view it was set in); `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" (the cursor rests after Enter, a click, or typing)
+
 ## 2026-10-07 — Arrow keys through radios that apply would each be an undo step
 
 **What happened.** The selection lab's category menu applied a category on every radio change, copying the theme menu, whose arrows preview themes. In the converter, choosing a category takes the unit out of the box and is an undoable step, so arrowing past three categories would have lost the unit and left three steps to undo.
 **Rule.** Previewing on change suits choices that cost nothing to try (themes). A choice that changes the user's work moves without applying, and applies on Enter or a click; Escape then closes without changing anything.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the bullet added with "A radio group with nothing checked"); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-07 — A page-wide key must yield to what the key already did
 
@@ -585,20 +684,28 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** A listener that acts on a key from anywhere checks `event.defaultPrevented` first, and every handler that consumes the key, the inline script's included, calls `preventDefault()`, so one press does one thing. Document listeners run in the order they were added: the inline script's before any island's.
 **See also** "A popover's Escape on a toolbar control needs the capture phase".
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (one press does one thing: `defaultPrevented` checked, `preventDefault()` called); kit `practices/frontend-and-design-system.md` ▸ 55 ("Escape peels one layer")
+
 ## 2026-10-07 — A control that reads a stand-in for its value is right only some of the time
 
 **What happened.** The category menu took its value from the table's view, and the matches' view carried no category, so while a unit was typed the menu fell back on the box's unit. With a unit in the box that named the same category; with a category chosen and no unit, the menu read "Choose a category" while the table still ranked that category's matches first. The second tidy pass found it by trying both states.
 **Rule.** Every view a control reads carries the state the control names (the units and the matches both carry the category the converter is in; the start, by definition, has none), so no consumer rebuilds it from a stand-in that agrees only some of the time. A control's test covers each state that reaches it: here, with and without a unit in the box.
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (every view carries the state its controls name); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-08 — An inline script can keep an attribute on an island's element
 
 **What happened.** The page's toolbars keep their roving tabindex from the inline script in `Base.astro`, on buttons the converter island renders too. Preact's hydration diffs only event handlers against the server's markup, and later renders touch only the props they name, so the tabindex the script sets survives both.
 **Rule.** An inline script may own an attribute on an island's element only while the island never passes that attribute as a prop; a prop's value would come back on the next render. An element the island draws after hydration (Copy URL, in the header's slot) starts without it, so the script settles every toolbar again whenever it acts (on Tab, and on focus).
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Islands and the inline script" (an attribute the script owns is never a prop)
+
 ## 2026-10-08 — A focus rule written against a wrapper breaks when the wrapper gains parts
 
 **What happened.** The table's cursor rested again when focus left `TableLayout`'s root, which then held only the menu, the box, and the table. When the toolbar moved into the same root, clicking the calculator icon no longer left it, and the cursor stayed lit while focus was on the toolbar. A browser test caught it.
 **Rule.** Write a focus rule against the parts it is about (the box and its table: `fieldRef`, `placeRef`), not against whichever wrapper holds them today.
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (a focus rule written against its parts)
 
 ## 2026-10-08 — Line a column's parts up with the rows beside it: subgrid, and a row for the long side
 
@@ -607,30 +714,42 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **Since then.** The calculator's subgrid retired on 2026-10-15, when side panels opened level with the box (docs/DESIGN-SYSTEM.md, "Side panels"); the rule stands for any column that must line up with another's rows.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("A column beside the rows": the tracks handed on by subgrids, a tall item on a `1fr` track of its own); the calculator's subgrid retired 2026-10-15
+
 ## 2026-10-08 — A tap's click lands on what it uncovered
 
 **What happened.** The category menu chose on `pointerup` and closed. On a touch screen the browser sends its mouse events and click after `touchend`, at the tap's place, so they landed on the box the closed menu had covered, focused it, and brought the keyboard up. A trace of the events in a phone-emulating browser showed it. A mouse click was not affected: its click goes to what the press and the release share.
 **Rule.** A control that closes or moves on `pointerdown` or `pointerup` ends a tap with `preventDefault()` on `touchend`, in a handler on the element itself, which stays in the page while hidden (a listener the closing render removes is gone before `touchend` arrives); or it acts on `click`.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Focus" ("A tap never moves focus into a text field": `preventDefault()` on `touchend`); `docs/decisions/0015-touch-keyboard.md`; kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-08 — A memoized callback that reads only a ref's current loses its memoization
 
 **What happened.** A new fitting hook's `useCallback` read `grid.current` and listed `[grid, columns]`. The React Compiler's lint (`react-hooks/preserve-manual-memoization`) failed `pnpm check`: it inferred `grid.current` as the dependency, which is not `grid`. The other fitting hooks hand the ref itself to their measuring function and were never flagged.
 **Rule.** In a memoized callback, pass the ref to the function that reads it (`fitColumns(grid, columns)`) rather than reading `.current` in the callback, so what the compiler infers matches the dependencies listed.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (the bullet added with "The compiler lint and refs passed into a custom hook"); kit as there (kit: pending)
+
 ## 2026-10-08 — Text typed into a server-rendered field survives hydration, until the next render
 
 **What happened.** Keys typed into the converter's box before its island loaded went into the server's plain field and were then lost. Preact's hydration leaves the field's value alone, but the island's state starts empty, so the first render after it (the URL's restore, or any key) set the field back to that empty text.
 **Rule.** An island whose field may hold text before it loads reads the field in a layout effect at hydration and adopts it into its state, before anything renders again. Keys typed with nothing focused can be kept the same way: an inline script moves focus into the field on the first one, so the field receives the key.
+
+**Promoted:** `docs/UX-SPEC.md` ▸ "13. Edge cases" (the island adopts the field's text as it loads); `docs/ARCHITECTURE.md` ▸ "The converter" (`useConverter.ts`: keeping text typed before hydration); kit as "Typing before hydration is lost on a server-rendered island" (kit: pending)
 
 ## 2026-10-08 — A symbol made only of a mark folds to nothing
 
 **What happened.** The angle's degree has the symbol `°`. Search folded every degree sign away, so `°F` would match `F`, which left the degree's symbol an empty key: the registry test refused it, and `45°` could not find the degree.
 **Rule.** A fold that drops a mark drops it only where it belongs to something else: the degree sign before a letter (`°F`, `° C`), kept alone. Where a mark should also be findable (a typed `°` starting `°C`), index a second form of the key that keeps it (`compactKeyWithDegree`) rather than bending the fold. Highlighting folds one character at a time, so a rule that looks at a neighbor is handled there by pulling the mark into a match that starts after it (`degreeBeforeLetter`), or the marked letters drift. Before adding a symbol that is all punctuation (`′`, `″`) or a letter with a mark, check what `compactKey` makes of it: `Å` folds to `a`, which would make the ångström the exact match for a lone `a`, so it waits.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "packages/core" (`normalize.ts`: the degree sign folded only before a letter, `compactKeyWithDegree`); `docs/UNITS-CATALOG.md` ▸ "6. Adding a category or unit" (check what `compactKey` makes of a mark)
+
 ## 2026-10-08 — A browser test that counts registry data reads the count from core
 
 **What happened.** Adding categories and units broke browser tests that had the counts written in: eight tiles, nine volume rows, five speed rows, the start's two rows of tiles, and walks that pressed ↓ a set number of times to reach the last row. Each was right when written and wrong the moment the catalog grew.
 **Rule.** A test that counts what the registry holds imports it from `@bigsmall/core` (`categories.length`, `unitsIn('volume').length`) and derives the rest from it (rows of tiles, steps to the last row). It still names the units it checks by id, so a reordering fails loudly where it should.
+
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (counts read from `@bigsmall/core`); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
 
 ## 2026-10-10 — Dim text with the muted ink, never with opacity
 
@@ -644,66 +763,92 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Text beside text aligns on the baseline: wrap the word and its count in one `flex items-baseline` (or keep them in one inline run), and centre only the icon against that group. The real matches list's category headers already do it this way.
 **Since then** (2026-10-19): the pair is a recipe, `LABEL_WITH_COUNT`, after Units' reset and the category menu's choices, built later, had centred theirs (Sean: the count "appears to be superscript" in some themes); a test reads the pair with the count shrunk to 8 px, since at one size and zoom two fonts' metrics can agree by chance, as Hardhat's did at 100 %.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Recipes" (`LABEL_WITH_COUNT`) and "Settings" (a word and its count share a baseline); `docs/TESTING.md` ▸ "End to end" (`settings.spec.ts`, `countOffBaseline`); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log"
+
 ## 2026-10-10 — Snap a scaled value before rounding it up or down
 
 **What happened.** Rounding 0.29 down to two places gave 0.28: 0.29 × 100 is 28.999999999999996 in binary, and `Math.floor` took it at its word. Converted values carry the same noise (a result that should be 2.5 can arrive as 2.4999999999999996), so an eighth could round down a step too.
 **Rule.** Before `Math.ceil` or `Math.floor` on a scaled value, snap it to 12 significant digits (`Number(x.toPrecision(12))`), which keeps every digit a converter shows and drops the float noise. Rounding to the nearest is unaffected, but goes through the same snap so the three agree.
 **Correction** (2026-10-18). Twelve digits were too few: a value from 1e10 at two places has more once scaled, and the snap threw its real digits away (1 light-year in km wrote 9,460,730,472,580.00 for .80; 1 parsec in km 30,856,775,814,900.00 for ,913.67), found answering Sean's question on rounding past 1e15. The scaled value is now rounded as it is, and only a difference within four of the double's steps (`ulpOf`) from the nearest 15-digit decimal is taken as that decimal: the noise cases (0.29, 1.005, 2.675, a converted 65,181,600) are still caught, and the digits stay.
 
+**Promoted:** `docs/UX-SPEC.md` ▸ "7. Conversion and display" (float noise never rounds a value down a step; only a difference within a few of the double's steps from a 15-digit decimal is forgiven); `docs/TESTING.md` ▸ "Settings and rounding"; kit `practices/backend-and-data.md` ▸ "Rules carried from the lessons log" (kit: pending)
+
 ## 2026-10-10 — The label lint cannot see a control passed through a prop
 
 **What happened.** A row's checkbox, handed to the cells component as a prop so it could lead the value's cell, failed `jsx-a11y/label-has-associated-control`: the rule reads the label's children as written, and the input was not among them.
 **Rule.** When the control sits inside a label but is rendered by a child component, tie them with `htmlFor` and the control's `id` (from `useId`, plus a row key), which the rule and every browser accept.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Component rules" (a control rendered by a child is tied to its label by `htmlFor`)
 
 ## 2026-10-10 — A panel that closes on blur closes when its focused control disables or leaves
 
 **What happened.** The settings lab's panel closed when focus left it (`onBlur`, no related target inside). A reset turned itself off once it had nothing left to do, and Reset settings from Fractions removed the fraction steps; either way the focused control lost focus to the page, the blur came with no related target, and the panel closed in the middle of the very action whose result it should have shown.
 **Rule.** A popover closes on Escape, a press outside it (`pointerdown` on the document), and focus moving to something outside it (`focusin` on the document), attached in a layout effect so they are there before the next press; never on a bare blur. A control that turns itself off while focused takes `aria-disabled` (the Button's documented way to stay a stop) and does nothing when pressed, rather than `disabled`, which drops focus.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the bullet added with "A menu that closes on blur shuts before a pick lands") and "States" (`aria-disabled` where a control must keep its stop, a reset among them); kit as there (kit: pending)
+
 ## 2026-10-10 — A subgrid's padding counts toward its parent's edge columns
 
 **What happened.** The settings lab sized its table's columns with a sizer row (every value, shown or hidden, in one invisible subgrid row) so a preset would never move them. The values still moved 8 px when a long one showed: each row is a subgrid with `px-2`, and a subgrid's padding is added to the parent's first and last tracks, so a shown row asked for 8 px more than the unpadded sizer had measured.
 **Rule.** A sizer row in a subgrid table takes the same side padding (and border) as the rows it stands for, so it measures what they would.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (Sections: the sizer row takes the rows' `px-2`)
 
 ## 2026-10-10 — A wrapper made a grid item needs `min-w-0` again
 
 **What happened.** Wrapping the lab's converter in a `max-w-xl` div made the wrapper the page grid's item instead of the converter, whose root carried `min-w-0`. The wrapper took its content's natural width, about 515 px, and the page scrolled sideways on a phone.
 **Rule.** Whatever is a grid or flex item directly takes `min-w-0` when its content can be wider than the track (a table with columns that give way); moving that item into a wrapper moves the `min-w-0` with it.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" (`min-w-0` on whatever is directly the grid item); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+
 ## 2026-10-10 — An animation that reveals rests revealed
 
 **What happened.** A check meant to draw itself in would have started hidden (a stroke offset its full length) and animated to drawn. This site's reduced-motion rule stops every animation outright (`animation: none !important`), so under it the check would have stayed hidden, the confirmation lost.
 **Rule.** Animate from the hidden state to the resting one (`@keyframes … { from { … } }`, the rule's own style the finished look), never the other way, so stopping the animation leaves what it was revealing. `check-draw` in `global.css` does so.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A check that draws itself in": it rests drawn and animates from hidden); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
 
 ## 2026-10-11 — A listbox holds options and groups, never a button
 
 **What happened.** The matches offered hidden units with a line and a Show them button inside the listbox, between the groups. A listbox may hold only options and groups of options; a focusable control inside one breaks the combobox pattern and axe's required-children rule.
 **Rule.** A control that acts on a list sits outside it, in the card beside the listbox (the matches' line under it); what it adds to the list goes in as options (the revealed hidden units, a group named Hidden), so the field's cursor reaches them as it reaches the rest.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (a listbox holds options and groups; a control acting on it sits outside); kit `practices/frontend-and-design-system.md` ▸ 54 ("A composite control follows its WAI-ARIA pattern")
+
 ## 2026-10-11 — A popover's Escape on a toolbar control needs the capture phase
 
 **What happened.** Escape on the Settings icon was meant to close its panel and keep focus there. The page's toolbar controller (layouts/Base.astro), registered first, answered Escape on any tool by moving focus to the box, and the panel then closed only because focus had left it.
 **Rule.** A popover opened from a toolbar control listens for Escape in the capture phase on the document and marks it handled (`preventDefault`); the toolbar controller skips handled keys, so the open popover closes first, as an open header menu does, and the next Escape goes back to the box.
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (the bullet added with "A page-wide key must yield to what the key already did"); kit `practices/frontend-and-design-system.md` ▸ 55
 
 ## 2026-10-11 — Waiting on animations: a cancelled one has settled
 
 **What happened.** The browser tests' `settled` helper waited on every animation's `finished` promise before running axe. A transition cancelled on the way (a list redrawn under it) rejects that promise with an AbortError, which failed a test with nothing wrong on the page.
 **Rule.** Wait on `animation.finished.catch(() => undefined)`: a cancelled animation is as settled as a finished one.
 
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (a cancelled animation counts as settled); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
+
 ## 2026-10-14 — Decimal points line up in two columns, not with padding
 
 **What happened.** The plan for lining the table's values up on the decimal point was invisible trailing zeros after each value, as many as it lacked of the most decimals in the column. That works only while everything after the point is a digit: tabular digits share one width, but a value in exponent form ("1.23457E23", which a row writes past 1e15 or with No limit) has a letter and a sign after its point, and no count of zeros matches their width.
 **Rule.** Split each decimal at its decimal mark (at the exponent marker without one) into two subgrid columns, the whole part right-aligned and the rest left-aligned; the grid lines them up whatever the characters. Draw the parts `aria-hidden` with the whole value in an `sr-only` copy, so screen readers never hear "473, point 18". A sizer row measuring the columns places its overlapping cells with `row-start-1`, or auto-placement stacks them in extra rows.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Values line up on the decimal point": two subgrid columns, the parts `aria-hidden` with an `sr-only` copy, every cell naming its place)
 
 ## 2026-10-14 — A sticky bar with rounded corners shows what scrolls under it
 
 **What happened.** Edit's foot was made sticky at the screen's bottom edge, first stretched over the card's bottom padding with rounded corners to sit inside the card's own. Stuck, those corners let the rows scrolling under it show through (the box's row in its accent fill, clearly).
 **Rule.** A bar that sticks over scrolling content is square and opaque edge to edge across what it covers: keep it inside the card's padding, as wide as the rows, rather than reaching for the card's rounded edge.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (Sections: Edit's foot sticks as wide as the rows it covers, with no corners of its own)
+
 ## 2026-10-15 — A view transition takes no clicks
 
 **What happened.** The settings lab's glide, a unit checked in Hidden travelling to its row, ran as a same-document view transition (`document.startViewTransition`). In the converter, a second unit checked straight after the first never showed: while a view transition runs, Chrome hit-tests every press to the document element, and `::view-transition { pointer-events: none }`, the usual advice, did not change it. A browser test clicking during the 400 ms also made Playwright scroll the page as it retried.
 **Rule.** For motion inside a page someone keeps working in, move the real elements (measure, render the change at once, animate each from where it was with the Web Animations API, the FLIP technique; `features/converter/glide.ts`), so it stays interactive throughout. Keep view transitions for changes that replace the view, where a moment without input costs nothing.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A unit moving between shown and hidden glides and flashes": it moves the rows themselves, so the page takes clicks throughout)
 
 ## 2026-10-15 — Safari scrolls to the top as a list is swapped
 
@@ -718,6 +863,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Travel uses an even curve (`--motion-glide`); a decelerating one suits things appearing in place. Check motion by pausing animations at a few moments (`animation.pause(); animation.currentTime = t`) and looking, not by counting them. Measure positions on the page (adding the scroll offsets), or a page that scrolls as content changes slides everything by the scroll.
 **Correction (the same day).** The curve was a real flaw but not why Sean saw no glide: on the live site every animation lasted under a millisecond (next entry). Frozen frames were taken on the dev server, and pausing an animation hides how long it runs.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Semantic tokens" (`--motion-glide`, the even curve for travel) and ▸ "Motion" (the glide measured on the page, never the screen); `docs/TESTING.md` ▸ "End to end" (`recordAnimations`; motion checked by state, animations held still)
+
 ## 2026-10-15 — The build writes 400ms as .4s
 
 **What happened.** The glide and the flash read their lengths from the theme (`--motion-slow`, `--highlight-fade`) with `parseFloat`, which drops the unit. The themes say `400ms`, so on the dev server it worked; the build's CSS minifier rewrites times in their shortest form, `.4s` and `1.2s`, so on the live site the glide ran for 0.4 ms and the flash for 1.2 ms: each started and was gone the next frame. Sean saw it on a phone and a desktop, two rounds running; frozen frames on the dev server looked right. A probe that sampled every frame after a real click, on the built site, found it at once (the animations' count fell to 0 a frame after they began).
@@ -729,11 +876,15 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** With the glide finally running on the live site, Sean saw sections ghost: a section switched off faded out where it was over the whole 400 ms while the next section slid up through it, and one switched on faded in under the section still sliding out of its place. Frames at 170 ms showed both sets of text overlapping.
 **Rule.** Pace the three kinds of part within the one length: what leaves is gone in the first 30 %, what moves glides throughout, what arrives fades in over the second half (keyframe offsets on even fades, `glide.ts`). Check a change that removes or adds a whole group, not only a single row, by its frames.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A unit moving between shown and hidden glides and flashes": what leaves in the first 30 %, what moves throughout, what arrives over the second half)
+
 ## 2026-10-15 — A shared edge puts an inset focus ring off centre
 
 **What happened.** The segmented control drew one line between segments by giving each a right edge and only the first a left one. Its focus ring is an outline inset by the edge's width, so on the first segment it lay over the edge on all four sides, but on every later one it sat inside on the left, beside the neighbour's edge: Sean saw that side twice as thick, moving along with the arrows.
 **Since then.** Overlapping two drawn edges to fix it made seams thicker on a screen scaled to 125 % or 150 % (Windows' usual): the two copies of a seam rounded to different device pixels. Seen only at a fractional scale (`deviceScaleFactor: 1.25` in Playwright), enlarged without smoothing.
 **Rule.** Draw each seam once: every joined piece has its whole edge and overlaps the one before by its width, its own left edge transparent over its neighbour's line, its fill kept inside its edge (`bg-clip-padding`). Make the focus highlight the piece's own edge in the focus color, lifted over its neighbours (`relative z-10`), not an outline over it, so rest and focus are the same width by construction. Check a middle and a last piece, at 1, 1.25, and 1.5.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Focus" (joined pieces take focus on their own edge) and ▸ "Settings" (the Move menu, each seam drawn once); `docs/DESIGN-SYSTEM.md` ▸ "Edges and borders" (added: each seam once, checked at 1.25 and 1.5); `docs/PLAN.md` ▸ "Hygiene backlog" ("One seam recipe")
 
 ## 2026-10-15 — Moving an element drops the focus inside it
 
@@ -752,6 +903,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Sean asked for the number keys when tapping into the box. `inputmode="decimal"` on a text field brings an iPhone's decimal pad: digits and the locale's decimal mark only, no minus, no letters, no operators, and no return key (Safari's bar above the keyboard keeps Done). The keyboard reads the mode when the field gains focus; changing it while the keyboard is up shows nothing until the next tap.
 **Rule.** Ask for the pad only where the field takes nothing but an unsigned number (the box with a unit, outside Temperature and Angle), and keep `type="text"`: a number field drops what a parser reads. A button inside a field that must not take focus (the box's ×) prevents its mousedown; its click still fires, and the caret and a phone's keyboard stay where they were.
 
+**Promoted:** `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" ▸ "On a touch screen" (the number pad while a unit is in the box); `docs/decisions/0015-touch-keyboard.md`; `docs/DESIGN-SYSTEM.md` ▸ "Fields" ("Clear": its mousedown prevented, so focus and the keyboard stay)
+
 ## 2026-10-15 — A copied number pastes as a number: a plain hyphen, and buttons unseen but there
 
 **What happened.** Copy now takes what a row shows rather than its full value (Sean). Some locales write negatives with U+2212, the typographic minus, which reads well but pastes into a spreadsheet or a calculator as text. And with one copy button shown at a time, the others had to stay for screen readers without catching a tap meant for their row.
@@ -763,11 +916,15 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** With the keyboard on the shortcuts icon, Sean saw no state at all, while Copy URL beside it showed its ring. The ring is drawn 2 px outside the button, and the map's shell kept `overflow-hidden` at rest (it came from the shared `SHELL` recipe, for the box's corners), so the ring was clipped away. A test that read `outline-style` passed: the ring was there, only hidden.
 **Rule.** Clip a shell only while it needs it (the shortcuts map only while open), and keep clipping out of shared recipes. Check a focus ring by looking, or by checking that nothing around it clips (`overflow` on its ancestors), not only by its computed style.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (each shell clips as its shape needs: the shortcuts map only while open, so its focus ring shows at rest) and ▸ "Focus" (the triggers' ring, nothing clipping them at rest)
+
 ## 2026-10-15 — A color read right after a change catches the transition's first frame
 
 **What happened.** A test pressed Enter to open the shortcuts map and read the icon's background straight after, to check its switched-on fill: it read transparent. The button eases `background-color` over the theme's fast length, so the first read caught the start.
 **Rule.** After a change to something with a transition, poll for the settled value (`expect.poll`), or read the class or attribute that sets it.
 **Since then** (2026-10-19): axe is a color read too. The owner's switch, disabled until its island reads the browser's storage, eases from half opacity to full as it enables, and the smoke test's axe caught it mid-fade once in 341 runs; the test now waits for every load-time island (`islandsReady`) and for the page's animations (`settled`) before axe, on every page. Twice in four runs on 2026-10-20 it caught it again: the switch enables in an effect after hydration, so `islandsReady` had resolved and `settled` had found nothing running before the fade began; the test now waits for the line that effect writes, then settles. An island's effect runs after its hydration mark drops: wait on what the effect produces, never on the mark alone.
+
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (`settled`, `islandsReady`; `smoke.spec.ts` runs axe once islands have hydrated, animations have ended, and the owner's switch has written its line)
 
 ## 2026-10-15 — The gallery's axe run outgrows the default timeout on CI
 
@@ -775,6 +932,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** The gallery is meant to hold every component in every theme, so its axe check is marked `test.slow()` rather than trimmed; a sample added there is checked on CI, not only locally, since the dev server is slower than a build.
 
 **Since then** (2026-10-21). The gallery has grown to 52k nodes, every table sample in every theme, which WebKit lays out in about twenty seconds and axe sweeps in a minute or more beside the suite's other workers: the gallery's axe test has three minutes, the 16 px test, which visits every page in one test, is marked slow, and the plan's backlog carries a lighter gallery (docs/PLAN.md §2).
+
+**Promoted:** `docs/PLAN.md` ▸ "Hygiene backlog" ("The gallery's weight in WebKit": its smoke tests' own budgets, axe three minutes, the 16 px test marked slow)
 
 ## 2026-10-15 — A see-through color is a mix, worked out once in the bridge
 
@@ -793,10 +952,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Sean asked for the hidden matches to list under the line that offers them, not back among the matches above it. The line's Show them is a button, and a button inside a listbox fails axe: a listbox owns only options and groups.
 **Rule.** Two listboxes, the field's `aria-controls` naming both (an ID list) and its `aria-activedescendant` pointing into either; the button sits between them, outside both. The arrows follow the page: the matches, the button with real focus, then the hidden ones with focus back in the field. One grid around both lists keeps their columns in line across the button's row.
 
+**Promoted:** `docs/UX-SPEC.md` ▸ "12. Accessibility notes" (the hidden matches a listbox of their own; the line and its button between the two listboxes, the field controlling both)
+
 ## 2026-10-15 — A label beside a name squeezes it below its longest word
 
 **What happened.** With the ellipsis gone, a hidden match still cut "miles per imperial gallon" at 320 px: in a flex row that does not wrap, a `min-w-0` name shrinks below its longest word to make room for a label that will not wrap ("Fuel economy · UK (imperial)").
 **Rule.** Let the row wrap (`flex-wrap`), so the label drops under the name where the two share no line; keep symbols and a button's words on one line (`whitespace-nowrap`) and let the prose around them wrap. A test checks that nothing is cut (`scrollWidth` against `clientWidth`) and that the long name took a second line.
+
+**Promoted:** `docs/UX-SPEC.md` ▸ "3. Listing units" (a long name wrapping onto another line rather than cut short); `docs/TESTING.md` ▸ "End to end" (`table.spec.ts`: long names wrapping in Edit, Hidden and the hidden matches, symbol and button on one line)
 
 ## 2026-10-15 — Umami behind a proxy: point it at the proxy, and keep the URL's query out
 
@@ -815,10 +978,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The sketchbook's play starts in its component's effect, which runs before the effects of the lab around it, so at that moment the lab had not yet loaded its saved settings: the play would have read the defaults for whether to shuffle as the page opens.
 **Rule.** A setting a timer acts on later is read when the timer fires, not when it is set; settings a parent loads after its first render reach a child's already-running work through a ref the child reads each time.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (added)
+
 ## 2026-10-15 — The compiler's lint stops a setState in an effect
 
 **What happened.** `react-hooks/set-state-in-effect` failed the sketchbook lab for loading its saved settings in an effect, the same lines the wordmark lab has and passes with; why that component goes unreported was not pinned down.
 **Rule.** Read a browser-only value (local storage, a media query) during render once `useIsHydrated()` is true, memoized on it, and keep edits in state of their own that takes over from it: the first render still matches the server's, and no effect sets state.
+
+**Promoted:** `docs/decisions/0007-preact-compat.md` ▸ "Consequences" (browser-only values wait for `useIsHydrated`; the first client render matches the server's); `docs/PLAN.md` ▸ "Hygiene backlog" ("The wordmark lab's saved settings")
 
 ## 2026-10-15 — Fast frames stay under the flash threshold by area
 
@@ -826,25 +993,35 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** A change swaps a picture's whole area once; what changes from frame to frame stays a small share of it (a quarter of a tile: bands, a few blocks, one row), and anything that repeats a whole change waits a third of a second between starts. Put the limits in the code (`FLICKER_SHARE`, `SKETCH_MIN_GAP_MS`) and test the frame planner against them, so no setting in a lab can cross them.
 **Since then.** The full tidy (2026-10-15) found that each frame keeps to a quarter, but from one frame to the next up to half changes, one frame's bands leaving as the next's arrive; at the shipped size the grid stays under WCAG 2.3.1's flash area, and Sean kept the look. State a limit on change between frames as the code keeps it, frame by frame and between frames.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("The sketchbook at play": `FLICKER_SHARE` and `SKETCH_MIN_GAP_MS` in the code, a unit test holding the frame planner to them); `docs/UX-SPEC.md` ▸ "1. Layout" (About: nothing strobes, WCAG 2.3.1)
+
 ## 2026-10-15 — A filter is drawn before the clip-path
 
 **What happened.** Glitch's colored edges are drop-shadows on clipped slices, and a clip is applied after the filter, so a shadow reaching past the slice's box was cut off; its bands are also holes in the picture, which one clip-path cannot list as separate shapes.
 **Rule.** Let a clip reach past the element's sides when a filter should show there (`inset(20% -10% 70% -10%)`, a polygon from -10% to 110%). Cut holes, or join separate shapes, in one `polygon(evenodd, …)`: each extra loop joined to the outline along a line it travels back on, which the even-odd rule leaves out.
+
+**Promoted:** nothing: a CSS fact used in one place, Glitch's clip-paths in `features/sketchbook/frames.ts`, which carry it; nothing else draws a filter under a clip
 
 ## 2026-10-15 — A saved choice from a list drops what the list gains later
 
 **What happened.** The sketchbook lab saved its rotation as the sketches in it. Round 3 added 27 sketches to the catalog, and Sean's saved rotation, from before, left every one of them out, so his Copy settings shipped without them unless caught.
 **Rule.** Save a choice from a growing list as what was left out, so whatever joins the list later joins the choice; write it out the same way in anything copied back as code.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (added)
+
 ## 2026-10-15 — Intl writes numbers a parser of ASCII cannot read back
 
 **What happened.** The accuracy audit wrote a number with `Intl.NumberFormat` in 36 locales and parsed it back, as the box does when a row's value goes into it. Eleven failed: the Swiss locales group with an apostrophe (1'234'567.891 read as 1); Arabic, Persian, Bengali, Marathi, Nepali, and Burmese write their own digits; the right-to-left locales put a direction mark (U+200E, U+200F, U+061C) before the minus; and Arabic writes an exponent in letters (أس), Swedish and Persian as ×10^.
 **Rule.** Test a parser of formatted numbers by round trip, across locales and scripts, with negatives and exponents, never by a hand-picked list. Read a normalized copy and map each of its characters back to where it was typed, so what the user typed keeps its own characters.
 
+**Promoted:** `docs/TESTING.md` ▸ "Parser" (added)
+
 ## 2026-10-15 — Auto side margins shrink a flex item to its content
 
 **What happened.** Setting the footer at the window's bottom made the body a column, which puts each page's column, centered with `mx-auto`, in a flex parent. There an item with an auto margin across the column is not stretched (CSS Flexbox, "align-self: stretch" applies only when neither cross margin is auto), so it shrinks to its content: the About page's narrow sketchbook would have pulled its header to the middle, and the footer's link with it.
 **Rule.** Give a centered column `w-full` beside its `max-w-*` and `mx-auto` (`PAGE_COLUMN`, `DevPage`'s main): nothing changes in normal flow, and it stays full width in a flex or grid parent. Measure every page and theme before and after changing a parent's display, and compare the boxes, not only the screenshots.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" (added)
 
 ## 2026-10-15 — An alias in a new category can take a symbol from an old one
 
@@ -852,30 +1029,42 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Before adding a unit, search its symbol and aliases in every other category, case folded (the ambiguity watchlist, docs/UNITS-CATALOG.md §5). Symbols differ by case, so a key written as typed, its case included, leads one found only by folding case; then the everyday unit. Test both spellings of each pair, and that the old decisions hold (`c` is still Celsius).
 **Since then** (2026-10-16). The tier came first too, so with the nanometer a specialist unit, hidden on a fresh visit, `500 nm` and Enter still took newton meters; Sean: nanometers are what people mean, and an everyday metric unit. Among exact matches the current category now comes first, then the spelling as typed, then the tier; and a unit's tier is checked against what people convert, not its size.
 
+**Promoted:** `docs/UNITS-CATALOG.md` ▸ "5. Aliases and disambiguation" (the ambiguity watchlist: the current category leads, then a key written as typed, case included)
+
 ## 2026-10-16 — Moving focus into a long menu scrolls the page
 
 **What happened.** Opening the category menu moves focus onto the chosen category, and `focus()` scrolls an element into view: with Force and Torque the list grew past the window, and a click with Torque chosen jumped the page 145 px on a desktop and 293 px on a phone (Sean: "clicking does not autoscroll the user").
 **Rule.** Move focus into a menu or panel with `focus({ preventScroll: true })`; when it opened from the keyboard (a click with `detail` 0), bring the focused choice into view with `scrollIntoView({ block: 'nearest' })`, as little as it takes. A browser test with the choice below the window's edge holds both.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Focus" ("Focus moves without a scroll of its own": `preventScroll`, the page scrolled only by the measured box) and ▸ "Fluid shells" (the chosen choice scrolled into view by the list's own `scrollTop`)
 
 ## 2026-10-16 — A list held to the window scrolls itself, never the page
 
 **What happened.** The category menu, open in two columns, fits every category on a phone, but a short window (a phone on its side, a small laptop window) still cut it off. Holding the list to a fixed height would scroll it on windows with room to spare; the room changes with where the menu sits and how tall the window is.
 **Rule.** Measure the room as the list opens and when the window resizes: from the list's top to the window's bottom, less a gap, never under a few rows (past that the page scrolls to the rest), as `max-height`. Give it `overscroll-contain`, so reaching its end does not hand the scroll to the page. Show the chosen choice by the list's own `scrollTop`, since `scrollIntoView` moves every scrolling ancestor, the page too; keep `scrollIntoView({ block: 'nearest' })` for opening from the keyboard. A browser test sizes the window from the open list's measured top and row, never from a number of pixels.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (a list that can outgrow the window held to it as it opens and on resize, `overscroll-contain`, its own `scrollTop`)
+
 ## 2026-10-16 — Twice a box's width is a fraction: `w-2/1`
 
 **What happened.** The category menu, open, is two closed menus wide: 200% of its placeholder's width. The token guard rejects a percentage in an arbitrary value (`w-[200%]`), rightly, since most are one-off sizes.
 **Rule.** Tailwind v4 takes any fraction as a width, above one too: `w-2/1` is `width: 200%`, a size relative to the box it sits in, which the guard allows. Check the built CSS for the class when using one for the first time.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the category menu's open card: `w-2/1` over `inset-x-0`)
 
 ## 2026-10-16 — One idea, one name, in code, docs, and on screen
 
 **What happened.** A unit's tier was `basic` or `advanced` in the code, its section `specialist`, "everyday" or "specialist" in the docs, and Standard or Specialty on screen: three vocabularies for one idea, each change a translation (Sean: "absolutely no confusion on how we store it"). The section's key is stored in visitors' saved settings, so renaming it needed care.
 **Rule.** Name a concept in code by the word the screen shows, and say it the same way in the docs. Keep keys apart from labels (a label map such as `SECTION_LABEL`), so a later change of word is a label's. When a stored key is renamed, bump the stored version and read the old key as the new one, with a test that loads each older version: nobody's choices are lost. Keep dated records (the findings log, these entries, ADRs) as written.
 
+**Promoted:** `docs/UNITS-CATALOG.md` ▸ "3. Taxonomy" (one vocabulary for code, docs and screen; keys apart from labels, `SECTION_LABEL`; saved settings read over); `docs/TESTING.md` ▸ "Settings and rounding" (older stored versions migrated)
+
 ## 2026-10-16 — One reciprocal unit takes a category's size order away
 
 **What happened.** `orderUnits` lists a category smallest to largest only when every unit has a plain factor; otherwise it keeps the catalog's order (temperature, fuel economy). Speed's two paces, reciprocal units, would have dropped all of Speed to the catalog's order, foot per second no longer before the mile per hour.
 **Rule.** A kind of unit that reads the other way is listed apart, after the rest (`pace: true`), so it never changes how the others are ordered. When adding a unit of a new kind to an existing category, check the category's listed order before and after (a search test pins Speed's, paces included).
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "packages/core" (reciprocal units carry `pace: true`, listed after the rest by `orderUnits`)
 
 ## 2026-10-16 — Flex items wrap before they shrink: wrap a group, shrink inside it
 
@@ -883,10 +1072,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Keep the number's room with a minimum width and let the row wrap; put the pills in one group that wraps as a whole, and let the one that may be cut short (the ingredient's name, `min-w-0` and `truncate`) shrink inside the group, so the box is two lines at most. Fit what may give way by measurement (`useFieldFit`, which now also hides the unit chip's name when the ingredient's would be cut), each time from the same starting state, so the answer never flips.
 **Later the same day.** The browser's own wrap judged by the number's minimum width and both pills' full names, so on a desktop the box wrapped even with "123", where one line fit once the unit's name gave way (Sean). The wrap is now the fit's last step, measured: one line, the name, the sizes, and only then `data-wrap`, which the row's classes follow; the row is never `flex-wrap` on its own. A refit on resize reads the width alone, since the fit itself changes the row's height.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fields" ("Two pills": the measured fit sets `data-wrap`, never the browser's own wrapping)
+
 ## 2026-10-16 — A stuck header closed where it sticks throws the page past its section
 
 **What happened.** Every formula's category names stick under the bar while their units scroll past: `position: sticky` on each `<summary>`, which its `<details>` bounds, so the next name pushes the last one up with no script. Closing a category from its stuck name took its units out from above the window's top while the page kept its scroll position, so the window jumped on into categories far below.
 **Rule.** Around a change that collapses what sits above the window's top, measure where the header is on the screen before and scroll by the difference after, in the same task: prevent the summary's click and set `open` yourself, since `toggle` fires as a task of its own and a frame can paint in between. Do the same for opening or closing everything, anchored on the section being read. A sticky header's `top` is the bar over it, measured, so a bar that wraps in a narrow window still clears it.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Stuck layers": what must stay put across a change above it is kept by hand, `keeping`, the formulas' categories among them); `docs/TESTING.md` ▸ "End to end" (`formulas.spec.ts`: a category closed from under the bar leaves the one being read where it was)
 
 ## 2026-10-16 — WebKit draws a door hinged on the right half open through its own perspective()
 
@@ -894,10 +1087,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Give a 3D turn on an off-centre hinge its depth from the parent's `perspective`, clip it to the parent, and fade what must end hidden rather than trusting an engine to draw it edge-on at exactly 90°. Check motion by its last frame against its settled one in WebKit as well as Chromium: freeze the animations (`getAnimations()`, `pause()`, `currentTime` just short of the end), screenshot, finish, screenshot, and diff.
 **Since then** (2026-10-17). The slab is any layer standing at exactly 90° through its own `perspective()`, on a centred hinge too: Flip's and Tumble's arriving layer and Flap's landing half waited edge-on for the whole first half of every change, drawn as a slab of the next sketch in WebKit (see "A tile's change bled, seamed, and snapped"). Check a change's first frame against the picture at rest as well as its last.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" (Doors takes its depth from the tile's own `perspective`) and ▸ "The sketchbook" ("On whole pixels, each tile clipping its own change": a layer standing edge-on is hidden, WebKit drawing it as a slab)
+
 ## 2026-10-16 — A picker for a value in the box belongs in the box's popup, not the toolbar
 
 **What happened.** To choose Cooking's ingredient without typing, an Ingredient menu was built beside the category menu, the same component taught to list choices under headings. Measured, the toolbar's leading group grew by the menu's width: on a desktop the toolbar went from one line to two on entering Cooking, moving the box down, and on a phone the group overran the window, the ingredient's name breaking over three lines and Display cut off at the edge.
 **Rule.** The box is the combobox whose popup is the table's place, where every list to choose from shows (units, matches, the start's categories). A value that lives in the box, as a pill, is chosen there too: pressing the pill lists its choices in the popup, the current one marked and the cursor on it, so the toolbar stays the same in every category. Before adding a control to the toolbar, measure the row at a phone's width and the desktop's column with the widest label it can show.
+
+**Promoted:** `docs/decisions/0021-cooking-by-ingredient.md` ▸ "Alternatives considered" (an ingredient menu beside the category rejected: the toolbar would gain a control only Cooking uses); `docs/UX-SPEC.md` ▸ "5. The box and its unit" (the ingredient's pill lists every ingredient)
 
 ## 2026-10-16 — Stacked sticky headers leave a hairline between them: tuck the lower one a pixel under
 
@@ -910,21 +1107,29 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Cooking's figures were first reconciled by judgment from two blind reviews. Written down as a rule (which weighings count, their median, what to do with fewer than three) and applied to the checked sources, eleven moved, all-purpose flour 125 → 127 g and baking powder 192 → 177 g among them; and the citation check found sources' notes misreporting them (America's Test Kitchen's cups dipped, not spooned; USDA's 1969 shortening spooned, not packed; Milk Street's flour table an average of charts).
 **Rule.** Write how figures count and combine before deciding any: a screen (the method, the food, a weighing, read on its page, each source once), a median of what passes, a stated rule for thin data. Read the source, not the notes about it. Make a test recompute every figure from its sources, so a new source says what the figure becomes (docs/research/cooking-2.md, `cupFigure`).
 
+**Promoted:** `docs/RESEARCH.md` ▸ "2. Measured facts: the rule" (the screen, the median, thin data, the anchor, a test holding every figure to its sources); `docs/TESTING.md` ▸ "Parser" (`cooking.test.ts`: each figure the rule's from its sources)
+
 ## 2026-10-16 — A list in the page is the box's listbox: opening it never scrolls the page, replacing it brings the box back
 
 **What happened.** Pressing the ingredient's pill put the cursor on the ingredient in the box, and the effect that keeps the arrows' row in view scrolled the page 50 to 75 px to that row, carrying the box up and away. Taking an ingredient from deep in the list then left the box off-screen: on a phone the page shrank under the scroll, and on a desktop `focus()` on the already focused field scrolls nothing. Both measured with a Playwright probe before and after.
 **Rule.** A list shown in the page stands in for a listbox and keeps a listbox's manners: opening it moves nothing (hold the follow-the-cursor scroll for that one render); replacing it with the table brings the box back into view, in a layout effect after the render, with programmatic focus taking `preventScroll` so that is the only scroll. A pick in the table itself leaves the page where it is: its rows stay put. Measure scroll behavior with a probe that reads `scrollY` and the box's top before and after each gesture, on a desktop and a phone.
+
+**Promoted:** `docs/UX-SPEC.md` ▸ "5. The box and its unit" (opening the list moves the page nowhere; a list the table replaces brings the box back; a pick in the table leaves the page where it is)
 
 ## 2026-10-16 — A grid track from a division lands on fractional pixels: round the track and the inset
 
 **What happened.** On a 390 px phone the sketchbook's three tiles in a 358 px row measured 108.656, 108.672, and 108.672 px wide at x = 16, 140.656, and 265.328: the browser splits the third of a pixel in layout units, so every edge but the first sits between device pixels, on a 3× screen too, and a composited layer that settles there lands a hair from where the tile rests. Sean's iPhone showed the tiles snapping as a change ended.
 **Rule.** Where a track or a tile comes from a division, round it to the pixel in the stylesheet (`round(down, …, 1px)` behind `@supports`, the plain grid as the fallback) and start the row at a whole-pixel inset rather than centering on a half; test that every edge is whole at several widths. The measures come from the component as custom properties, so the lab's tuning still drives them.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" ("On whole pixels": tracks rounded down to the pixel, the row at a whole-pixel inset); `docs/TESTING.md` ▸ "End to end" (`sketchbook.spec.ts`: the tiles on whole pixels at every width)
+
 ## 2026-10-16 — What paints past a phone's edge lets iOS pan the page sideways: bleed and clip the block
 
 **What happened.** Glitch shifts a tile's slices sideways by up to a quarter of the tile, and WebKit at an iPhone's size measured the right tile's layers 43 px past the 390 px viewport during Flip. A desktop browser ignores overflow that transforms paint; iOS Safari lets the page scroll to it and snaps back when it ends, which reads as the tiles jumping right, then left.
 **Rule.** A block whose motion may paint past the column bleeds to the page's edge and clips there (`PAGE_BLEED`: the column's gutter taken back as padding, `overflow-x: clip`, never `hidden`, which makes a scroll container and swallows sticky), so focus rings inside the gutter stay whole and nothing extends the page. Keep clipping off `html` and `body`, where it would hide real overflow from the width tests. Probe it in WebKit at the phone's size, sampling every element's right edge against the viewport while the effects play.
 **Since then** (2026-10-17). Each tile now clips its own change as well, so nothing reaches the block's clip; it stays as the page's guard (see "A tile's change bled, seamed, and snapped").
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" (it bleeds to the page's edge and clips there, `PAGE_BLEED`) and ▸ "Responsive layout" ("The page's two ends mirror": `PAGE_BLEED` takes the frame back)
 
 ## 2026-10-16 — A gate run in the background reports its last command's exit code
 
@@ -944,6 +1149,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** After the whole-pixel fix Sean still saw artifacts in the sketchbook, on his iPhone and a desktop: inside a tile, into the next one, and as a change ended. Measured frame by frame on the built site in headless Chromium and WebKit at 1×, 2×, and 3×, at 390, 375, and 1280 px (the lab forced to one effect; the stepped effects stepped on Playwright's clock, `page.clock.install()` then `pauseAt` and `runFor`; the rest paused at a time with `getAnimations()`), four things were wrong. Nothing clipped the tile: Glitch's bands crossed the whole gap into the next tile in every frame (up to a quarter of the tile sideways: 841 to 8,782 device pixels outside the tiles, 57 to 2,129 painted over a neighbor), Blur's halo reached 16 CSS px past every side, Squash's bounce 12 % above, and the perspective of Flip, Tumble, and Flap 6 % past. Where two clipped pieces met on a fractional device pixel, both edges were antialiased and a seam of what lay under showed between them: a Glitch frame built by hand at rest, which should equal the tile, differed in 3 to 28 rows (970 to 6,950 px) at every one of 13 sub-pixel positions, the canvas showing through the band's top and bottom; Scan's beam and its drawn part the same, Flap's halves at the middle where it fell between pixels (a 103 px tile at 1× or 3×). Glitch's last frame still had bands shifted a pixel or two and the 1 px colored fringe, so the settle snapped (422 to 14,119 px changed, by up to 241). And in WebKit only, Flip and Tumble began with a slab of the next sketch a quarter of the tile wide standing in the middle for the whole first half of the change, Flap with one across the midline: the arriving layer waited at exactly 90° through its own `perspective()`, which WebKit draws as a slab, as it drew Doors' right half (1,282 to 17,406 px differed from the picture at rest at the first frame; 0 in Chromium).
 **Rule.** A tile clips to its own corners at all times (`overflow-clip`, never `hidden`, which would make a scroll container; the focus ring, an outline, stays outside), so nothing a change paints leaves it and nothing toggles as a change starts or ends. Where pieces meet, put the shared edge on the device's pixel grid from the tile's measured box (`grainOf` in frames.ts: `inset(32.667px …)`, not `30.3%`), where nothing is antialiased, and let the piece on top reach one device pixel past it (`OVER`), which still covers the seam when the grid moves under the tile (a page scrolled to a fraction of a pixel); where there is a layer under everything (Flap's front), give the reach to it instead, since a reach on a layer above shows as a line of its own, and never to a piece that turns, where it would stay at the hinge. A stepped change's first frame and its last are the pictures at rest (the envelope 0 at both ends, nothing cut), so the settle paints nothing new. A layer waiting edge-on is hidden until its turn, a step in opacity at the midpoint, which changes nothing where edge-on is drawn as nothing. Measured again: 0 px outside any tile in every frame of every effect, in both engines at every scale; no row of a hand-built frame changed at any of the 13 positions, in 18 contexts; Glitch's first and last frames equal to the resting pictures; Flip, Tumble, and Flap starting from the picture at rest in WebKit. What remains is the engines' own: a composited layer's edges rasterize a few levels differently from the resting picture at a change's start and end (up to about 700 edge pixels, 20 to 100 levels, both engines; Flap's and Scan's the most), and Chromium re-rasterizes the neighbors' corners while a tile is composited (up to 69 levels at 3×). A clipped layer also draws a shape's antialiased edge a hair differently (single pixels, up to 40 levels), so a seam is tested by rows a quarter changed, never by pixels; and a hand-built probe needs a shape's edge inside the band, or it proves nothing.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" ("On whole pixels, each tile clipping its own change": `overflow-clip`, `OVER`, edge-on layers hidden); `docs/TESTING.md` ▸ "End to end" (`sketchbook.spec.ts`: the reach frame by frame, a band meeting its hole without a seam)
+
 ## 2026-10-17 — A sentinel a pixel over a sticky edge still touches the window: put it 2 px over
 
 **What happened.** The rule under the stuck box never showed: its IntersectionObserver watched a 1 px sentinel at `top: -1px` inside the box's cell, which, with the cell stuck at the window's top, spans -1 to 0 and touches the window's edge, and an edge-adjacent target counts as intersecting (the spec says so), so the observer never reported it gone.
@@ -955,10 +1162,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** After a pick from deep in Cooking's list, the table replacing it was meant to come out from under the stuck box: `scrollIntoView({ block: 'nearest' })` on the rows cell with `scroll-margin-top` set to the box's height landed its top 35 px behind the box on a desktop (the browser's own arithmetic, not ours).
 **Rule.** When a part must sit just under a stuck one, read both rects and scroll by the difference (`scrollBy(0, top - stuckHeight)` when it is behind), in the layout effect after the render; never a scroll margin and a hope. The same effect keeps the box in view where it is not stuck.
 
+**Promoted:** `docs/UX-SPEC.md` ▸ "1. Layout" (after a pick under the stuck box the table's top comes out from under it); `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Stuck layers": kept by hand, `keeping`); kit `practices/frontend-and-design-system.md` ▸ rule 66 (read the top before and after, `scrollBy` the difference)
+
 ## 2026-10-17 — An agent shares the session's scratchpad: brief it into a folder of its own
 
 **What happened.** The sketchbook's builder agent, told to write "a Playwright config of your own in your scratch folder", wrote it over the session's own `playwright.preview.config.ts` (the same scratchpad directory, the same obvious name): the next browser run here pointed at the worktree and a POSIX shim, and failed to start a server.
 **Rule.** A subagent's scratch files go in a folder named for it inside the session's scratchpad, said in the brief, and the session's own files carry names an agent would not pick (`playwright.main.config.ts`). Where a test runner reports a server that would not start, check which config it read before anything else.
+
+**Promoted:** kit `skills/orchestrate/SKILL.md` ▸ "4. Handoffs are files, and sessions are interchangeable" (a worker's data in its own folder under the session's scratchpad); kit `agents/worker.md`
 
 ## 2026-10-17 — A reach past a tile is a whole layer transformed: the slivers were pieces moved out
 
@@ -967,10 +1178,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Since then** (the same day). Sean wanted Glitch's reach back most of all, so the second step lets Glitch and Blur out too: the slivers were bands left outside as a change ended, and the envelope now brings them inside before it ends. If his phone keeps a sliver, Glitch alone goes back in: the rule above stands for the pieces, and the trial tests whether the ending was the whole of it.
 **And then** (the same night). His phone kept a sliver after Glitch all the same, so Glitch is clipped for good and the effects are settled: whole layers out, sliced pieces in. The ending was not the whole of it; iOS leaves the pixels a clip-path piece painted outside its tile, whenever it leaves them.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" (`REACHING_EFFECTS`: whole layers may reach, sliced pieces stay clipped, Glitch clipped for good)
+
 ## 2026-10-17 — A change of overflow re-rasterizes a picture's edges, a change of z-index does not
 
 **What happened.** Letting a change reach past its tile by lifting the tile's clip while it ran, and putting the clip back as it settled, left the settled picture differing from the last frame by 140 to 470 edge pixels, up to 108 levels, in Chromium and WebKit alike: the settle, which must paint nothing new, shimmered. Measured by variant, the lift of the tile over its neighbors (`z-index`) cost nothing at the settle; the change of `overflow` was the whole of it.
 **Rule.** Never change a composited part's `overflow` at the moment it should look at rest. Change it where compositing redraws anyway, at a change's start, and leave it until the next change needs the other value (the sketchbook's `data-unclipped`, set as a reaching change starts and cleared only as a clipped one does); a stacking change (`data-reach`, `z-index`) may come and go with the change itself.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" (`data-unclipped` set before a change's first frame and left until a clipped change starts; `data-reach` for the change alone)
 
 ## 2026-10-17 — A popover keeps its DOM but takes the browser's styles: reset them, and place it inline
 
@@ -1007,10 +1222,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The feedback form's test scrolled the About page to the form and clicked a kind at once. The island hydrates on `client:visible`, so the click sometimes landed first: the radio moved and the example did not, and the test waited on a render that never came; a retry passed, which is how a race looks.
 **Rule.** Before the first interaction with an island that hydrates on its own schedule, wait for Astro's own signal: the `astro-island` element drops its `ssr` attribute once hydrated (`expect(island).not.toHaveAttribute('ssr')`). The converter's `data-hydrated` mark (`ready(page)`) is the same wait for the island that has one. A change the island makes to the page is not the signal, since a click lost before hydration never makes it.
 
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (`islandReady(locator)`: waits for an Astro island's `ssr` mark to go)
+
 ## 2026-10-17 — getByLabel finds a hidden field: a role query says whether the tree holds it
 
 **What happened.** The check that the honeypot is in neither the page nor the accessibility tree asked `getByLabel('Leave this field empty')` to count 0 and found 1: a label query matches by the DOM's association, hidden or not, so it was no test of the tree.
 **Rule.** Absence from the page is `toBeHidden()`; absence from the accessibility tree is a role query with the name (`getByRole('textbox', { name })`) counting 0, since role queries leave hidden elements out by default.
+
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (added)
 
 ## 2026-10-17 — A static header lines up with an island's column through one page grid, handed down by subgrids
 
@@ -1066,6 +1285,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The test that holds the table's card in place as Edit starts failed by 3 px on a phone, 181 on CI's desktop, and 430 once it measured from higher up, after the page's frame shrank. Neither the anchoring nor the focus had moved anything: a probe that logged the scroll around the click showed Playwright scrolling Edit into view before pressing it, since the earlier click had left Edit just under the window. The test had passed for days only because its geometry always ended at the page's foot, with Edit in view.
 **Rule.** A test that measures the page's place around a click brings the control into view itself first (`scrollIntoViewIfNeeded`), as a person who presses it has it, and measures after; a jump on a click is checked against the scroll before the click before the product is blamed. A failure by a few pixels after a layout change is a sign of this, not of the rule under test.
 
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (added)
+
 ## 2026-10-18 — Playwright's `--project` takes its name with an equals sign when files follow
 
 **What happened.** `playwright test --project desktop-chromium e2e/about.spec.ts`, meant to run one spec on one project, ran the whole suite: the spec files after the flag were swallowed and nothing narrowed the run, which showed only in how long it took.
@@ -1084,10 +1305,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** One content column, centered, on every page, the header on it; a panel that seldom shows takes no room until it opens, and then the column and the panel re-center as a pair (the column slides half the panel's width) rather than the page carrying the panel's room always. What must not change as a panel opens is the box's measured width, not its place. A layout decision is checked on every page it touches, at the header's position, before it ships.
 **Since then.** The pair re-centering gave way the same day to the margin first, Sean's question whether no movement is the better pattern (docs/DESIGN-SYSTEM.md, "A column beside the rows"): the panel takes the window's margin before the column moves, and the column slides only by what the panel lacks; a trial, one revert.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("A column beside the rows": one content column centered on every page with the header on it; the margin first since)
+
 ## 2026-10-18 — A phone emulation's window settles after the first layout: measure a page's end against the body, once the page is ready
 
 **What happened.** The foot's test held the About link and the privacy line the same distance from the page's end on both pages, read as the document's `scrollHeight` less the text's bottom, and passed on the build at a desktop's width while CI's phone project failed it by 102 px on the converter page. Measured on the Pixel 7 emulation: right after navigation `innerHeight` and `scrollHeight` read 919 while the body, `min-h-dvh`, was 839; a moment later all three read 839. The emulated window's height settles after the first layout, so a page shorter than the window reads taller than it is for an instant, longer on CI's dev server than on the build; About, taller than the window, never showed it.
 **Rule.** A page's end is the body's end (`document.body.getBoundingClientRect().bottom`), the column the footer closes, never the document's `scrollHeight`, which is the window's where the page is shorter; and every measurement on the converter page waits for `ready(page)` first, as docs/TESTING.md says, since a reading taken at once lands in whatever has not settled yet.
+
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (added)
 
 ## 2026-10-18 — A click's focus is given, never assumed: WebKit's first run in the suite found Done unfocused after Edit
 
@@ -1107,11 +1332,15 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Sean saw the arrow over the tabs, the menu triggers, the toolbar's tools, Reset order, Show hidden, and the copy buttons, and the hand over the rows, the menus' choices, and the segmented controls. Tailwind v3's preflight gave buttons the hand; v4's leaves them on the browser's default, so every `button` showed the arrow while the class lists that carried `cursor-pointer` showed the hand.
 **Rule.** The cursor is one base rule in `global.css` (docs/DESIGN-SYSTEM.md, "Cursors"): the hand on every control that answers a click, the arrow on a disabled one, and a recipe carries `cursor-pointer` only for a row or label that is not a button. A smoke test reads every control's computed cursor, so a new control cannot miss it.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Cursors" (one base rule in `global.css`; a smoke test reads every control's computed cursor)
+
 ## 2026-10-18 — A page grid learns a panel is open through :has(), no script telling it
 
 **What happened.** The margin-first slide needs the page grid to know whether a side panel is open: its margin track is `max(min())` of the centered inset and the room the panel leaves. The panel is a cell the island renders only while a panel is open, and the grid sits on `main`, outside the island, so the first thought was an attribute the island sets on `main` from an effect.
 **Rule.** The grid reads the cell itself: `main:has([data-side-cell])` sets the track's variable inside the utility (`grid-cols-margin-box-and-side`), so the page's one declaration holds both states and nothing in script touches the page. A layout that depends on whether some part is present asks `:has()` before it asks an effect.
 **Since then.** The variable moved to the page's root the same day (`html:has([data-side-cell])`, the base layer), so the footer, outside `main`, lays its line on the same tracks and follows the column (`CONVERTER_FOOT`): a variable one grid sets for itself serves one grid; set where every reader inherits it, it serves them all.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("A column beside the rows": the page knows an open panel through `:has()` at its root, no script telling it)
 
 ## 2026-10-18 — A panel beside a stuck head opened where the head was, and the browser's focus scroll decided the rest
 
@@ -1131,6 +1360,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** To let the stuck head stay stuck with a panel open below md, in Edit, and with Hidden open (Sean's ask: one rule, the panel scrolling under the bar as a sticky bar's content does), the head was forced stuck on an iPhone 13 over Units, the calculator, Edit, and the Hidden list, and axe reported nothing at each of the four scroll offsets tried; the rows measured as 44 px labels. The rule was built, and the suite's settings test, which scrolls to a place of its own, failed on axe's target-size: a Hidden-list checkbox, 16 px, half under the stuck toolbar's category button, "insufficient space to its closest neighbors, 6 px". The 2026-10-17 exception had been that finding, not a fear. The probes passed because none of their offsets put a 16 px box half under a stuck control; the label around the box does not count for axe, which sizes the input itself.
 **Rule.** A sticky bar over controls smaller than 24 px fails WCAG 2.5.8's size test at some scroll offset, since spacing cannot be guaranteed under a bar; probing a few offsets proves nothing, and a passing probe is not a passing suite. Either the bar lets go over such controls (today's rule) or the controls grow to the minimum target: for a 16 px look, the design system's own pattern, the input visually hidden inside a 44 px label and the box drawn beside it, as the segmented control's radios already are. Measure a sticky rule with the suite, at every offset a test chooses, before calling an exception false.
 **Since then** (the same night). The controls grew: every checkbox is drawn inside its 44 px row (`Checkbox`, `0c51726`), and the head lets go nowhere ("The head let go for 16 px targets; the targets grew, and the exception went").
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Stuck layers": a control that may pass under a stuck part meets the target minimum on its own) and ▸ "Settings" ("A list of choices": the checkbox drawn in its 44 px row)
 
 ## 2026-10-18 — A push deploys on its own: Actions starts only by hand, and Vercel must not wait for it
 
@@ -1204,6 +1435,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** `pnpm e2e:preview -g "/dev/owner" e2e/smoke.spec.ts` ran no tests: Git Bash's path conversion had handed Playwright `-g 'C:/Program Files/Git/dev/owner'`, and "No tests found" exited 1, which the chain read as a failed suite.
 **Rule.** A pattern or any argument that begins with `/` is rewritten by MSYS before the program sees it: write the pattern without the leading slash (`-g "dev/owner renders"`), or set `MSYS_NO_PATHCONV=1` for that command; and read "No tests found" as a wrong pattern, never as a pass or a product fault.
 
+**Promoted:** kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here" (Git Bash rewrites an argument that starts with `/`; `MSYS_NO_PATHCONV=1`)
+
 ## 2026-10-19 — A subagent's report comes back as text, never as a file it writes: brief it so, and save it yourself
 
 **What happened.** The demand map's five workers were briefed to write `findings.md` in their folders. Each gathered well and wrote its data files through its own scripts, then ended with the report unwritten and no reply: the harness's Write tool refuses a subagent's report file ("Subagents should return findings as text"). A second sitting per worker, briefed to deliver the report as the text of its reply, cost about 100,000 tokens each.
@@ -1221,25 +1454,35 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The compound reader (ADR 0026) resolved `5'11"` to nothing: the prime read as feet in one pair and as an arcminute in the angle's, both readings held, and a tie is no reading. Then `2 d 3 h` read as an angle, since `d` starts the angle pair as a context spelling and the rule that leaves a last unreadable word to the query turned `3 h` into 3 arcminutes. Each fix was a rule about what may start or finish a reading, not a special case: a mark opens only the pair whose first part it writes (a lone prime is feet; after a degree it is minutes), and a reading begun on a context spelling (`d`, `m`, `s`) must name every part, so it never borrows the omitted-unit or leave-to-query leniencies.
 **Rule.** When a grammar admits more than one reading, decide ties by what may _start_ a reading, not by which pair comes first in the catalog; and give the lenient rules (an omitted unit, a trailing word left to the query) only to readings whose first part is named outright. Write the ambiguous forms into the test list before the reader (the must-read and must-not lists did this for `5 m 30`, `5 s 30`, `2 d 3 h`).
 
+**Promoted:** `docs/decisions/0026-compound-quantities.md` ▸ "Decision" (a mark opens only the pair it starts; a reading on a context spelling names every part); `docs/TESTING.md` ▸ "Parser" (`compound.test.ts`: the must-read and must-not lists)
+
 ## 2026-10-19 — A stuck heading's rect is not its place in the flow: scroll to the top before measuring where to scroll it
 
 **What happened.** The browser test that scrolls a section's heading to just under the stuck head took the heading's `getBoundingClientRect().top + scrollY` as its place in the document. Once the Mixed units section made Length's table long enough for the page to be scrolled past that heading, the heading was already sticky-shifted when measured, the target landed past its group, and the heading pinned to its group's end, 10 px off; the test had passed before only because the page could not scroll that far. A probe of the geometry (the heading's rect, its group's bottom, the scroll) found it in one run where reasoning about it had not.
 **Rule.** A sticky element's rect is where the browser holds it, not where it sits in the flow. A test that computes a scroll target from an element that may be stuck scrolls to the top first, where nothing is stuck, then measures. And when a layout test fails by a few pixels after an unrelated change, probe the geometry before reasoning about it: a page that got longer can let a test scroll where it never could.
+
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (added)
 
 ## 2026-10-19 — A measurement's DOM write is undone only by a render of the same prop
 
 **What happened.** `useFieldFit` measures a field by writing `hidden` straight onto the chip's name while it tries each step, and the chip renders the name with the `hidden` the fit decided, so the DOM and the render agree. A pair's chip was given its name alone, rendered with `hidden` never set; where the number took the name's room (a pair taken from the table on Sean's iPhone), the fit's write stayed: Preact saw a prop that had not changed and left the attribute as it was, and the chip went blank, with no symbol to fall back on. A phone-sized Chromium showed the name, its shorter number fitting beside it, so the live check had passed.
 **Rule.** An element a measurement hides is rendered with the measurement's own result, prop for prop, with no exception by element: a render writes what changed in its props, never what the DOM holds. An exception belongs upstream, in what the measurement is given (the field's `parts`), not in the render of what it measured. And a chip always has its symbol, so nothing it gives way to leaves it blank.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (added); `docs/DESIGN-SYSTEM.md` ▸ "Fields" ("Chip of a pair": a chip always has its symbol)
+
 ## 2026-10-20 — A fit that only hides in order never gives back: decide each column with the ones before it hidden
 
 **What happened.** The table's columns that give way were hidden in order until the rest fit: the pairs' names, then the pairs' symbols, then every name. With a side panel open the names went, and the pairs' symbols stayed hidden although the row then had room to spare: the loop had hidden them for a reason that no longer held, and nothing looked back (Sean, 2026-10-20: pair rows with no label at all).
 **Rule.** Columns that give way are decided from the last to give way to the first, each shown if the grid fits with it and every column before it hidden, those after it as decided. That is the most shown by priority, and a column hidden for room comes back once a later one's going makes that room; the cost is one measurement per column.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": decided from the last to give way)
+
 ## 2026-10-20 — WebKit lays a nested subgrid out wrong once a positioned child joins it: lay a flash over a row as a grid item
 
 **What happened.** The copied check was an absolutely positioned child of the table's row, a subgrid holding a subgrid (the cell with the value, the symbol, and the name). On Sean's iPhone the second tap's flash sent the row's value to the left and its symbol and name to the right, and they stayed there after the flash had gone and the cursor had moved, until some later layout; Chromium laid it out right. A step-by-step probe on Playwright's WebKit found it: one tap fine, the flash's insertion wrong, nothing after it mending it.
 **Rule.** Nothing is absolutely positioned inside a subgrid. What lays over a row is a grid item of the row's own grid placed on the same area (`col-start-1 col-end-8 row-start-1`, `justify-self-end`, `self-stretch`), the cell named to that area too (`col-start-1 row-start-1`), since an auto-placed item skips a row an explicit one fills, painting over the cell by document order, with `pointer-events-none` so a tap goes through it. And a phone bug is probed on WebKit step by step, the geometry read after each, since the step that breaks is rarely the one that shows it.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Laid over a row": a grid item on the row's area, never a positioned child); `docs/TESTING.md` ▸ "End to end" (`touch.spec.ts`, WebKit too)
 
 ## 2026-10-20 — A rule reversed on one surface leaves its exception on the surfaces nobody looked at: grep the condition
 
@@ -1253,35 +1496,49 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** ISO/TS 19407's tables had to be read from a scanned PDF, its Russian adoption. The file reader renders a PDF only through poppler's `pdftoppm`, which this machine lacks (Git Bash's mingw64 has `pdftotext`, not it). PowerShell can load `Windows.Data.Pdf.PdfDocument` (WinRT) and render each page to a PNG at a chosen width (the session's `render-pdf.ps1`: the async calls through `AsTask`), which the reader then shows. The text layer, read with `pdftotext -raw`, kept every digit and lost the Cyrillic, and a blank cell left no trace: a row of Table 3 with an empty Mondopoint or UK column came out as a shorter run of numbers, which column was missing unsaid.
 **Rule.** Render a scanned standard's pages to images and read its tables from them; the text layer is a second reading of the digits, never of a table's shape. A table with blanks is transcribed cell by cell from the image and checked by a blind second transcription, compared cell by cell (docs/research/shoe-sizes-1.md, §4).
 
+**Promoted:** `docs/RESEARCH.md` ▸ "3. What a source is" (a scanned report read from its page images) and ▸ "4. The process" (a table transcribed from the standard's pages and checked by a blind second transcription, cell by cell); kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here" (WinRT's `PdfDocument`)
+
 ## 2026-10-20 — A unit's kind is not its meaning: the change section keyed on affine and would have offered a shoe size warmer or cooler
 
 **What happened.** Temperature's "As a change" section showed for any category with an affine unit, since only Temperature had one. A shoe scale is affine too, a size being an offset on the foot's length, and the first shoe-size table grew a section reading "As a change: 11 US M warmer or cooler".
 **Rule.** A feature of one category keys on the category, or on a flag that names the meaning, never on the kind of arithmetic that happens to coincide: the kinds (linear, affine, reciprocal, functional) say how a unit converts, not what it is. The change section is Temperature's by name now (state.ts).
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "packages/core" (added)
 
 ## 2026-10-20 — An apostrophe folds away only inside a word: a lone mark is the foot's key
 
 **What happened.** "US men’s" and the spellings people type ("mens", "men's", "children's") needed one key. Dropping every apostrophe in `compactKey` would also have dropped the foot's own alias `'` (and `’`), which "5'" matches to offer feet, and the registry test rejects a key that folds to nothing.
 **Rule.** A folding rule that spans characters needs a condition that says where it applies (between two letters) and a twin in the highlighter, which folds each character alone (`apostropheInWord` in normalize.ts, used by `matchSpan`); a key of one character stays a key.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "packages/core" (`normalize.ts`: an apostrophe inside a word folds away, `apostropheInWord` mirrored by the highlighter, a lone mark stays)
+
 ## 2026-10-20 — A one-letter alias cannot lose to the symbol it folds to for everyone: the family tiebreak decides, so `w` stays the watt's
 
 **What happened.** `m` could join US men's keys (for `11m to eu`) because the meter's symbol `m` is an exact symbol match (class 1) and the alias an exact alias match (class 2), so the meter leads at the start whoever types. `w` could not: the watt's symbol is `W`, so a typed `w` matches it only with case folded, as it would the alias, and the tie then goes to the key written as typed (a lowercase alias wins outright) or, with an uppercase `W` alias, to the tier and then the visitor's own unit family, which puts a US scale ahead of an SI unit for a US visitor. No spelling keeps the watt first for everyone at the start, so `w` is not an alias (docs/UNITS-CATALOG.md §0).
 **Rule.** Before adding a one-letter alias, check the symbol it folds to and its case: only a lowercase symbol can keep its place against a lowercase alias. Resolved the same day: a key that must not compete at the start is a `shorthand` key, matched only where the category is named (the hundred-and-ninth pass; docs/UX-SPEC.md §4).
+
+**Promoted:** `docs/UNITS-CATALOG.md` ▸ "5. Aliases and disambiguation" (`m` and `w`: shorthand keys only where the category is named); `docs/UX-SPEC.md` ▸ "4. Matching and ranking" ("Shorthand keys")
 
 ## 2026-10-20 — A key of a prefix unit is a prefix key: `m` as US men's alias made `m 11` a number
 
 **What happened.** The parser reads a scale written before its number from every key of a unit marked `prefix` (`readPrefixed`), so an alias added for matching (`m`) also made `m 11` read as 11 and `m`, a query before; the test that pinned the old reading changed with it.
 **Rule.** An alias on a prefix unit is a grammar change too: check what it reads before a number, and pin it. The same day `m` became a shorthand key, which is no prefix key, and `m 11` a query again.
 
+**Promoted:** `docs/UNITS-CATALOG.md` ▸ "4. Special logic" (`prefix`: the parser reads a leading key of the unit before a number, `readPrefixed`); `docs/UX-SPEC.md` ▸ "4. Matching and ranking" ("Shorthand keys", which are no prefix keys)
+
 ## 2026-10-20 — A grid cell's first space is stripped: a no-break space keeps a fraction a space off its whole number
 
 **What happened.** Splitting a fraction into two cells as a decimal is split (`10` and ` 1/2`), the space before the fraction vanished: a block's leading white space collapses away, so the fraction sat against the column's edge, and padding on the cell would have had to be mirrored in the sizer row that keeps the columns steady.
 **Rule.** A space that must survive at a cell's start is a no-break space in the text (core's `NBSP`), never padding: the sizer measures the same text and stays honest. The stacked fraction under a decimal lost its `pl-1` for the same character.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Values line up on the decimal point": the fraction a no-break space after its whole number, a cell's first space being stripped); `docs/ARCHITECTURE.md` ▸ "Conventions" (`NBSP`, a named constant)
+
 ## 2026-10-20 — A rule enforced in one builder drifts as builders are added: set hidden units apart in one function every list runs
 
 **What happened.** Hidden units left the matches in `selectMatches` alone; the builders added later for a compound's pair, a clock's units, and the pair a mark opens each listed their unit shown or not, one with a comment calling it the compound's own. Sean found a hidden unit offered as hidden from one typing and as a match from another.
 **Rule.** A rule over a kind of result is a function every builder of that result runs (`apart`), not a branch in the first builder written; a new builder is checked against the rule, not the comment. The same for a limit: a cut taken before the rule (core's 20) kept units past it off the hidden line, so the rule runs over every result and the cut comes after it.
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (added)
 
 ## 2026-10-20 — A worker's saved copy is a copy only when its parser found the chart in it
 
@@ -1309,10 +1566,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The brands' charts, 14,079 cells from twenty brands, print a comma decimal (Salomon's 21,5), a mixed or superscript fraction (Nike's 8 9/16, Under Armour's 11¹⁄₁₆), a vulgar fraction (Clarks' 49½), a half marked H (Asics SG's 9H), a zero-padded size (Clarks AU's 010), a unit on the number (Crocs' 290mm), a range (Birkenstock's 4 - 4 1/2, Crocs' 43-44), a pair in one cell (Crocs' M10 | W12, Salomon's 9.5 M / 10.5 W), and kids' labels (10.5C, 1Y, K5, 10.5-L). A reader that stripped letters first turned Salomon's "4M / 5 W" into one number and Brooks' repeated header into a row.
 **Rule.** One parser for every cell, in this order: a blank, a pair, a strict number (fractions, comma decimals, a trailing unit), a range kept with its ends and its text, and only then a label's number; a cell equal to its heading is a repeated header, not a row. The brand's text is kept beside every number so the product can print the cell as the brand does.
 
+**Promoted:** `docs/RESEARCH.md` ▸ "4. The process" (the data file: one parser for every notation the sources print)
+
 ## 2026-10-20 — Charts are compared in the range people buy in: a chart's ends distort a delta
 
 **What happened.** Nike's chart runs US 3.5 to 22; over every row its EU delta against ISO read −1.4 to +1.4, which says nothing, where over US men's 6 to 13 it is +0.8 to +1.4, the figure a visitor meets; the first table of `brands.py` had summarized every row.
 **Rule.** A delta between two charts is summarized over the rows most people use (shoe sizes: US men's 6 to 13, women's 5 to 11, UK 4 to 12, EU 36 to 47), the range said beside the figure; the ends stay in the data, never in the headline.
+
+**Promoted:** `docs/RESEARCH.md` ▸ "4. The process" (the data file: compared over the range people use)
 
 ## 2026-10-20 — A page's own words decide what its length column is, and a size guide can hide in a product page's panel
 
@@ -1326,25 +1587,35 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Sean's first message's screenshots were saved in the session's images folder and copied into the sources; the screenshots in his later messages the same turn were shown in the conversation and never written to disk, so Converse's, Crocs', Skechers', Reebok's, Under Armour's, and On's could not be filed.
 **Rule.** When screenshots arrive mid-turn, say so at once, keep the pasted text as the source of record, name the screenshots as shown and not saved, and ask for a re-send at a turn's start if the files matter: re-sent that way, all 36 landed and were filed the same evening. A filing script numbers new files after the folder's existing ones, never from 01: the On folder held six from the manual capture, and the FAQ shot overwrote the first until git gave it back (`54be5b7`, mended in the next commit).
 
+**Promoted:** kit `skills/orchestrate/SKILL.md` ▸ "6. Fallbacks" (screenshots sent while a turn runs: ask at a turn's start, name where each is filed)
+
 ## 2026-10-20 — A shape's logic is judged in a prototype on the record, not in scenes or prose
 
 **What happened.** The mock of the brand as the second value drew nine fixed scenes, one decision each, and the reply explaining the rethought shape ran long; Sean found the mock confusing and the text unparseable ("I just need to see it in action and then test it around"), and asked whether to prototype or build in production. An interactive prototype on the checked record (`docs/research/shoe-sizes-2/mocks/brand-proto.py`), a box to type into with example inputs and every row a tap, was built and published the same evening, and checked headless first: Playwright from `apps/web/node_modules/@playwright/test` by its absolute path (a script in the scratchpad does not resolve it through `NODE_PATH` under pnpm), typing each case, reading the rows, the note, and the page's errors, and measuring for horizontal overflow at a phone's width.
 **Rule.** For a question of logic (what the box reads, what a row shows, how a tap reacts), the artifact is a prototype on the real data with the product's grammar, not a set of scenes, and the reply is a few lines and the link; the decisions are recorded as proposed and settled after he has played. A static mock still serves a question of look.
+
+**Promoted:** kit `global/CLAUDE.md` ▸ "How Sean works" ("He decides by hand and eye": a logic or shape question gets an interactive prototype on the real data); `docs/decisions/0028-brand-charts.md` ▸ "Context" (the case)
 
 ## 2026-10-20 — A row that borrows another row's shape borrows its flags: every brand's row read as the box's own
 
 **What happened.** The brands' rows (ADR 0028) were built from `emptyRow(scaleUnit, from)`, which marks a row `inBox` when its unit is the box's; every brand's row on the box's scale was then "in the box", and a tap on New Balance's row only rested the cursor, as a tap on the box's own row does. The unit tests passed, since they asserted `inBox` on the box's own row alone; the browser test found it before the push.
 **Rule.** A row built by spreading another row's builder sets every flag the builder decides from its arguments (`inBox`, `approx`, `stepped`), and a test of a new row kind asserts which rows are the box's own, by listing them, not only that one is.
 
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (added)
+
 ## 2026-10-20 — A unit's name is a key, so a common word in it is typed into every category
 
 **What happened.** The foot's cm unit was named Foot length (ADR 0028), and `len`, typed for Length, found it inside the name, a second match after the category; the catalog's rule had kept `foot length` out of the aliases for that reason, and the name goes through the same index.
 **Rule.** A new unit's name is checked against the catalog's typed queries (`search.test.ts`'s sweeps, the web's match tests) before it ships; a match it adds after the category is acceptable and pinned, one it adds first is a rename.
 
+**Promoted:** `docs/UNITS-CATALOG.md` ▸ "6. Adding a category or unit" (added)
+
 ## 2026-10-20 — Core's tests read a record as a JSON module, not through node's fs
 
 **What happened.** The test holding core's brand charts to the research record reached for `node:fs`; core's tsconfig keeps `types: []` so nothing of node or the DOM reaches core (ADR 0003), and the test would not typecheck. `resolveJsonModule` is on in the base config, so `import record from '../../../docs/research/shoe-sizes-2/brands.json'` reads it under Vitest and TypeScript alike, cast to the shape the test needs.
 **Rule.** A core test that reads a file in the repo imports it as a module; a path relative to the test file, no `fs`, no `process`.
+
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (added); `docs/TESTING.md` ▸ "Parser" (the brands' test reads both files as JSON modules)
 
 ## 2026-10-20 — The bundle budget counts code loaded on demand, so data belongs outside the bundle
 
@@ -1360,10 +1631,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The table writes a value in two columns, the whole number right-aligned in the first and the rest after the decimal mark in the second, so every row lines up on the mark. A dash, and a brand's cell as printed (`10–10.5`), were written across both columns, right-aligned, which looked lined up while the second column was narrow; once a column of `.5`s or `–10.5`s gave it width, the dashes ended under the decimals and the ranges past the numbers, under nothing (Sean, 2026-10-20: "the off alignment centering is a no go").
 **Rule.** In a table that lines up on a mark, every cell takes the two columns: a dash is a whole number with nothing after it, and a printed range splits at its first number's end, the rest hanging after it as a decimal part does. Writing a cell across both columns is for a cell with no mark to line up on, a pair in its own notation or a message, and it is then right-aligned to the wider column's edge, not to the numbers'.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Values line up on the decimal point": a dash in the whole numbers' column, a printed range split at its first number's end, a value written whole right-aligned across both)
+
 ## 2026-10-20 — Words added inside a column that gives way count toward its fit
 
 **What happened.** The rows beyond their scale gained a word after the name (`British children · above its range`), written inside the names' cells. The table's fit hides a column in every row at once when any of its cells no longer fits whole, so on a phone the longest name with its word hid every name, the brand rows' with them, which a screenshot of the build caught (the browser test's `toContainText` reads hidden text too).
 **Rule.** Words added to a cell that gives way are a column of their own, marked `data-column` and named before the cell's own in the order that gives way (`GIVE_WAY`), so they go first and the cell stays; and a test of what a phone shows asserts visibility, not text.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": the words after the names a column of their own, going first); `docs/TESTING.md` ▸ "End to end" (added: visibility, not text)
 
 ## 2026-10-20 — Data core is given, not data it carries: a registry keeps core pure while the file travels by fetch
 
@@ -1384,27 +1659,41 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The ≈ before a value that rounds was written into the whole number's cell, which is right-aligned so the decimal points line up. The mark then ended wherever the number began: a digit further left for 10 than for 9, so a column of ≈ read as scattered (Sean, 2026-10-21, with the sizes: "the ≈ symbol has different alignment depending on the digits of the number it's in front of"). The same cell held the "<" and ">" of a value under its step or past its scale, and Both's second value was one right-aligned cell, its whole numbers drifting by the width of their fractions.
 **Rule.** In a column lined up on a mark, anything that is not part of the numeral is drawn apart from it, so it lines up down the table whatever the number's width: the ≈ of a value that rounds or is measured as a second item in the whole numbers' cell, set at the cell's start, a no-break space after it for its spacing, the sizer writing each row's mark and number as one line so the column is as wide as the widest of them and a mark never meets its own number (a wider number without a mark starts where the marks end, as it did when the mark was written with the number); a sign stays with its digits, since it is part of the numeral, and so do the < and > of a value under its step or past its scale, which bound that number (Sean, the same day: apart from its number a < was harder to read, where ≈ reads from afar). Not a column of the marks' own: built first, it took the mark's width from every table whose rows, hidden ones included, held a `< 0.01`, 19 px in a monospace theme, and Time's pair symbol lost its room at 320 px, which the browser suite's pair test found; a mark in the number's own cell costs width only where a row's mark and number together are the widest. A second value splits as the first does, into the same shape, rather than standing whole in one. One rule for every value cell, written where the rule lives (docs/DESIGN-SYSTEM.md, "Values line up on the decimal point"), never alignments kept apart.
 
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Values line up on the decimal point": the ≈ at the cell's start, the sizer writing mark and number as one line, < and > with their digits)
+
 ## 2026-10-21 — A row's label in a column that can switch off goes with it: what names a row is drawn whatever the settings
 
 **What happened.** A brand's row in Shoe size was named only by its brand, written in the names' column as a pair's name is; the scale's symbol beside it is every brand row's. Symbol only switches the names' column off, so every brand row read "≈ 9 US M" and nothing said which brand (Sean, 2026-10-21: "we seem to have lost the brand display with symbol only selected"). The column that gives way for room would have taken it too.
 **Rule.** Before putting a row's text in a column that a setting can switch off or the fit can hide, ask what names the row once that column is gone. A unit's row has its symbol; a brand's row has only its name, so the name is drawn whatever the names setting, sizes its column, and never gives way (`data-fits`), the optional columns going for it. A column that can go holds only what is good to have, never what identifies a row; the gallery shows the row in the state that hides the most.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": a column that can go holds only what is good to have; "A cell that reacts to its column": a brand's name never gives way, `data-fits`)
 
 ## 2026-10-21 — A regex expectation reads a no-break space as written, a string one normalizes it
 
 **What happened.** The table writes a no-break space after a mark and before a fraction (`≈ 6.30`, `6 1/4`). A browser test's `toContainText(/≈ 6\.30.*6 1\/4/)` failed with a received string that showed plain spaces: Playwright normalizes whitespace for a string expectation and when it prints what it got, but matches a regex against the text as written, where the no-break space is `\u00a0`.
 **Rule.** In a regex expectation over text that may hold a no-break space, write `\s` for the space (JavaScript's `\s` matches `\u00a0`), or use a string expectation, which normalizes; never trust the printed received string's spaces to say which character is there.
 
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (added)
+
 ## 2026-10-21 — A sizer cell with padding and no content still widens its column: render it only with content
 
 **What happened.** The table's sizer gained a stack of the brands' names so the names' column is never narrower than a brand's name. The cell carried the names' `pl-2`, and was rendered in every table, brand rows or not, so every names' column kept 8 px while the names were hidden, which took Time's pair symbol (`h:m:s`) the room it had in the monospace themes at a phone's width: the browser suite's pair test caught it, in Neo-noir alone.
 **Rule.** A sizer cell is rendered only where it has something to measure; padding on an empty cell is width the sizer does not mean. And the pair row's test in every theme at a phone's width is the gauge for anything that touches the table's columns.
+
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (added)
 
 ## 2026-10-21 — A kids' size column restarts at 1: a row's scale is told by the drop, never by the number
 
 **What happened.** US and UK children's sizes run to 13.5 and start again at 1 for youth, so a kids' chart holding 1 to 13.5 and then 1 to 7 is ambiguous number by number, and the brands print the letter (10.5C, 1Y, J1, 13K) on some pages and not others; a threshold on EU or the foot fails too, Converse's 13.5C being 198 mm and Vans' 1Y 190.
 **Rule.** Split a chart's rows at the first row whose size drops below the previous row's, the UK column by its own drop (a 1Y is a UK 13.5), a band that starts past the restart flagged by hand in the record; write the two kinds under different keys so the product never has to guess (ADR 0031).
 
+**Promoted:** `docs/UNITS-CATALOG.md` ▸ "6. Adding a category or unit" (a kids' chart's rows split at the restart at 1, a band past it flagged `youth`); `docs/decisions/0031-kids-charts-by-the-restart.md`
+
 ## 2026-10-21 — Vitest's project reporter swallows a test's console output: write a debug value to a file
 
 **What happened.** A console.log in a one-off test printed nothing under the project's reporter, twice, so the reading was written to a JSON file from the test and read back.
 **Rule.** For a quick look at a value inside the test runner, write it to a file beside the test and delete both after; no reporter flags to remember.
+
+**Promoted:** `docs/TESTING.md` ▸ "Commands" (added)
+
+Audited: 2026-12-05, through "2026-10-21 — Vitest's project reporter swallows a test's console output: write a debug value to a file" (the first sorting of the log, by the kit's `lessons` skill)

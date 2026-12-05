@@ -59,6 +59,33 @@ The method runs as one orchestrator and a few agents, each with one job and none
 - **Handoffs are files, not conversation**: each agent's result is read from its folder; the orchestrator keeps what the record needs in `docs/research/<topic>-N/` and drops the downloads.
 - **Safety, in every brief**: downloads in their own folders and scripts elsewhere, readers run with `python -I`; nothing personal (an email address, a name) in any request, header, or form; no bot check or paywall bypassed, a source behind one is "could not reach".
 - **Cost**: the checker alone took about 0.7 million tokens over 255 tool calls. A category's worth of figures earns a pair of reviewers and a checker; one figure takes one reviewer and the checker.
+- **The data file, where a pass gathered figures** (`brands.py`, 2026-10-20): it reads every keeper by its values, one parser for every notation the sources print, compares over the range people use, and writes the doc's table between markers, so a correction regenerates the record and nothing is typed twice. Live reads of charts the record already holds are compared cell by cell first (`sources.py`, shoe-sizes-3's Table 5), so a re-scan is never run on a hunch.
+
+Run in waves, the kit's `orchestrate` skill arranges who does what; what it reads from here is below (moved from the project's old copy of that skill, 2026-12-05).
+
+**What a brief reads, by job.** Sections, not whole docs, so an agent is not drowned:
+
+| Job                                 | Read                                                                                                                                                                                                                   |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A figure or a size table            | docs/RESEARCH.md §1 to §4; the category's catalog section (docs/UNITS-CATALOG.md); the research doc of the nearest precedent (docs/research/cooking-2.md §1 to §2)                                                     |
+| A practice: design, interaction, IA | docs/RESEARCH.md §8; the UX-SPEC section the practice touches; docs/PLAN.md §2's bullet on it; our own evidence in docs/research/findings-friends-1.md                                                                 |
+| Search and pages                    | docs/SEO.md; docs/research/seo-1.md's section on the question                                                                                                                                                          |
+| A build piece                       | CLAUDE.md's non-negotiables and recipes; docs/ARCHITECTURE.md's rows for the files; the UX-SPEC section; docs/DESIGN-SYSTEM.md's pattern for the part; docs/TESTING.md's row for the spec file; the kit's `ship` skill |
+
+**Cost precedents here**, for a wave's estimate (the actuals of each wave are in its pass's doc):
+
+- Cooking's checker, no `check` notes: 0.7 million tokens, 255 calls.
+- Five research workers at 150 calls: 1.5 to 2.5 million.
+- The demand map's two checkers, 81 rows with `check` notes (2026-10-19): 0.54 million, 100 calls (44 rows of web quotes and probes in 37 calls; 37 rows of standards with a scanned PDF in 63).
+- The brands' charts' three checkers, 287 cells and claims (2026-10-20): 0.76 million, 110 calls (105 rows over 19 pages in 31; 68 rows over 16 pages and files in 34; 114 rows against 95 local screenshots, texts, and PDFs in 45).
+- So a checker over cells is budgeted by its pages and screenshots, about two calls a page and one a screenshot, never by its rows.
+- A wave of two checkers' reports cost the orchestrator about 230 thousand tokens of context, a report landing twice: once as the reply, once as the save of it.
+
+**Context-gauge estimates against the measured figure** (the gauge corrects the estimate each time; the close gives the estimate alone, one line):
+
+- The demand map's wave 2 close: high by a factor of two (a smaller window assumed).
+- Its wave 3 close: 35 % estimated, 38 % measured.
+- The sources pass before its wave 3 (2026-10-21): 76 to 80 % estimated, 67 % measured; the next one low by as much.
 
 ## 5. Re-opening a figure
 
@@ -102,7 +129,7 @@ A figure has a kind (§1) and a rule computes it; a formula or a calculation is 
 - **Neither contrarian nor deferential.** A break with a convention takes a stated reason and a way to check it; so does following one against our own evidence. Aesthetics and atmosphere are reasons (the themes, a wordmark at play), recorded as such, within the floors that never move: accuracy, accessibility, the budgets.
 - **Reversible first.** A practice we are unsure of ships as a trial, one revertable commit, measured after; the five-person test waits for traction, and friends' rounds and the counts stand in.
 
-Run with agents, workers gather by layer and checkers read the sources; the orchestrator decides (§4, "How the work is split"; the `orchestrate` skill).
+Run with agents, workers gather by layer and checkers read the sources; the orchestrator decides (§4, "How the work is split"; the kit's `orchestrate` skill).
 
 ## 9. Filling a conventional fact's gaps: the tiers
 
@@ -115,3 +142,19 @@ A body's or a brand's table answers only what it prints (§1). Where the product
 5. **Third-party measurements and reports**: measured internal lengths (RunRepeat) by the measured-fact rule (§2), a median across sources; forums and resale sites as leads only; each source paused with Sean for its reputability before it counts. Read 2026-10-21 (docs/research/shoe-sizes-3.md §9): two labs at a US men's 9, every brand's shoe within a third of a size of the pack inside while the brands' printed feet spread a size and a half in two families (ISO's grid; a size above), so a measurement corroborates a convention's level and never chooses one; the decisions it feeds are that doc's §5.
 
 A brand that prints no column for the scale in focus shows its size on its own scale with that scale's symbol, the row saying `prints no EU`; a foot off a chart's ends stays a dash, `off its chart`; a child's foot is off every adults' chart and reads the brand's kids' chart, one per brand composed from its age bands, its rows split at the restart at 1 onto ISO's children's and adult scales (ADR 0031, 2026-10-21), the row saying `kids`; off at Brooks, which prints none. The tier is disclosed in the row, never only in the note, so a filled figure is never mistaken for a printed one.
+
+## 10. Fallbacks met on the shoe passes
+
+What the brands' sites did on the brands' charts run (docs/research/shoe-sizes-2.md §6) and the sources pass (docs/research/shoe-sizes-3.md §6), for the next brief that names them. The general rule behind each is in the kit's `orchestrate` skill, §6; these are the cases (moved from the project's old copy of that skill, 2026-12-05).
+
+- **Home sites that refuse scripts and the fetcher** (Akamai, Cloudflare, a bot check): seven of the twenty brands everywhere, four more at home.
+- **Regional sites that answered**: Puma AU and NZ, Asics NZ and SG, Brooks AU, converse.ca, Reebok CA.
+- **A column the home chart lacks**: Brooks UK prints foot lengths; Reebok AU prints UK and EU.
+- **Clarks**: its GB and US pages join only on their UK size, the join checked row by row.
+- **Crocs' size chart** shows "Loading…" and carries its words and its column's label in the page's embedded data.
+- **Crocs' measuring steps**: a checker's "not on the page" against a saved copy that holds the words; the copy stands on its date, the dissent beside it.
+- **Salomon**: its wide-foot line sits in its kids' snowboard boots' entries, so a claim's words name the chart or entry they sit in.
+- **RTINGS**: internal lengths are in the pages' HTML for search engines and marked members-only, so paywalled; its free table gates its columns, read in the column definitions before any value.
+- **Forums**: Reddit refused three ways, and communities behind Cloudflare; a thread wanted is read in my browser.
+- **Saved page text as a cross-check**: three brands' charts sat in a browser worker's saved texts, 393 cells for no call.
+- **A re-scan settled from data in hand**: the browser worker's live reads against the record, 1,221 cells equal, before any agent was spent.

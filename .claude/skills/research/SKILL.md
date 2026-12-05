@@ -62,8 +62,8 @@ Requested scope: `$ARGUMENTS`
 
 ## 8. Report to Sean
 
-Short, plain, in this order: what kind each fact is and the rule that decided it; what moved and why, the largest first; what the check found; what is thin and what would settle it; what was set aside from any suggestion he brought, with the reason each. Then ship (the `ship` skill) unless he asked to hold.
+Short, plain, in this order: what kind each fact is and the rule that decided it; what moved and why, the largest first; what the check found; what is thin and what would settle it; what was set aside from any suggestion he brought, with the reason each. Then ship (the kit's `ship` skill) unless he asked to hold.
 
 ## 9. A practice rather than a figure
 
-A way of doing something (a pattern of design, interaction, code, or process) has no kind: gather it in the layers of docs/RESEARCH.md §8, each layer apart, every finding with its layer and evidence level (measured, reasoned, asserted), then decide by the project's principles and record the reasoning where decisions go. Run with agents, the `orchestrate` skill arranges the workers and the checkers; this skill's steps still decide.
+A way of doing something (a pattern of design, interaction, code, or process) is not this skill's job: use the kit's `research-practice` skill, with docs/RESEARCH.md §8 as the method doc (the layers, the evidence levels, and how this project decides). Run with agents, the kit's `orchestrate` skill arranges the workers and the checkers; for a figure, this skill's steps still decide.

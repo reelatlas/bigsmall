@@ -202,6 +202,7 @@ A phone or tablet is used by tapping, and the on-screen keyboard is needed only 
 - **Done finishes.** The keyboard's Enter key, labelled Done (a check on some keyboards), does what Enter does in the box (takes the typed unit's best match, works out arithmetic) and then puts the keyboard away.
 - **The category menu** chosen by a tap closes with focus on its button, as the theme menu does, so a screen reader keeps its place.
 - **Mouse and keys keep the desktop's flow.** This is decided by each press, not by the device: after a mouse click or a key, the caret goes back to the box as described above, so a tablet with a trackpad and a keyboard works as a desktop does, and a laptop's touch screen as a phone does.
+- Tab past the page's first or last control leaves for the browser's own controls, as it should: nothing holds focus inside the page but a modal dialog while it is open (WCAG 2.1.2), and the DOM order puts what matters first (2026-10-07).
 
 ## 9. Undo, redo, and Escape
 

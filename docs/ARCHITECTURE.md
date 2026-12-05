@@ -50,6 +50,8 @@ A unit marked in steps (`step`: a shoe scale's half size) is written to its step
 
 Every conversion is `from → base → to`. Nothing chains through a third unit, so error never accumulates beyond two floating-point operations.
 
+- A feature of one category keys on the category, or on a flag that names its meaning, never on the kind of arithmetic its units happen to share: the kinds say how a unit converts, not what it is (As a change is Temperature's by name, `state.ts`; 2026-10-20).
+
 ## apps/web
 
 | Path                        | Responsibility                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
@@ -145,6 +147,9 @@ Every conversion is `from → base → to`. Nothing chains through a third unit,
 
 Astro renders every page to static HTML. JavaScript ships for components marked `client:*` and for an Astro component's own `<script>` (the wordmark's), and only islands carry the framework: Preact, with `preact/compat` answering the components' `'react'` imports (ADR 0007). A TSX component used without a directive (the icons inside Astro components) renders to plain markup. Rule of thumb: if a thing can be HTML plus a few lines of inline script, it is not an island. The header menus are the worked example: ThemePicker and ShortcutsHelp are Astro markup driven by one controller in the inline script of `Base.astro` (its attributes are in docs/DESIGN-SYSTEM.md, "Fluid shells"), so they work before any bundle loads and add none (ADR 0002, outcome note). The page's toolbars and planes are driven from the same script (ADR 0014).
 
+- An island renders with `client:load`, never `client:only`: in dev Astro inlines only the CSS of the server's module graph, where a client-only island never appears, so its classes can be missing (2026-10-07).
+- The inline script may own an attribute on an island's element (the toolbars' roving tabindex) only while the island never passes that attribute as a prop, and it settles every toolbar again whenever it acts, since an element the island draws after hydration starts without it (2026-10-08).
+
 ### Theming
 
 A theme is a set of CSS custom properties on `[data-theme="id"]`. Components consume semantic tokens through Tailwind utilities (`bg-canvas`, `text-ink`, `rounded-md`) that resolve to those properties at runtime, so switching themes touches one attribute on `<html>`. Details in [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) and [THEMING.md](THEMING.md).
@@ -155,6 +160,9 @@ The converter state lives in the island and serializes to the URL (format in doc
 
 - Anything the user edits in the converter, the calculator's entry included, lives in the reducer's state and its one history; panels are views of that state, so undo always takes back the last thing done, wherever it was done. Settings aside: they are preferences, kept out of the history and the URL (ADR 0018).
 - Behavior that depends on timing takes the time in the action (`at`) and decides in the reducer: the component only reports when things happened, and tests pass explicit times rather than faking timers.
+- When several children report state to a parent, the report is keyed by child and the parent derives the combined value, so one child's "nothing" never overwrites a sibling's "something" (2026-10-06).
+- Every view a control reads carries the state the control names (the units and the matches both carry the category), so no control rebuilds it from a stand-in that agrees only some of the time, and its test covers each state that reaches it (2026-10-07).
+- A choice from a list that grows (the sketchbook's rotation) is saved as what was left out, so whatever joins the list later joins the choice, and Copy settings writes it the same way (2026-10-15).
 
 ## Build and runtime
 
@@ -164,6 +172,8 @@ The converter state lives in the island and serializes to the URL (format in doc
 - `scripts/seo-check.mjs` holds every page in the built sitemap to the SEO contract, and every page left out of it to `noindex` (`pnpm seo:check`, docs/SEO.md §1).
 - Hosting is Vercel, with `bigsmall.work` as the main domain (ADR 0008). The Vercel project is `apps/web` with its Astro preset, and `apps/web/vercel.json` adds the headers; setup, releases, and rollbacks are in docs/DEPLOYMENT.md. The build is a static site, so any static host can serve it.
 - A few kilobytes of code load with the page and run nothing until needed (the wordmark's motion). `import()` is only for code far larger than the preload helper Vite wraps it in (about 0.8 KB gzipped), and a new chunk must show up in `pnpm bundle`.
+- A dependency's install script runs only once it is approved by name under `allowBuilds` in `pnpm-workspace.yaml` (pnpm 12 ignores the older `onlyBuiltDependencies`), with a comment saying why; never all of them (2026-10-06).
+- A package newer than pnpm's release-age policy allows gets no exception: the newest release old enough to pass is taken, unless the newer one fixes something needed (2026-10-06).
 
 ## How to extend
 
@@ -187,3 +197,11 @@ The converter state lives in the island and serializes to the URL (format in doc
 - Around a change that moves focused elements in the page (a reorder, a list swapped), note `document.activeElement` before it and focus it again in a layout effect after, if it lost focus: a browser drops focus from whatever it moves (docs/LEARNINGS.md, "Moving an element drops the focus inside it"; `SystemRows`). Moving focus to a field another render creates waits for that render the same way.
 - A type or an interface is exported only where another file reads it; a component's `Props` interface stays local unless a caller needs it (`CheckboxProps`, read by `TriCheckbox`), so an export is a reader's claim, never a habit (the tidy of 2026-10-18).
 - A special character gets a named constant, built once with `String.fromCharCode` (`MINUS` and `NBSP` in core's `format.ts` and `parse.ts`, which the calculator and the table import; `DIGIT_GROUP` in the wordmark's), never a Unicode escape in source, and regexes are built from those constants.
+- A custom hook or a memoized callback that measures through a ref hands the ref object itself to a module-level function that reads `.current` (`fitField(name, texts)`, `fitColumns(grid, columns)`): the React Compiler's lint flags a change to a hook's argument and infers `.current` as a callback's dependency (2026-10-07, 2026-10-08).
+- One key press does one thing: a document listener checks `event.defaultPrevented` first, every handler that consumes a key (the inline script's too) calls `preventDefault()`, and a popover opened from a toolbar control listens for Escape in the capture phase, so it closes before the toolbar's controller acts (2026-10-07, 2026-10-11).
+- A focus rule is written against the parts it is about (the box and its table, `fieldRef` and `placeRef`), never against the wrapper that holds them today (2026-10-08).
+- A value a timer or a running effect acts on later is read when it fires, through a ref, never captured when the work was set up: a child's effect runs before its parent's, so a setting the parent loads after its first render reaches the child's running work only that way (the sketchbook's play; 2026-10-15).
+- An element a measurement hides by writing to the DOM (`useFieldFit`'s `hidden`) is rendered with the measurement's own result, prop for prop: a render writes only what changed in its props, so a prop it never sets leaves the measurement's write in place. An exception goes upstream, in what the measurement is given (2026-10-19).
+- A rule over a kind of result is one function every builder of that result runs (`apart`: hidden units set apart in every list), never a branch in the first builder written; a limit is cut after the rule, and a new builder is checked against the rule, not a comment (2026-10-20).
+- A row built by spreading another row's builder sets every flag the builder decides from its arguments (`inBox`, `approx`, `stepped`), and a test of a new row kind lists which rows are the box's own, not only that one is (2026-10-20).
+- A core test that reads a file in the repo imports it as a JSON module by a path relative to the test, never through `node:fs` or `process`, since core's config keeps node's types out (ADR 0003; 2026-10-20).

@@ -168,7 +168,7 @@ bigsmall/
 │   ├── SEO.md
 │   ├── decisions/               ADRs
 │   └── research/                feedback rounds, findings, labs/ (the retired labs index)
-├── .claude/skills/              tidy, save, ship, research, orchestrate: the working routines
+├── .claude/skills/              research: the project's own routine (tidy, save, ship, orchestrate are the kit's)
 ├── packages/
 │   └── core/                    @bigsmall/core
 └── apps/
@@ -242,7 +242,8 @@ WCAG 2.2 AA throughout. Specifically:
 | `docs/LEARNINGS.md`        | Dated log of gotchas and best practices                                                                                                                                              | Something is learned                                    |
 | `docs/research/`           | Usability test scripts, the feedback rounds and their findings log, and the research passes with their data, workers' files, and mocks (cooking-2, demand-map-1, shoe-sizes-1 and 2) | A test, a feedback round, or a research pass runs       |
 | `docs/research/labs/`      | The retired labs index, with each lab's screenshots                                                                                                                                  | A lab retires                                           |
-| `.claude/skills/`          | The working routines: tidy, save (a handoff), ship, research, orchestrate (waves of agents); how they evolve is `CLAUDE.md`, "How the docs and skills evolve"                        | A routine changes, in the same commit as what taught it |
+| `.claude/skills/`          | The project's own routine, `research` (figures by kind); `tidy`, `save`, `ship`, and `orchestrate` are the kit's, read through CLAUDE.md's Profile                                   | A routine changes, in the same commit as what taught it |
+| `docs/TIDY-CHECKLIST.md`   | What a tidy walks over the files in scope, and this repo's scopes (the Profile's `tidy-checklist`)                                                                                   | A rule in a doc it draws on changes                     |
 
 Rule of thumb: if a future session would have to rediscover it, write it down.
 

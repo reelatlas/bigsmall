@@ -467,7 +467,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The case for Preact had been an estimate ("about 30 KB back"). A spike in a separate worktree measured 55.3 KB back, a faster time to interactive, and the four compat differences above, with the full suite green, before the owner chose.
 **Rule.** For a change of foundation, run the spike on its own branch and worktree (its own dev server port), and bring the owner measured numbers and the list of source changes it took.
 
-**Promoted:** kit `practices/testing-gates-and-shipping.md` ▸ "Branches and worktrees" (kit: pending); `docs/decisions/0007-preact-compat.md` ▸ "Context" is the worked example
+**Promoted:** kit `practices/testing-gates-and-shipping.md` ▸ "Options Sean picks from" (T43); `docs/decisions/0007-preact-compat.md` ▸ "Context" is the worked example
 
 ## 2026-10-06 — Fit moving text instead of clipping it
 

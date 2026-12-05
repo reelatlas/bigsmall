@@ -85,21 +85,21 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** `pnpm add` failed with ERR_PNPM_IGNORED_BUILDS for esbuild. The older `onlyBuiltDependencies` key in pnpm-workspace.yaml was ignored; `allowBuilds: { esbuild: true }` worked.
 **Rule.** Approve build scripts per package under `allowBuilds` in pnpm-workspace.yaml with a comment saying why. Never approve everything.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "Build and runtime" (install scripts approved by name under `allowBuilds`); kit `practices/testing-gates-and-shipping.md` ▸ "Mechanisms worth copying" (kit: pending)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Build and runtime" (install scripts approved by name under `allowBuilds`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — TypeScript 7 drops the JavaScript compiler API
 
 **What happened.** `typescript@7.0.2` (npm `latest`) ships only the native `tsc` plus `unstable/*` APIs; `lib/typescript.js` is gone. typescript-eslint (wants <6.1) and @astrojs/check (wants ^5 || ^6) cannot load it.
 **Rule.** Stay on TypeScript 6.x, the bridge release with identical semantics and a config already clean for 7, until typescript-eslint and @astrojs/check support 7. Then bump one line. Check `pnpm view <tool> peerDependencies.typescript` before upgrading. See ADR 0005.
 
-**Promoted:** `docs/decisions/0005-toolchain-policy.md` ▸ "Decision" 3 (TypeScript 6.x until typescript-eslint and @astrojs/check support 7); kit `practices/testing-gates-and-shipping.md` ▸ "Mechanisms worth copying" (kit: pending)
+**Promoted:** `docs/decisions/0005-toolchain-policy.md` ▸ "Decision" 3 (TypeScript 6.x until typescript-eslint and @astrojs/check support 7); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — ESLint 10 and the JSX accessibility plugin
 
 **What happened.** eslint-plugin-astro 3.x requires ESLint 10; eslint-plugin-jsx-a11y 6.10.2 declares ESLint ≤ 9. A grep of the plugin found none of the context APIs ESLint 10 removed, and it runs cleanly.
 **Rule.** Keep ESLint 10. The peer override lives in pnpm-workspace.yaml with its reason. Re-check when jsx-a11y publishes a new major, or move to eslint-plugin-jsx-a11y-x if the Astro plugin adopts it.
 
-**Promoted:** `docs/decisions/0005-toolchain-policy.md` ▸ "Decision" 2 and "Consequences" (the jsx-a11y override, its reason in `pnpm-workspace.yaml`); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/decisions/0005-toolchain-policy.md` ▸ "Decision" 2 and "Consequences" (the jsx-a11y override, its reason in `pnpm-workspace.yaml`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — Interactions that must work before hydration
 
@@ -113,7 +113,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** `.claude/launch.json` with backslash paths failed ("C:rogram Files"); the launcher re-escapes backslashes. pnpm's global shim is a native `pnpm.exe`, and the app's shell does not have Node on PATH.
 **Rule.** In `.claude/launch.json` (gitignored, machine-specific) use forward slashes and run pnpm through Node explicitly: `C:/Program Files/nodejs/node.exe` with `C:/Users/<you>/AppData/Roaming/npm/node_modules/pnpm/bin/pnpm.mjs dev --host 127.0.0.1 --port 4321`. Screenshots time out while the app window is hidden; verify with page text instead.
 
-**Promoted:** kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here" ("The Claude desktop preview launcher"); the screenshot timeout beside it (kit: pending)
+**Promoted:** kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here" ("The Claude desktop preview launcher"); the screenshot timeout beside it; the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — Backslash escapes in files written through tool calls
 
@@ -147,7 +147,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Any island that takes typed input needs a ready mark for tests, and an inline listener that captures early keystrokes for users (built 2026-10-08, docs/UX-SPEC.md §13). `useSyncExternalStore` with a server snapshot of `false` is the effect-free way to know you are on the client.
 **Since then.** On Preact, compat's `useSyncExternalStore` ignores the server snapshot, so `useIsHydrated` is a store that turns true when first subscribed (ADR 0007, and "preact/compat's useSyncExternalStore has no server snapshot" below).
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (`ready(page)` after every `goto`, before typing); `docs/UX-SPEC.md` ▸ "13. Edge cases" (typing before the code loads is kept); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (`ready(page)` after every `goto`, before typing); `docs/UX-SPEC.md` ▸ "13. Edge cases" (typing before the code loads is kept); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — A browser test found a real handoff bug
 
@@ -181,7 +181,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** When several children report state to a parent, key the report by child (`onBrowse(boxId, value)`) and derive the combined value in the parent. Never let a child's "nothing" overwrite a sibling's "something".
 **Superseded in part (2026-10-06).** `onBrowse` is gone, and so, later, the Back row and two boxes (ADR 0013). The general rule stands.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (reports keyed by child); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (reports keyed by child); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — Rounded shells need overflow-hidden
 
@@ -252,7 +252,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** A component was rewritten with a block that used a new constant, and the constant was added by a second command a moment later. Vite transformed the file between the two writes and kept serving that version: "backRow is not defined" crashed the island in the browser pane and in the next Playwright run, although the file on disk was correct and every static check passed.
 **Rule.** Make each file change in one write. If a page or the browser suite fails in a way the source cannot explain, read the browser console, then restart the dev server before touching code (see the earlier entry on stale modules).
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (a file changed in one write; a dev server restarted before code is touched); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (a file changed in one write; a dev server restarted before code is touched); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — jsx-a11y cannot see attributes passed through a spread
 
@@ -285,7 +285,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Hover opens a peek after a short pause and closes it shortly after the pointer leaves the whole shell (trigger and panel are one element, so moving onto the panel keeps it). A click pins it, Escape always closes it, and touch never peeks because a tap is a click. Delegate with `pointerover` and `pointerout` and compare `relatedTarget`, because `pointerenter` does not bubble and the inline script runs before the elements exist.
 **Retired** 2026-10-15: the shortcuts map opens on a click only (Sean), so nothing on the page shows content on hover now. The rule stands for any hover content added later.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "States" (content shown on hover, WCAG 1.4.13; retired 2026-10-15 for the shortcuts map, kept for any hover content added later); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "States" (content shown on hover, WCAG 1.4.13; retired 2026-10-15 for the shortcuts map, kept for any hover content added later); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — A focus-within edge lingers on a ghost trigger
 
@@ -359,7 +359,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** CI warned that checkout, setup-node, and pnpm/action-setup v4 target Node 20. That is each action's own runtime (`runs.using` in its `action.yml`), separate from the Node 24 our code runs on. The current majors (checkout 7, setup-node 7, upload-artifact 7, pnpm/action-setup 6) run on Node 24 with our inputs unchanged. But pnpm/action-setup's `v6` tag still points at 6.0.10, and pnpm 12 support only arrived in 6.1.0 (pnpm/action-setup#289, open).
 **Rule.** Before bumping an action, resolve its major tag to a release (`gh api repos/<owner>/<repo>/git/refs/tags/v6`) and read the notes up to the newest. When the tag lags, pin the exact release with the reason in the workflow (6.1.0 is an immutable release, so that tag cannot move), and go back to the major tag at a milestone review once it catches up. Weigh `pnpm/setup` then too: the successor for pnpm 11 and later, it also installs Node, so it would replace two steps.
 
-**Promoted:** `docs/TESTING.md` ▸ "CI" (a major tag resolved before a bump; a lagging tag pinned with its reason); kit `practices/testing-gates-and-shipping.md` ▸ "CI" (kit: pending)
+**Promoted:** `docs/TESTING.md` ▸ "CI" (a major tag resolved before a bump; a lagging tag pinned with its reason); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — CI runs on a named Ubuntu image
 
@@ -403,7 +403,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** An edit script used `text.replace(old, newText)` where `newText` held the regex `'[eE][+−-]$'`. JavaScript reads `$'` in a replacement string as "the rest of the original text", so the second half of the file was pasted in again.
 **Rule.** In scripts that edit files, pass a function as the replacement (`text.replace(old, () => newText)`) or use `split(old).join(newText)`, which take the text literally. The repository's edit helper already does.
 
-**Promoted:** nothing in this repo: a pitfall of any edit script; kit `practices/testing-gates-and-shipping.md` ▸ "Mechanisms worth copying" (kit: pending)
+**Promoted:** nothing in this repo: a pitfall of any edit script; the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — One undo history for everything the user does in the converter
 
@@ -423,7 +423,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** `pnpm build` twice produced no `dist/index.html` after a command had left the shell's working directory inside `apps/web/dist/_astro`. Windows will not delete a folder that is a process's working directory, so the build could not clear its output.
 **Rule.** Inspect build output with paths from the repository root (`ls apps/web/dist/_astro`), not by changing into it.
 
-**Promoted:** nothing in this repo: a Windows fact; kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here" (kit: pending)
+**Promoted:** nothing in this repo: a Windows fact; kit `docs/MACHINES.md` ▸ sean-ryzen7 ▸ "What breaks here"; the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — Taking a layer out of flow collapses its box
 
@@ -460,7 +460,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** `@astrojs/preact` 6.0.6 came out the day of the switch; installing it made pnpm add a release-age exception to `pnpm-workspace.yaml`.
 **Rule.** Take the newest release old enough to pass the policy (6.0.5 here) rather than adding an exception, unless the newer one fixes something we need.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "Build and runtime" (no release-age exception); kit `practices/testing-gates-and-shipping.md` ▸ "Mechanisms worth copying" (kit: pending)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Build and runtime" (no release-age exception); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — Measure a framework switch on a branch before deciding it
 
@@ -493,7 +493,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Measuring phrases inside a closed `<details>` returned zero widths, so everything "fit"; and the lab's cells, being buttons, centered two-line phrases that the header sets flush left.
 **Rule.** Measure only what is rendered: show or hide a measured group with state, not `<details>`. Give a measured line its own `text-left`, so the container it sits in cannot change it.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" (only what is rendered is measured); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" (only what is rendered is measured); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — A background tab pauses requestAnimationFrame
 
@@ -518,7 +518,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Checking the calculator in the browser pane, the computer tool's `type` action left the display unchanged: it inserts text, which a focused button ignores, so no keydown reached the calculator's listener. `key` sent real presses but "shift+6" arrived as "6", not "^". Five keydown events dispatched in one script also all read the entry from before the first, since Preact renders between tasks, not between events of one task.
 **Rule.** Drive key handlers in the pane with `key` actions (or on-screen buttons for shifted symbols), and in scripts one task per key. Playwright's `keyboard.type` sends real key events and is the reference.
 
-**Promoted:** nothing in this repo: a fact of the preview pane's tools; kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
+**Promoted:** nothing in this repo: a fact of the preview pane's tools; the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-06 — Size a control to the widest of its labels with a stacked grid
 
@@ -555,28 +555,28 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Setting up hosting, Vercel's documentation showed it maps a `lockfileVersion: 9.0` lockfile to pnpm 9 or 10 and offers no newer pnpm on its own, while this repository pins pnpm 12.9.1, whose settings (`allowBuilds`) pnpm 10 does not read.
 **Rule.** Turn on Corepack in the Vercel project (`ENABLE_EXPERIMENTAL_COREPACK=1`) so the root `packageManager` field decides, and keep what the Astro preset does not cover in `apps/web/vercel.json` rather than the dashboard. After bumping pnpm, check the version in the next build log (docs/DEPLOYMENT.md).
 
-**Promoted:** `docs/DEPLOYMENT.md` ▸ "How it works" (pnpm through Corepack) and "The Vercel project" step 3 (`ENABLE_EXPERIMENTAL_COREPACK`); kit `practices/testing-gates-and-shipping.md` ▸ "Deploys" (kit: pending)
+**Promoted:** `docs/DEPLOYMENT.md` ▸ "How it works" (pnpm through Corepack) and "The Vercel project" step 3 (`ENABLE_EXPERIMENTAL_COREPACK`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — A page kept out of search names no canonical address
 
 **What happened.** The first launch build gave the not-found page a canonical link to `/404/`, though it answers every unknown address, and gave the `/dev` pages both `noindex` and a canonical link, which tell search engines opposite things.
 **Rule.** One prop decides both: `Base`'s `noindex` writes the robots tag in place of the canonical link. A browser test checks the converter page names its canonical address and the dev pages name none.
 
-**Promoted:** `docs/SEO.md` ▸ "1. The contract" (a page left out of the sitemap is `noindex` and names no canonical address); kit `practices/frontend-and-design-system.md` ▸ "SEO" (kit: pending)
+**Promoted:** `docs/SEO.md` ▸ "1. The contract" (a page left out of the sitemap is `noindex` and names no canonical address); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — Tab leaving the page for the browser is correct
 
 **What happened.** Sean noticed that Tab and Shift+Tab, past the first or last control, move focus into Chrome's own controls (the tabs, the address bar, Ask Gemini) and asked whether focus should stay in the app.
 **Rule.** Never hold focus inside a page: that is a keyboard trap (WCAG 2.1.2), and keyboard users need the Tab cycle to reach the address bar and other tabs. Only a modal dialog holds focus, and only while it is open. Within the page, order the DOM so Tab reaches what matters first, as the boxes do (docs/UX-SPEC.md §8).
 
-**Promoted:** `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" (Tab leaves the page; only a modal holds focus); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" (Tab leaves the page; only a modal holds focus); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — Move focus to another field after the commit renders
 
 **What happened.** Enter that commits a unit now moves the caret to the other box. Focusing it inside the key handler would run its focus handler with the props from before the commit: a box that just got its category would highlight the row the unscoped list had there, the Back row, instead of the best match.
 **Rule.** When an action moves focus to a component its own state change affects, record the request in state and move focus in a layout effect once the commit has rendered, still before the next key (the converter's `entered`). A browser test checks the other box opens with its best match highlighted.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" ("Moving focus to a field another render creates waits for that render the same way"); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" ("Moving focus to a field another render creates waits for that render the same way"); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — Vercel hides plain GitHub checks behind "Show All Checks"
 
@@ -603,7 +603,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** In a custom hook, do the DOM work in a module-level function and pass it the ref object itself (`fitField(name, texts)`), reading `.current` there. The hook body then neither changes an argument nor depends on a `.current`.
 **See also** "A memoized callback that reads only a ref's current loses its memoization".
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (a ref handed whole to a module-level function); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (a ref handed whole to a module-level function); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — A column spanning two rows stretches the first
 
@@ -638,7 +638,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** In a menu that closes when focus leaves, keep focus put when a choice is pressed (`preventDefault` on `mousedown` inside the panel), as the smart input's list does for its rows. Apply the pick on release, not on click, where radios are involved: the arrow keys check radios with a click of their own.
 **See also** "A panel that closes on blur closes when its focused control disables or leaves".
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (a shell never closes on a bare blur; a press on a choice keeps focus put); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (a shell never closes on a bare blur; a press on a choice keeps focus put); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — A test that reads a duration's text fails against the build
 
@@ -654,14 +654,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** When one name is contained in another on the same page ("Value" in "First value"), pass `exact: true`, or scope the locator to a container.
 **Came back (2026-10-08).** Four selectors for the calculator icon, "Calculator", also matched its own close button, "Close calculator", and worked only because the calculator was closed whenever they ran. The third tidy pass made them exact. **Promoted** to docs/TESTING.md, "End to end".
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (a locator named `exact: true` where one name holds another, or scoped to a container); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (a locator named `exact: true` where one name holds another, or scoped to a container); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — A radio group with nothing checked focuses the first without checking it
 
 **What happened.** The category menu, opened before any category was chosen, moved focus onto its first radio, as the theme menu does; but with nothing checked, Enter read the checked radio, found none, and closed without choosing Length, the choice visibly in focus. In a radio group with nothing checked, focus lands on a radio without checking it, and the first arrow press checks the next one.
 **Rule.** A menu of radios that chooses on Enter takes the radio Enter was pressed on (`event.target`), not `:checked`, which is the same radio once anything is checked and the right one before.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (a menu of radios: arrows preview only what costs nothing; Enter takes `event.target`); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (a menu of radios: arrows preview only what costs nothing; Enter takes `event.target`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — A cursor kept across a change it did not make lands on a stale row
 
@@ -676,7 +676,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The selection lab's category menu applied a category on every radio change, copying the theme menu, whose arrows preview themes. In the converter, choosing a category takes the unit out of the box and is an undoable step, so arrowing past three categories would have lost the unit and left three steps to undo.
 **Rule.** Previewing on change suits choices that cost nothing to try (themes). A choice that changes the user's work moves without applying, and applies on Enter or a click; Escape then closes without changing anything.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the bullet added with "A radio group with nothing checked"); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the bullet added with "A radio group with nothing checked"); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-07 — A page-wide key must yield to what the key already did
 
@@ -691,7 +691,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The category menu took its value from the table's view, and the matches' view carried no category, so while a unit was typed the menu fell back on the box's unit. With a unit in the box that named the same category; with a category chosen and no unit, the menu read "Choose a category" while the table still ranked that category's matches first. The second tidy pass found it by trying both states.
 **Rule.** Every view a control reads carries the state the control names (the units and the matches both carry the category the converter is in; the start, by definition, has none), so no consumer rebuilds it from a stand-in that agrees only some of the time. A control's test covers each state that reaches it: here, with and without a unit in the box.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (every view carries the state its controls name); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (every view carries the state its controls name); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-08 — An inline script can keep an attribute on an island's element
 
@@ -721,21 +721,21 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The category menu chose on `pointerup` and closed. On a touch screen the browser sends its mouse events and click after `touchend`, at the tap's place, so they landed on the box the closed menu had covered, focused it, and brought the keyboard up. A trace of the events in a phone-emulating browser showed it. A mouse click was not affected: its click goes to what the press and the release share.
 **Rule.** A control that closes or moves on `pointerdown` or `pointerup` ends a tap with `preventDefault()` on `touchend`, in a handler on the element itself, which stays in the page while hidden (a listener the closing render removes is gone before `touchend` arrives); or it acts on `click`.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Focus" ("A tap never moves focus into a text field": `preventDefault()` on `touchend`); `docs/decisions/0015-touch-keyboard.md`; kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Focus" ("A tap never moves focus into a text field": `preventDefault()` on `touchend`); `docs/decisions/0015-touch-keyboard.md`; the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-08 — A memoized callback that reads only a ref's current loses its memoization
 
 **What happened.** A new fitting hook's `useCallback` read `grid.current` and listed `[grid, columns]`. The React Compiler's lint (`react-hooks/preserve-manual-memoization`) failed `pnpm check`: it inferred `grid.current` as the dependency, which is not `grid`. The other fitting hooks hand the ref itself to their measuring function and were never flagged.
 **Rule.** In a memoized callback, pass the ref to the function that reads it (`fitColumns(grid, columns)`) rather than reading `.current` in the callback, so what the compiler infers matches the dependencies listed.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (the bullet added with "The compiler lint and refs passed into a custom hook"); kit as there (kit: pending)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (the bullet added with "The compiler lint and refs passed into a custom hook"); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-08 — Text typed into a server-rendered field survives hydration, until the next render
 
 **What happened.** Keys typed into the converter's box before its island loaded went into the server's plain field and were then lost. Preact's hydration leaves the field's value alone, but the island's state starts empty, so the first render after it (the URL's restore, or any key) set the field back to that empty text.
 **Rule.** An island whose field may hold text before it loads reads the field in a layout effect at hydration and adopts it into its state, before anything renders again. Keys typed with nothing focused can be kept the same way: an inline script moves focus into the field on the first one, so the field receives the key.
 
-**Promoted:** `docs/UX-SPEC.md` ▸ "13. Edge cases" (the island adopts the field's text as it loads); `docs/ARCHITECTURE.md` ▸ "The converter" (`useConverter.ts`: keeping text typed before hydration); kit as "Typing before hydration is lost on a server-rendered island" (kit: pending)
+**Promoted:** `docs/UX-SPEC.md` ▸ "13. Edge cases" (the island adopts the field's text as it loads); `docs/ARCHITECTURE.md` ▸ "The converter" (`useConverter.ts`: keeping text typed before hydration); kit as "Typing before hydration is lost on a server-rendered island"; the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-08 — A symbol made only of a mark folds to nothing
 
@@ -749,7 +749,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Adding categories and units broke browser tests that had the counts written in: eight tiles, nine volume rows, five speed rows, the start's two rows of tiles, and walks that pressed ↓ a set number of times to reach the last row. Each was right when written and wrong the moment the catalog grew.
 **Rule.** A test that counts what the registry holds imports it from `@bigsmall/core` (`categories.length`, `unitsIn('volume').length`) and derives the rest from it (rows of tiles, steps to the last row). It still names the units it checks by id, so a reordering fails loudly where it should.
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (counts read from `@bigsmall/core`); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (counts read from `@bigsmall/core`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-10 — Dim text with the muted ink, never with opacity
 
@@ -771,7 +771,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Before `Math.ceil` or `Math.floor` on a scaled value, snap it to 12 significant digits (`Number(x.toPrecision(12))`), which keeps every digit a converter shows and drops the float noise. Rounding to the nearest is unaffected, but goes through the same snap so the three agree.
 **Correction** (2026-10-18). Twelve digits were too few: a value from 1e10 at two places has more once scaled, and the snap threw its real digits away (1 light-year in km wrote 9,460,730,472,580.00 for .80; 1 parsec in km 30,856,775,814,900.00 for ,913.67), found answering Sean's question on rounding past 1e15. The scaled value is now rounded as it is, and only a difference within four of the double's steps (`ulpOf`) from the nearest 15-digit decimal is taken as that decimal: the noise cases (0.29, 1.005, 2.675, a converted 65,181,600) are still caught, and the digits stay.
 
-**Promoted:** `docs/UX-SPEC.md` ▸ "7. Conversion and display" (float noise never rounds a value down a step; only a difference within a few of the double's steps from a 15-digit decimal is forgiven); `docs/TESTING.md` ▸ "Settings and rounding"; kit `practices/backend-and-data.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/UX-SPEC.md` ▸ "7. Conversion and display" (float noise never rounds a value down a step; only a difference within a few of the double's steps from a 15-digit decimal is forgiven); `docs/TESTING.md` ▸ "Settings and rounding"; the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-10 — The label lint cannot see a control passed through a prop
 
@@ -785,7 +785,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The settings lab's panel closed when focus left it (`onBlur`, no related target inside). A reset turned itself off once it had nothing left to do, and Reset settings from Fractions removed the fraction steps; either way the focused control lost focus to the page, the blur came with no related target, and the panel closed in the middle of the very action whose result it should have shown.
 **Rule.** A popover closes on Escape, a press outside it (`pointerdown` on the document), and focus moving to something outside it (`focusin` on the document), attached in a layout effect so they are there before the next press; never on a bare blur. A control that turns itself off while focused takes `aria-disabled` (the Button's documented way to stay a stop) and does nothing when pressed, rather than `disabled`, which drops focus.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the bullet added with "A menu that closes on blur shuts before a pick lands") and "States" (`aria-disabled` where a control must keep its stop, a reset among them); kit as there (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the bullet added with "A menu that closes on blur shuts before a pick lands") and "States" (`aria-disabled` where a control must keep its stop, a reset among them); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-10 — A subgrid's padding counts toward its parent's edge columns
 
@@ -799,14 +799,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Wrapping the lab's converter in a `max-w-xl` div made the wrapper the page grid's item instead of the converter, whose root carried `min-w-0`. The wrapper took its content's natural width, about 515 px, and the page scrolled sideways on a phone.
 **Rule.** Whatever is a grid or flex item directly takes `min-w-0` when its content can be wider than the track (a table with columns that give way); moving that item into a wrapper moves the `min-w-0` with it.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" (`min-w-0` on whatever is directly the grid item); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" (`min-w-0` on whatever is directly the grid item); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-10 — An animation that reveals rests revealed
 
 **What happened.** A check meant to draw itself in would have started hidden (a stroke offset its full length) and animated to drawn. This site's reduced-motion rule stops every animation outright (`animation: none !important`), so under it the check would have stayed hidden, the confirmation lost.
 **Rule.** Animate from the hidden state to the resting one (`@keyframes … { from { … } }`, the rule's own style the finished look), never the other way, so stopping the animation leaves what it was revealing. `check-draw` in `global.css` does so.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A check that draws itself in": it rests drawn and animates from hidden); kit `practices/frontend-and-design-system.md` ▸ "Rules carried from the lessons log" (kit: pending)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A check that draws itself in": it rests drawn and animates from hidden); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-11 — A listbox holds options and groups, never a button
 
@@ -827,7 +827,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The browser tests' `settled` helper waited on every animation's `finished` promise before running axe. A transition cancelled on the way (a list redrawn under it) rejects that promise with an AbortError, which failed a test with nothing wrong on the page.
 **Rule.** Wait on `animation.finished.catch(() => undefined)`: a cancelled animation is as settled as a finished one.
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (a cancelled animation counts as settled); kit `practices/testing-gates-and-shipping.md` ▸ "Browser suite" (kit: pending)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (a cancelled animation counts as settled); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
 
 ## 2026-10-14 — Decimal points line up in two columns, not with padding
 

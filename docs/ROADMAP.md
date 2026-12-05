@@ -23,6 +23,7 @@ Ready to start, in order (`docs/research/demand-map-1.md` §5, the order after m
 - **R8 The batch**: the batch in the demand map's order (§5), after the pair template. Done when: the batch the doc names is live.
 - **R9 The second accuracy audit**: every factor checked blind against its standard again, once the demand map's categories land. Done when: its record is written and every disagreement is settled.
 - **R10 Launch (M5)**: SEO pair pages, analytics, a PWA manifest and offline, the domain, Lighthouse gates passing; then, just before launch, the manual passes once (VoiceOver on my iPhone and NVDA from a checklist to write, the keyboard and zoom passes scripted, every string of every state read with me, the loading and failed lines first) and the full tidy. Done when: the Lighthouse gates pass, the manual passes are done, and v1 is on bigsmall.work.
+- **R90 The roadmap takes the name `docs/PLAN.md`**: in the other repos the roadmap is `docs/PLAN.md`; here that name is the project plan, cited by section number in 128 lines. One commit, when I am next in the project: `git mv docs/PLAN.md docs/PROJECT.md`, `git mv docs/ROADMAP.md docs/PLAN.md`, every `PLAN.md §` pointer rewritten to `PROJECT.md §` (`git grep -n 'PLAN\.md'`; the research files' claim tables included, `scripts/bundle-size.mjs`'s comment too), the Profile's `plan:` line back to `docs/PLAN.md`, `pnpm format && pnpm check`. Done when: the gate is green and `git grep 'ROADMAP.md'` finds nothing.
 
 ## Later
 

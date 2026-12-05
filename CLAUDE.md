@@ -121,7 +121,7 @@ homes:
   decisions: docs/decisions/
   learnings: docs/LEARNINGS.md
   findings: docs/research/findings-0-first-pass.md
-  plan: docs/PLAN.md
+  plan: docs/ROADMAP.md (the order and status; docs/PLAN.md is the project plan the items come from)
   state: CLAUDE.md "Pick up here"
   research: docs/research/
 tokens: apps/web/src/styles/global.css, apps/web/src/lib/themes.ts

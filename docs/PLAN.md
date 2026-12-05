@@ -1,5 +1,7 @@
 # bigsmall — project plan
 
+The order work is taken in, and what is done, is `docs/ROADMAP.md` (since 2026-12-05); each item below has its id there (its table "Where each old item went").
+
 Last updated: 2026-10-18. Status: milestones 0, 1, and 2 complete, milestone 3 under way (§13); milestone 2's usability test set aside for friends' feedback rounds until the product gains traction (docs/research/usability-test-1.md).
 
 ## 1. Vision

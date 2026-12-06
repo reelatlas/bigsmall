@@ -112,7 +112,7 @@ branch: main, no PRs
 commits: Conventional Commits; a visual trial is style: with "(trial)" in its subject
 tidy-base: git log --grep='(tidy)' -1 --format=%H
 tidy-checklist: docs/TIDY-CHECKLIST.md
-practices: docs-and-hygiene, testing-gates-and-shipping, frontend-and-design-system, backend-and-data
+practices: docs-and-hygiene, testing-gates-and-shipping, frontend-and-design-system, backend-and-data (data sourcing only: every unit and table with its cited source in packages/core; no server, no database)
 homes:
   spec: docs/UX-SPEC.md
   design: docs/DESIGN-SYSTEM.md

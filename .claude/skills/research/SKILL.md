@@ -58,7 +58,7 @@ Requested scope: `$ARGUMENTS`
 | What is tested where                                                | `docs/TESTING.md`                                                                                              |
 | A gotcha or a best practice found                                   | A dated entry in `docs/LEARNINGS.md`                                                                           |
 | Sean's notes and what changed for them                              | `docs/research/findings-0-first-pass.md`                                                                       |
-| Where things stand                                                  | `CLAUDE.md`, "Pick up here"                                                                                    |
+| Where things stand                                                  | `docs/STATE.md`, "Pick up here"                                                                                |
 
 ## 8. Report to Sean
 

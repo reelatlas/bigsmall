@@ -6,6 +6,9 @@ playwright-report
 test-results
 pnpm-lock.yaml
 .claude/worktrees
+
+# The kit's own step of the gate, copied as it is and never edited here (claude-kit R7)
+scripts/kit-shape.mjs
 # A research record kept as delivered (docs/research/shoe-sizes-2.md §7, the manual capture)
 docs/research/shoe-sizes-2/manual/brand-charts.json
 docs/research/shoe-sizes-2/manual/brand-charts-check.html

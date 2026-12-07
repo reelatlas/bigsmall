@@ -72,6 +72,8 @@ export default tseslint.config(
       // A research worker's scripts, kept with the record of how a pass measured (docs/RESEARCH.md §7):
       // tooling, not product code.
       'docs/research/**/*.{js,cjs,mjs}',
+      // The kit's own step of the gate, copied as it is and never edited here (claude-kit R7).
+      'scripts/kit-shape.mjs',
     ],
   },
   js.configs.recommended,

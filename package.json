@@ -21,7 +21,7 @@
     "bundle": "node scripts/bundle-size.mjs",
     "bundle:check": "node scripts/bundle-size.mjs --check",
     "seo:check": "node scripts/seo-check.mjs",
-    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm bundle:check && pnpm seo:check"
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm bundle:check && pnpm seo:check && node scripts/kit-shape.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

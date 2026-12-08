@@ -2120,3 +2120,5 @@ Follows the hundred-and-thirty-fifth pass, with `51378eb` live and a compaction 
 ## Tidy pass, level with the kit (claude-kit R30, 2026-12-08; run while I slept)
 
 Not a pass of my notes: the kit's session brought this repo level with the kit, docs and the system's shape only, the built site byte for byte the same. What was done, my calls numbered, and what stands behind it: `docs/research/2026-12-08-r30-level-with-kit.md`. The tidy over the shoe stretch (R2) is not this one: tonight's walked the docs and the design system's shape, and scanned the code for dead exports (none), and nothing else of the product's code.
+
+My answers on its nine calls came the same day (2026-12-08), eight as recommended and the pressed state kept as it is: each answer and what was done on it is a line under its call in the same record.

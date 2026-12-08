@@ -81,7 +81,8 @@ Wanted, not shaped yet.
 - **R61 One-user recipes kept as families**: `CONVERTER_MAIN`, `CONVERTER_FOOT`, `FIELD_LABEL`, and `TEXT_AREA`, kept on purpose. Done when: the next full tidy confirms or folds them.
 - **R63 Comment lines past 100 characters**: the 31 one-line docblocks rewrapped as each file is next edited. Done when: none is left.
 - **R65 The gallery's weight in WebKit**: a lighter gallery, the table samples once with a theme switch or fewer rows. Done when: the gallery's smoke tests run within the default budgets.
-- **R91 the design system against the kit's read** (claude-kit R19, 2026-12-07): the kit read this repo's tokens, text styles, parts, inventory and guard against its frontend practice, a checker read every row again, and the list is `~/Projects/claude-kit/docs/runs/2026-12-07-milestone-6/sweep/bigsmall/gaps.md`: 34 rules it follows, 12 rows it lacks or does another way, 5 it does that the practice does not say. At the next tidy the list is read against the files as they then stand, and each row is fixed, kept as a row of "Where this project differs from the kit", or left with its reason. Done when: every row has one of the three.
+- **R92 Named text styles** (kit frontend F4; claude-kit R30, 2026-12-08): type is three face tokens and Tailwind's size utilities, set in 55 class lists in 17 distinct sets of size, weight and face (nine of them the two type ladders' steps); no style has a name, and the kit's shape check says so at every start. Naming them is a change to every class list that sets type, checked by shots before and after, and which styles there are and what they are called is my call (`docs/research/2026-12-08-r30-level-with-kit.md`, my call 1). Done when: every class list wears a named style, the guard refuses a bare size, and the built pages measure the same.
+- **R93 The pressed state as a derived tone** (kit frontend F80; claude-kit R30, 2026-12-08): a button fades to 80 % while held (`active:opacity-80`, `Button.tsx`), where the hover moved from an opacity to a color derived in the bridge on 2026-10-18 for its label's contrast. A change of look, so mine (the same record, my call 2). Done when: I have kept it or the press takes a derived tone in every theme, its pair in the theme test.
 
 ## Parked
 
@@ -99,6 +100,7 @@ Set aside, each with what would bring it back.
 
 Newest first, one line each.
 
+- 2026-12-08 **R91 The design system against the kit's read**: every row of the kit's list closed, kept as a difference with its reason (`docs/PLAYBOOK.md`, "Where this project differs from the kit"), or mine to call (R92, R93); the design doc under its number and the inventory written from the code (`docs/research/2026-12-08-r30-level-with-kit.md`).
 - 2026-10-21 **R70 Kids' shoe charts**: one per brand, composed from its age bands and split at the restart (ADR 0031).
 - 2026-10-21 **R71 The shoe sources pass**: the brands' own rules, the labs' measurements, and the label-grid override (ADR 0030; `docs/research/shoe-sizes-3.md`).
 - 2026-10-20 **R72 Brands' shoe charts**: a brand's chart as the second value, the charts fetched as JSON once Shoe size opens (ADR 0028, ADR 0029).

@@ -68,6 +68,10 @@ The steps of each are in `docs/PLAYBOOK.md` ▸ "Recipes": add a unit; add a bra
 
 `docs/PLAYBOOK.md` ▸ "How the docs and skills evolve": every note has one home, a change carries its docs in the same commit, and the routines a session runs are skills.
 
+## Where this project differs from the kit
+
+`docs/PLAYBOOK.md` ▸ "Where this project differs from the kit": each difference with its reason.
+
 ## Commits
 
 Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `perf:`, `a11y:`, and `style:` for a visual trial, "(trial)" in its subject. Optional scope: `feat(core): add dry volume units`. Keep commits small and focused, each committed on the gate's exit status (Working habits).

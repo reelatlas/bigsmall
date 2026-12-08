@@ -24,3 +24,9 @@ docs/research/shoe-sizes-2/mocks/brand-proto.html
 # Written by docs/research/strings-1/inventory.py (the Shoe size strings inventory: the page for Sean's eye, and the About page's lines as rendered)
 docs/research/strings-1/inventory.html
 docs/research/strings-1/about-lines.json
+
+# Written by the kit's tooling/inventory.py from the code, never edited by hand (kit frontend F31)
+docs/DESIGN-INVENTORY.md
+
+# The design doc's long form, moved word for word and proven byte for byte (docs/research/2026-12-08-r30/design-doc-split.py prove)
+docs/DESIGN-SYSTEM/

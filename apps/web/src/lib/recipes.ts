@@ -2,7 +2,7 @@
  * Class recipes (docs/DESIGN-SYSTEM.md, "Recipes"): the class lists more than one file builds
  * from, written once so a shared shape never drifts between Astro and TSX. A list only one file
  * uses stays in that file, as an UPPER_SNAKE constant beside its markup. Recipes hold tokens only,
- * like any class list (CLAUDE.md rule 3). TSX joins them with cx(), Astro with class:list.
+ * like any class list (CLAUDE.md BS3). TSX joins them with cx(), Astro with class:list.
  *
  * A recipe holds only what every use shares: a part that one use needs and another must not have
  * (an edge that fades, say) belongs to that use or to a variant recipe (docs/LEARNINGS.md,

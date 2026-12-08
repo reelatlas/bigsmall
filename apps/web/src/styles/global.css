@@ -16,8 +16,9 @@
  * Bridge semantic tokens into Tailwind utilities (bg-canvas, text-ink, font-display,
  * rounded-md ...). `inline` keeps the var() reference in the generated CSS so [data-theme] swaps
  * apply at runtime. Components use only these utilities or the semantic variables; never raw
- * colors (CLAUDE.md rule 3).
- * The full table is in docs/DESIGN-SYSTEM.md, "Tailwind bridge".
+ * colors (CLAUDE.md BS3).
+ * The rule is docs/DESIGN-SYSTEM.md, "Tailwind bridge"; the table of utilities as it stood on
+ * 2026-12-08 is in docs/DESIGN-SYSTEM/tokens-and-guard.md.
  */
 @theme inline {
   --color-canvas: var(--canvas);

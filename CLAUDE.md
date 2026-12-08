@@ -95,6 +95,7 @@ practices: docs-and-hygiene, testing-gates-and-shipping, frontend-and-design-sys
 homes:
   spec: docs/UX-SPEC.md
   design: docs/DESIGN-SYSTEM.md
+  design-inventory: docs/DESIGN-INVENTORY.md
   architecture: docs/ARCHITECTURE.md
   testing: docs/TESTING.md
   decisions: docs/decisions/
@@ -105,7 +106,8 @@ homes:
   playbook: docs/PLAYBOOK.md
   rules: CLAUDE.md "Non-negotiables"
   research: docs/research/
-tokens: apps/web/src/styles/global.css, apps/web/src/lib/themes.ts
+parts: apps/web/src/components/*.tsx; apps/web/src/components/*.astro; apps/web/src/features/**/*.tsx; apps/web/src/features/**/*.astro; apps/web/src/layouts/Base.astro; apps/web/src/pages/*.astro
+tokens: apps/web/src/styles/global.css, apps/web/src/styles/themes/daylight.css, apps/web/src/styles/themes/midnight.css, apps/web/src/styles/themes/sakura.css, apps/web/src/styles/themes/neo-noir.css, apps/web/src/styles/themes/hardhat.css, apps/web/src/styles/themes/theorem.css, apps/web/src/lib/themes.ts
 env: export PATH="/c/Users/seanr/AppData/Roaming/npm:/c/Program Files/nodejs:/c/Program Files/GitHub CLI:$PATH"
 shell: Git Bash on the Windows PC, zsh on the Mac
 ```

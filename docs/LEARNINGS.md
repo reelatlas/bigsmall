@@ -1700,6 +1700,8 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **Promoted:** `docs/TESTING.md` ▸ "Commands" (added)
 
+Audited: 2026-12-05, through "2026-10-21 — Vitest's project reporter swallows a test's console output: write a debug value to a file" (the first sorting of the log, by the kit's `lessons` skill)
+
 ## 2026-12-08 — A doc cut to its size keeps every name a citation uses: the names are collected by script, and a citation by name needs no edit
 
 **What happened.** `docs/DESIGN-SYSTEM.md` stood at 179,022 bytes in 400 lines, a line a paragraph, against a rule of 24,000 (claude-kit R30); no line could be kept as it was. Other files cited it 284 times in 70 files, by 51 distinct section names and bold leads. The short doc was written fresh under the same headings and leads, every old line moved to a part and proven as a partition, and a script read the 51 names back from the new doc: none was missing, so no citation by name was touched. Twelve lines were re-pointed, each a citation of content the short doc no longer holds (a table, a paragraph, a line number).
@@ -1727,5 +1729,3 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** A generated file, and a file proven byte for byte against a commit, go into `.prettierignore` with a comment saying what writes or proves them, in the commit that adds them; `pnpm format` is never the fix.
 
 **Promoted:** `.prettierignore` (the two entries, each with its reason); `docs/PLAYBOOK.md` ▸ "How the docs and skills evolve"; general, proposed for the kit's `skills/lessons/SKILL.md` §1 step 5, which says it for the copied gate step alone, and `practices/frontend-and-design-system.md` ▸ "The design-system doc" (refines F31: the inventory is named in a repo's format-ignore file), kit: pending.
-
-Audited: 2026-12-05, through "2026-10-21 — Vitest's project reporter swallows a test's console output: write a debug value to a file" (the first sorting of the log, by the kit's `lessons` skill)

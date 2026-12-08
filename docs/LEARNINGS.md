@@ -245,7 +245,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** Tab from the first box landed on the open suggestion list instead of the second box. Recent Chrome makes any scroll container without focusable children keyboard-focusable, and the listbox qualifies, since its options are virtually focused. Focus stayed inside the shell, so the list did not even close.
 **Rule.** A listbox driven by `aria-activedescendant` gets `tabIndex={-1}`: the combobox's arrow keys scroll it, and Tab should leave the widget.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Focus".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Focus". Kit rules, by the lessons check-in of 2026-12-08: kit frontend F67.
 
 ## 2026-10-06 — The dev server can serve a file caught between two writes
 
@@ -271,7 +271,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** A browser test clicked a category row, then pressed arrow keys, and the highlight was not where the keys should have put it. The pointer stayed over the list, the new rows rendered under it, and hovering moved the highlight. It failed on desktop and passed on mobile, where taps leave no pointer.
 **Rule.** In tests that check keyboard highlight, reach the state with the keyboard, or move the pointer off the list first. Hover moving the highlight is correct behavior, not a bug.
 **Superseded in part (2026-10-06).** Rows now take the highlight on `mousemove`, not `mouseenter`, the way mature combobox libraries do it: a row rendered under a still pointer no longer steals the highlight. It had to change so that a click on Back can land on the category it came from. Real pointer movement still highlights.
-**Promoted** to docs/TESTING.md, "End to end".
+**Promoted** to docs/TESTING.md, "End to end". Kit rules, by the lessons check-in of 2026-12-08: kit frontend F114.
 
 ## 2026-10-06 — Chromium reports the Mac platform as "macOS", lowercase m
 
@@ -378,7 +378,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** The copy-link button and the wider spacing beside it pushed the header past 343 px of a 375 px phone, so the header wrapped onto two lines; the calculator button squeezed the hint beside the toolbar to five lines. Desktop screenshots showed neither.
 **Rule.** After adding anything to a row that shares space, measure it at 360 px wide, the narrowest common phone, before calling it done. Prefer giving way at small sizes (a word that becomes screen-reader-only, a row that stacks) over shrinking targets.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Component rules".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Component rules". Kit rules, by the lessons check-in of 2026-12-08: kit frontend F112.
 
 ## 2026-10-06 — Arithmetic and unit names share characters
 
@@ -530,7 +530,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** The owner wanted the header's menus reordered and flush left only when they wrap under the name. Flex wrapping is invisible to CSS, and the point where it happens depends on the theme's fonts (Hardhat's wide name wraps first).
 **Rule.** Measure the widest case, then switch layouts at the smallest stock container size above it (`@container` on the header, `@max-sm:` on the menus: 384 px of header, where Hardhat needs 353 once the phone gap is 8 px) rather than a one-off breakpoint. Pin both sides of the switch with browser tests at widths around it, in every theme.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Responsive layout".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Responsive layout". Kit rules, by the lessons check-in of 2026-12-08: kit frontend F112.
 
 ## 2026-10-07 — Astro template comments ship in the page
 
@@ -548,7 +548,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** Sean noticed that moving the mouse over an open list scrolled it. A hovered row became the highlight, and the effect that scrolls the highlight into view, written for the arrow keys, then scrolled any partly hidden row in, sliding new rows under a still cursor.
 **Rule.** Record why the highlight moved and reveal it accordingly: the keyboard scrolls the row in, a list opening on a row centers it, and the pointer leaves the scroll alone. A browser test points at the partly hidden rows at the list's edges and checks the list stays put.
-**Promoted** to docs/UX-SPEC.md (the suggestion list then; the table's cursor, §5 and §8, now).
+**Promoted** to docs/UX-SPEC.md (the suggestion list then; the table's cursor, §5 and §8, now). Kit rules, by the lessons check-in of 2026-12-08: kit frontend F114.
 
 ## 2026-10-07 — Vercel picks pnpm from the lockfile, and only up to 10
 
@@ -595,7 +595,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** On 2026-10-06 the number's size moved from a character count to measurement, but the chip still gave up its name past six characters, a count tuned for two boxes side by side. The table layout's box is wider, and its chip dropped "milliliters" with room to spare.
 **Rule.** Everything in a row that competes for room is decided by measuring that row, in one pass and a fixed order: `useFieldFit` tries the row with the chip's name, and only when the text does not fit at its largest size hides the name and steps the text down. To be measured, a part that may give way is hidden (`hidden`), not left out of the DOM.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Fields", "Type that steps to fit", and "Decide by the box, not the layout". Kit rules, by the origins sweep of 2026-12-07: kit frontend F60.
+**Promoted** to docs/DESIGN-SYSTEM.md, "Fields", "Type that steps to fit", and "Decide by the box, not the layout". Kit rules, by the origins sweep of 2026-12-07: kit frontend F60. By the lessons check-in of 2026-12-08: kit frontend F112.
 
 ## 2026-10-07 — The compiler lint and refs passed into a custom hook
 
@@ -669,7 +669,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Tie a cursor to the view it was set in (here a key for the start, the matches, or one category's units) and treat it as resting whenever the view has changed. Code that moves the view on purpose and wants the cursor somewhere (choosing a category puts it on the first unit) sets the cursor with the view it is about to show.
 **Since then.** The same day, choosing a category came to highlight no unit (Sean), so nothing sets a cursor for a view about to show; the cursor rests after every change of view.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "The converter" (`TableLayout.tsx`: the cursor tied to the view it was set in); `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" (the cursor rests after Enter, a click, or typing)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "The converter" (`TableLayout.tsx`: the cursor tied to the view it was set in); `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" (the cursor rests after Enter, a click, or typing) Kit rules, by the lessons check-in of 2026-12-08: kit frontend F114.
 
 ## 2026-10-07 — Arrow keys through radios that apply would each be an undo step
 
@@ -841,7 +841,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Edit's foot was made sticky at the screen's bottom edge, first stretched over the card's bottom padding with rounded corners to sit inside the card's own. Stuck, those corners let the rows scrolling under it show through (the box's row in its accent fill, clearly).
 **Rule.** A bar that sticks over scrolling content is square and opaque edge to edge across what it covers: keep it inside the card's padding, as wide as the rows, rather than reaching for the card's rounded edge.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (Sections: Edit's foot sticks as wide as the rows it covers, with no corners of its own)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (Sections: Edit's foot sticks as wide as the rows it covers, with no corners of its own) Kit rules, by the lessons check-in of 2026-12-08: kit pitfalls K145.
 
 ## 2026-10-15 — A view transition takes no clicks
 
@@ -854,7 +854,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** Entering Edit replaces the table's rows with Edit's list, a little taller. Chrome kept the page where it was; WebKit (Safari, on the live site too) scrolled to the very top, with no script scrolling or focusing anything. WebKit has no scroll anchoring, and swapping the list left it at 0.
 **Rule.** Around a change that swaps a long part of the page, measure where it sat on the screen before (`getBoundingClientRect().top`) and scroll by the difference after, in a layout effect, as Edit and Done do in `ConversionTable`. Test page jumps in WebKit, not only Chromium (`npx playwright install webkit`).
-**Promoted** to docs/TESTING.md, "End to end".
+**Promoted** to docs/TESTING.md, "End to end". Kit rules, by the lessons check-in of 2026-12-08: kit frontend F79.
 **Since then** (2026-10-18). The page opts out of scroll anchoring everywhere (ADR 0025), so Chrome behaves as Safari does here and `keeping` holds the part in place in both.
 
 ## 2026-10-15 — A glide on a decelerating curve reads as a jump
@@ -952,14 +952,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Sean asked for the hidden matches to list under the line that offers them, not back among the matches above it. The line's Show them is a button, and a button inside a listbox fails axe: a listbox owns only options and groups.
 **Rule.** Two listboxes, the field's `aria-controls` naming both (an ID list) and its `aria-activedescendant` pointing into either; the button sits between them, outside both. The arrows follow the page: the matches, the button with real focus, then the hidden ones with focus back in the field. One grid around both lists keeps their columns in line across the button's row.
 
-**Promoted:** `docs/UX-SPEC.md` ▸ "12. Accessibility notes" (the hidden matches a listbox of their own; the line and its button between the two listboxes, the field controlling both)
+**Promoted:** `docs/UX-SPEC.md` ▸ "12. Accessibility notes" (the hidden matches a listbox of their own; the line and its button between the two listboxes, the field controlling both) Kit rules, by the lessons check-in of 2026-12-08: kit frontend F67.
 
 ## 2026-10-15 — A label beside a name squeezes it below its longest word
 
 **What happened.** With the ellipsis gone, a hidden match still cut "miles per imperial gallon" at 320 px: in a flex row that does not wrap, a `min-w-0` name shrinks below its longest word to make room for a label that will not wrap ("Fuel economy · UK (imperial)").
 **Rule.** Let the row wrap (`flex-wrap`), so the label drops under the name where the two share no line; keep symbols and a button's words on one line (`whitespace-nowrap`) and let the prose around them wrap. A test checks that nothing is cut (`scrollWidth` against `clientWidth`) and that the long name took a second line.
 
-**Promoted:** `docs/UX-SPEC.md` ▸ "3. Listing units" (a long name wrapping onto another line rather than cut short); `docs/TESTING.md` ▸ "End to end" (`table.spec.ts`: long names wrapping in Edit, Hidden and the hidden matches, symbol and button on one line)
+**Promoted:** `docs/UX-SPEC.md` ▸ "3. Listing units" (a long name wrapping onto another line rather than cut short); `docs/TESTING.md` ▸ "End to end" (`table.spec.ts`: long names wrapping in Edit, Hidden and the hidden matches, symbol and button on one line) Kit rules, by the lessons check-in of 2026-12-08: kit frontend F112.
 
 ## 2026-10-15 — Umami behind a proxy: point it at the proxy, and keep the URL's query out
 
@@ -1072,7 +1072,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Keep the number's room with a minimum width and let the row wrap; put the pills in one group that wraps as a whole, and let the one that may be cut short (the ingredient's name, `min-w-0` and `truncate`) shrink inside the group, so the box is two lines at most. Fit what may give way by measurement (`useFieldFit`, which now also hides the unit chip's name when the ingredient's would be cut), each time from the same starting state, so the answer never flips.
 **Later the same day.** The browser's own wrap judged by the number's minimum width and both pills' full names, so on a desktop the box wrapped even with "123", where one line fit once the unit's name gave way (Sean). The wrap is now the fit's last step, measured: one line, the name, the sizes, and only then `data-wrap`, which the row's classes follow; the row is never `flex-wrap` on its own. A refit on resize reads the width alone, since the fit itself changes the row's height.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fields" ("Two pills": the measured fit sets `data-wrap`, never the browser's own wrapping)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fields" ("Two pills": the measured fit sets `data-wrap`, never the browser's own wrapping) Kit rules, by the lessons check-in of 2026-12-08: kit frontend F112.
 
 ## 2026-10-16 — A stuck header closed where it sticks throws the page past its section
 
@@ -1094,13 +1094,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** To choose Cooking's ingredient without typing, an Ingredient menu was built beside the category menu, the same component taught to list choices under headings. Measured, the toolbar's leading group grew by the menu's width: on a desktop the toolbar went from one line to two on entering Cooking, moving the box down, and on a phone the group overran the window, the ingredient's name breaking over three lines and Display cut off at the edge.
 **Rule.** The box is the combobox whose popup is the table's place, where every list to choose from shows (units, matches, the start's categories). A value that lives in the box, as a pill, is chosen there too: pressing the pill lists its choices in the popup, the current one marked and the cursor on it, so the toolbar stays the same in every category. Before adding a control to the toolbar, measure the row at a phone's width and the desktop's column with the widest label it can show.
 
-**Promoted:** `docs/decisions/0021-cooking-by-ingredient.md` ▸ "Alternatives considered" (an ingredient menu beside the category rejected: the toolbar would gain a control only Cooking uses); `docs/UX-SPEC.md` ▸ "5. The box and its unit" (the ingredient's pill lists every ingredient) Kit rules, by the origins sweep of 2026-12-07: kit docs D11.
+**Promoted:** `docs/decisions/0021-cooking-by-ingredient.md` ▸ "Alternatives considered" (an ingredient menu beside the category rejected: the toolbar would gain a control only Cooking uses); `docs/UX-SPEC.md` ▸ "5. The box and its unit" (the ingredient's pill lists every ingredient) Kit rules, by the origins sweep of 2026-12-07: kit docs D11. By the lessons check-in of 2026-12-08: kit frontend F112.
 
 ## 2026-10-16 — Stacked sticky headers leave a hairline between them: tuck the lower one a pixel under
 
 **What happened.** Every formula's category names stick under the bar with Hide all, edge to edge at the bar's height. Sean saw a thin line of the scrolling text between the two. Each sticky layer is drawn on its own and rounded to the screen's pixels apart, so at a display scale that is not whole their edges can round a pixel apart; `offsetHeight`, a whole number, could misplace the lower one too. Stepping the scroll by thirds of a pixel at scales 1, 1.25, 1.5, and 3 showed text in the seam in WebKit at 1.5, and none once the names sat a pixel under the bar.
 **Rule.** Stick a lower header a pixel under the one above it, at that one's measured height (`getBoundingClientRect().height - 1`), the upper on top (`z-10`) so its rule covers the overlap. Check a seam by its pixels at fractional scales, in WebKit too, after the island has hydrated: a click before then is lost, and the check measures the wrong page.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Stuck layers".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Stuck layers". Kit rules, by the lessons check-in of 2026-12-08: kit pitfalls K145.
 
 ## 2026-10-16 — A figure weighed from many sources needs its rule written before its figures
 
@@ -1141,7 +1141,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** On Sean's iPhone, tapping the ingredient's pill still jumped the page after the cursor-follow scroll was held. Measured in WebKit with raw taps and mouse clicks from 60 px down: the page went to 0; Chromium stayed. Eleven probes ruled out focus (the jump happens with `focus()` disabled), `aria-activedescendant`, `aria-expanded`, `aria-controls`, the click's dispatch (a synthetic click reproduces it), and the list's markup (a static copy swapped in moves nothing). The scroll lands during the render's own DOM mutations: the virtual DOM removes the table's section, and WebKit lays the page out before the list is inserted, so for an instant the page is shorter than the scroll position and the scroll clamps to 0; the list then arrives, but the position is gone. Chromium clamps the same way (removing the table and forcing a layout before inserting the list sends it to 0 too) and its scroll anchoring restores the position afterwards; WebKit's, and iOS Safari's, does not.
 **Rule.** A change that swaps what is under the box keeps the box where it was: note the box's top before the change and, in a layout effect after the render, scroll by how far it moved (About's `keeping()` for its categories, the converter's anchoring wrapped around `dispatch` and the pill's open), so no browser's clamp or anchoring decides it. Test it with anchoring off (`html { overflow-anchor: none }`), which makes Chromium behave like WebKit. When a scroll moves on its own, log `scrollY` at each DOM removal and insertion (hooking `removeChild` and `insertBefore`) before theorizing about focus; reading `scrollY` in the hook forces the very layout under test, which is the tell.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Stuck layers" (`useKept`, a stand-in for CSS scroll anchoring).
+**Promoted** to docs/DESIGN-SYSTEM.md, "Stuck layers" (`useKept`, a stand-in for CSS scroll anchoring). Kit rules, by the lessons check-in of 2026-12-08: kit frontend F79.
 **Since then** (2026-10-18). Every engine is the one that does not anchor: the page opts out of scroll anchoring (ADR 0025), and `keeping` and `useKept` are the one way a part stays put, no longer a stand-in to retire.
 
 ## 2026-10-17 — A tile's change bled, seamed, and snapped: clip it always, put its pieces on device pixels, hide what stands edge-on
@@ -1266,7 +1266,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** On Sean's iPhone, tapping Every formula sent the About page to its top. Chromium, as a phone or a desktop, kept the scroll; WebKit as an iPhone reproduced it: scrolled to the foot, the tap left the page at 0. The switch hides the Feedback panel and shows the formulas' in one render, but WebKit lays out and clamps the scroll between the two, when the page is briefly as short as the tabs, and the clamp stays once the longer panel is in. The hash update was not it (the same with `replaceState` stubbed).
 **Rule.** A swap that passes through a shorter page keeps an anchor where it sat: `keeping(anchor, change)` (lib/keeping.ts, from the formulas' list) reads the anchor's top, runs the change, and scrolls by the difference; a change React renders goes in through `flushSync` so it has happened when the anchor is read again. Chromium's scroll anchoring hides the fault, so a check in Chromium is no proof: try WebKit.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Tabs" and "Stuck layers" (`keeping`), and the tidy checklist's Tests section (WebKit for a scroll or focus fault).
+**Promoted** to docs/DESIGN-SYSTEM.md, "Tabs" and "Stuck layers" (`keeping`), and the tidy checklist's Tests section (WebKit for a scroll or focus fault). Kit rules, by the lessons check-in of 2026-12-08: kit frontend F79.
 
 ## 2026-10-18 — A minimum height on a padded element counts the padding: a row's height goes on the row
 
@@ -1385,7 +1385,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** With the head stuck over an open panel on a narrow window, three things, all on the live build: the panel's accent ring ran up the head's edges as the card scrolled under it, since the head's canvas was exactly the column's width and the ring sits a pixel outside the card; switching from the calculator to Units placed the new panel where the old one had scrolled to, half under the head; and closing a panel pulled the page to the top in Chrome, whose scroll anchoring kept the table's row in place as the panel's height left the flow, so the head slid down out of its stuck place and read as no longer sticking.
 **Rule.** A stuck layer's canvas is wider than what passes under it, a step past the column on both sides. A placement rule for a panel runs on the panel's identity, not only on whether one is open. And a removal above the window's content is measured after the browser has anchored: if the head was stuck and is no longer at the top, scroll by its offset, so the head keeps its place and the rows move instead.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Stuck layers" (the canvas a step past the column), and docs/UX-SPEC.md §1 (a switch places the new panel; a close keeps the head stuck).
+**Promoted** to docs/DESIGN-SYSTEM.md, "Stuck layers" (the canvas a step past the column), and docs/UX-SPEC.md §1 (a switch places the new panel; a close keeps the head stuck). Kit rules, by the lessons check-in of 2026-12-08: kit pitfalls K145.
 **Since then** (the same night). The nudge went: the page opts out of the browsers' scroll anchoring (`overflow-anchor: none` on `html`, ADR 0025), so a panel's height leaving the flow moves the rows and never the page, in Chrome as in Safari.
 
 ## 2026-10-18 — Prettier pads a Markdown table's rows: an edit script anchors on a cell's text, not the row
@@ -1475,7 +1475,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The table's columns that give way were hidden in order until the rest fit: the pairs' names, then the pairs' symbols, then every name. With a side panel open the names went, and the pairs' symbols stayed hidden although the row then had room to spare: the loop had hidden them for a reason that no longer held, and nothing looked back (Sean, 2026-10-20: pair rows with no label at all).
 **Rule.** Columns that give way are decided from the last to give way to the first, each shown if the grid fits with it and every column before it hidden, those after it as decided. That is the most shown by priority, and a column hidden for room comes back once a later one's going makes that room; the cost is one measurement per column.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": decided from the last to give way)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": decided from the last to give way) Kit rules, by the lessons check-in of 2026-12-08: kit frontend F113.
 
 ## 2026-10-20 — WebKit lays a nested subgrid out wrong once a positioned child joins it: lay a flash over a row as a grid item
 
@@ -1638,7 +1638,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The rows beyond their scale gained a word after the name (`British children · above its range`), written inside the names' cells. The table's fit hides a column in every row at once when any of its cells no longer fits whole, so on a phone the longest name with its word hid every name, the brand rows' with them, which a screenshot of the build caught (the browser test's `toContainText` reads hidden text too).
 **Rule.** Words added to a cell that gives way are a column of their own, marked `data-column` and named before the cell's own in the order that gives way (`GIVE_WAY`), so they go first and the cell stays; and a test of what a phone shows asserts visibility, not text.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": the words after the names a column of their own, going first); `docs/TESTING.md` ▸ "End to end" (added: visibility, not text)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": the words after the names a column of their own, going first); `docs/TESTING.md` ▸ "End to end" (added: visibility, not text) Kit rules, by the lessons check-in of 2026-12-08: kit frontend F113.
 
 ## 2026-10-20 — Data core is given, not data it carries: a registry keeps core pure while the file travels by fetch
 
@@ -1666,7 +1666,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** A brand's row in Shoe size was named only by its brand, written in the names' column as a pair's name is; the scale's symbol beside it is every brand row's. Symbol only switches the names' column off, so every brand row read "≈ 9 US M" and nothing said which brand (Sean, 2026-10-21: "we seem to have lost the brand display with symbol only selected"). The column that gives way for room would have taken it too.
 **Rule.** Before putting a row's text in a column that a setting can switch off or the fit can hide, ask what names the row once that column is gone. A unit's row has its symbol; a brand's row has only its name, so the name is drawn whatever the names setting, sizes its column, and never gives way (`data-fits`), the optional columns going for it. A column that can go holds only what is good to have, never what identifies a row; the gallery shows the row in the state that hides the most.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": a column that can go holds only what is good to have; "A cell that reacts to its column": a brand's name never gives way, `data-fits`)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Responsive layout" ("Columns that give way": a column that can go holds only what is good to have; "A cell that reacts to its column": a brand's name never gives way, `data-fits`) Kit rules, by the lessons check-in of 2026-12-08: kit frontend F113.
 
 ## 2026-10-21 — A regex expectation reads a no-break space as written, a string one normalizes it
 
@@ -1680,7 +1680,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The table's sizer gained a stack of the brands' names so the names' column is never narrower than a brand's name. The cell carried the names' `pl-2`, and was rendered in every table, brand rows or not, so every names' column kept 8 px while the names were hidden, which took Time's pair symbol (`h:m:s`) the room it had in the monospace themes at a phone's width: the browser suite's pair test caught it, in Neo-noir alone.
 **Rule.** A sizer cell is rendered only where it has something to measure; padding on an empty cell is width the sizer does not mean. And the pair row's test in every theme at a phone's width is the gauge for anything that touches the table's columns.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (added)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (added) Kit rules, by the lessons check-in of 2026-12-08: kit frontend F113.
 
 ## 2026-10-21 — A kids' size column restarts at 1: a row's scale is told by the drop, never by the number
 

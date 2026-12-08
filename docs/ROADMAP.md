@@ -81,6 +81,7 @@ Wanted, not shaped yet.
 - **R61 One-user recipes kept as families**: `CONVERTER_MAIN`, `CONVERTER_FOOT`, `FIELD_LABEL`, and `TEXT_AREA`, kept on purpose. Done when: the next full tidy confirms or folds them.
 - **R63 Comment lines past 100 characters**: the 31 one-line docblocks rewrapped as each file is next edited. Done when: none is left.
 - **R65 The gallery's weight in WebKit**: a lighter gallery, the table samples once with a theme switch or fewer rows. Done when: the gallery's smoke tests run within the default budgets.
+- **R91 the design system against the kit's read** (claude-kit R19, 2026-12-07): the kit read this repo's tokens, text styles, parts, inventory and guard against its frontend practice, a checker read every row again, and the list is `~/Projects/claude-kit/docs/runs/2026-12-07-milestone-6/sweep/bigsmall/gaps.md`: 34 rules it follows, 12 rows it lacks or does another way, 5 it does that the practice does not say. At the next tidy the list is read against the files as they then stand, and each row is fixed, kept as a row of "Where this project differs from the kit", or left with its reason. Done when: every row has one of the three.
 
 ## Parked
 

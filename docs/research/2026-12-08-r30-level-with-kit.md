@@ -43,21 +43,39 @@ One pass on sean-m1 while I slept, on `main`, by an agent of the kit's session. 
    | `text-xl font-semibold font-display`    | 1           | recipes (`SECTION_HEADING`)                     |
    | The two type ladders' steps, eight sets | 8           | recipes (`NUMBER_SIZES`, `WORDMARK_SIZES`)      |
 
+   Answered 2026-12-08: go with the recommendation. Nothing is built: it waits for the strings pass (R1), then is its own piece (R92), in `recipes.ts`, the eight sets that are not a ladder's step each with a name I pick, nothing merged. R92's line on the roadmap says so.
+
 2. **The pressed state** (kit frontend F80; roadmap R93). Before: every `Button` fades to 80 % while held (`active:opacity-80`, `apps/web/src/components/Button.tsx:39`). After, if I change it: the press takes a color derived in the bridge, as the hover has since 2026-10-18 (`accent-hover`, `accent-soft-hover`), its contrast pair in the theme test. Keeping it: the label fades with its fill for as long as a button is held; the hover at 90 % once measured 4.19:1 in one theme, and the press at 80 % was not measured tonight. **Recommended:** change it, as a `style:` trial in a commit of its own, after the press is measured in every theme; the cost is a pressed tone for each fill in `DERIVED_COLORS`.
+
+   Answered 2026-12-08, in my words: "i dont udnerstand this? what is bad about keeping it? the 80% press while held helps indicate somehting is happening? if anythign can put this on a roadmap to explore". Read as: the press stays exactly as it is, and no code changed. R93 stays on the roadmap as an exploration, not a change owed, and its line says its first step is measuring the pressed contrast in every theme. The kit's session explains the call to me.
 
 3. **BS2's headline is a label** (`CLAUDE.md:25`; milestone 5b's call 10). Before: `**BS2. Core/UI boundary.**` After, proposed: `**BS2. The core does the math and knows nothing of the page; the UI does no math and imports only from @bigsmall/core.**` The body under it stays as it is. Keeping it: where a rule is handed to a session by its headline alone, this one says no rule. **Recommended:** the proposed sentence, or mine.
 
+   Answered 2026-12-08: go with the recommendation, the proposed sentence. Done in `c48d57f`; the body under it is as it was.
+
 4. **BS11's headline is a label** (`CLAUDE.md:34`). Before: `**BS11. Modern where compatible.**` After, proposed: `**BS11. A tool takes its newest major whose peers are satisfied, and every pin or override is written down with its reason.**` The same reason. **Recommended:** the proposed sentence, or mine.
+
+   Answered 2026-12-08: go with the recommendation, the proposed sentence. Done in `c48d57f`; the body under it is as it was.
 
 5. **The browser suite did not run.** Where: `pnpm build && pnpm e2e:preview` on sean-m1. What refused: `Executable doesn't exist at ~/Library/Caches/ms-playwright/chromium_headless_shell-1243`; this Mac holds Chromium build 1228 and no WebKit, and all 376 tests of the two Chromium projects failed at launch. What getting in takes: `pnpm --filter @bigsmall/web exec playwright install chromium webkit`, a download, which was not made without me. In its place: the built site's 52 files are the same before and after. **Recommended:** install at my next session here and run the suite once; nothing tonight could have changed its answer.
 
+   Answered 2026-12-08: go with the recommendation. Installed with the command above: 354.5 MiB downloaded (Chrome for Testing 153, build 1243, 182.1; its headless shell, 94.3; WebKit 26.6, build 2359, 78.1), 861 MiB on disk in `~/Library/Caches/ms-playwright`; build 1228 stays beside it, 536 MiB, untouched. The suite then stopped where it had the night before, and the browsers were only half of why: Astro 7 sends `astro preview` to the background in an AI agent's shell, and Playwright reads its server as exited early (the lesson of 2026-12-08 in `docs/LEARNINGS.md`). With `--ignore-lock` in both Playwright configs (`3771195`) it ran once: 430 tests, 360 passed, 5 failed, 65 skipped, 8.7 minutes. Every failure is on desktop Chromium (182 passed there); the phone on Chromium (143), the phone on WebKit (32) and desktop WebKit (3) are clean. The five alone, right after: 2 passed (the Hidden list's Done, the gallery's axe pass) and 3 timed out at 30 s again (the sketchbook's reach, the chip's name, the long number), with this Mac's load average at 237 and three other sessions working. Nothing was changed for them. Their output as printed: `docs/research/2026-12-08-r30/browser-suite.txt`.
+
 6. **`CLAUDE.md` stands at 97 %** (11,685 of 12,000 bytes; tonight's lines cost 628: the Profile's three, and the pointer at where this project differs from the kit). Before: BS5 holds about 1,500 bytes of exceptions in the rule itself (`CLAUDE.md:28`). After, proposed: BS5 keeps its first two sentences and ends "Exceptions: `docs/ARCHITECTURE.md` ▸ 'Conventions'", where the exceptions move word for word. It rewrites a rule, so it is mine (milestone 5b's call 9). **Recommended:** yes, at my next edit of that file; until then one more Profile line fits and little else.
+
+   Answered 2026-12-08: go with the recommendation, and now, not at my next edit of the file. Done in `9953756`: the exceptions are in `docs/ARCHITECTURE.md` ▸ "Conventions", word for word, and BS5 keeps its first two sentences and the pointer. Proven by `python3 -I docs/research/2026-12-08-r30/bs5-move.py`: the moved text is in its new home once, byte for byte, and gone from the rule; each file is otherwise its old self. One figure above was wrong: the exceptions measured 435 bytes, one line, not about 1,500 (the rule's whole line was 903). So `CLAUDE.md` stands at 11,488 of 12,000 bytes, 96 %: the move gave back 382, and the two longer headlines of calls 3 and 4 cost 185.
 
 7. **Worth adding? A test that holds the design doc's code names to the code.** Tonight a script read the 206 names the short doc gives in backticks against the source: 199 were found, and seven are a pattern or a thing the doc says is never written (`MENU_*`, `aria-*`, `not-allowed`, `var(--token)`, `<Name>.astro`, a commit, a file at the root). Keeping it by hand: the tidy checklist's line asks for it at each tidy. **Recommended:** yes, about thirty lines in `apps/web/test/`, at the tidy over the shoe stretch (R2); a renamed recipe then fails the gate until the doc follows.
 
+   Answered 2026-12-08: go with the recommendation. Nothing is built now: the test is written at the tidy over the shoe stretch, and R2's line on the roadmap carries it.
+
 8. **My card in idea-pad names the old state home.** Where: `~/Projects/idea-pad/ideas/bigsmall.md`, its front matter. Before: `state: CLAUDE.md`. After: `state: docs/STATE.md` (where the state moved on 2026-12-07). Its `repo`, `stage` (live) and `url` are true. It is another repo's file, so it was not touched. **Recommended:** the one line, at idea-pad's next session.
 
+   Answered 2026-12-08: go with the recommendation. Handed over to idea-pad's session by the kit's session, since the card is that repo's file; nothing of it is in this repo's tree, and the card was not read back from here.
+
 9. **The short doc's wording is the session's.** Where: `docs/DESIGN-SYSTEM.md`, 235 lines. Each bullet condenses a paragraph of mine, and no second reader checked one against the other. Most condensed, so first to read: "Responsive layout" (15,772 bytes to 2,322), "Lists" (11,483 to 1,568), "Motion" (7,115 to 1,511), "Fluid shells" (6,555 to 948). **Recommended:** I read it once with `docs/DESIGN-SYSTEM/` beside it; a bullet that says a rule wrong is fixed there, the long form being what I wrote.
+
+   Answered 2026-12-08: go with the recommendation. Nothing to build: it is my read, `docs/DESIGN-SYSTEM.md` with `docs/DESIGN-SYSTEM/` beside it, the four sections above first.
 
 ## The kit's list (roadmap R91), row by row
 
@@ -130,3 +148,27 @@ Four, each an entry of 2026-12-08 in `docs/LEARNINGS.md` with its home here.
 - **Not run.** The browser suite (call 5).
 - **One thing the session did that I should know.** The suite's first run left an `astro preview` listening on port 4322 (it started inside that run, 05:24:14, on a port read free a minute before, and Playwright said its server "exited early"); the second run used it, and the session then stopped it by its port's listener. It was seen once and not reproduced: whether `pnpm e2e:preview` leaves its server behind on this Mac is open until the suite runs here again.
 - **Only my eye.** The wording of the short doc's rules; BS2 and BS11; the names of the text styles; whether a press should look different.
+
+## My answers, carried out (2026-12-08)
+
+A session in this repo, the afternoon of the same day, from my answers as pasted (`~/Projects/claude-kit/docs/runs/2026-12-08-r30/answers.md`). Each answer is the "Answered" line under its call above.
+
+| Call                                | Standing                                                                          | Commit                  |
+| ----------------------------------- | --------------------------------------------------------------------------------- | ----------------------- |
+| 1, named text styles                | Waiting for the strings pass (R1); R92                                            | this section's commit   |
+| 2, the pressed state                | Kept as it is, no code changed; R93 an exploration, measuring first               | this section's commit   |
+| 3, BS2's headline                   | Done                                                                              | `c48d57f`               |
+| 4, BS11's headline                  | Done                                                                              | `c48d57f`               |
+| 5, the browser suite                | Done: installed and run once, 360 of 430 passed, 5 failed, 65 skipped             | `3771195`, and this one |
+| 6, BS5's exceptions                 | Done, proven word for word                                                        | `9953756`               |
+| 7, a test of the design doc's names | Waiting for the tidy over the shoe stretch; R2 carries it                         | this section's commit   |
+| 8, my card in idea-pad              | Handed to idea-pad's session; the card read `state: docs/STATE.md` that afternoon | none here               |
+| 9, the short doc's wording          | Mine to read; nothing to build                                                    | none                    |
+
+**New for me from it.**
+
+1. **Three browser tests time out on desktop Chromium on this Mac** (`e2e/sketchbook.spec.ts:654`, `e2e/table.spec.ts:934`, `e2e/table.spec.ts:1909`), twice, each at its 30 s limit, each a loop over every theme. The machine was under a load average of 237 both times, and the same tests on the phone's Chromium passed. Not shown: whether they pass on a quiet machine. **Recommended:** run the three alone once nothing else is working (`pnpm build`, then `pnpm --filter @bigsmall/web exec playwright test --config playwright.preview.config.ts --last-failed`), before any test is touched; a limit is raised only if they time out there too.
+2. **The older Chromium, build 1228, is still in Playwright's cache** (`~/Library/Caches/ms-playwright/chromium-1228` and `chromium_headless_shell-1228`, 536 MiB). This repo no longer asks for it; another repo's Playwright may. **Recommended:** leave it.
+3. **One figure of call 6 was wrong, and the room it buys is small.** `CLAUDE.md` went from 97 % to 96 % (11,685 to 11,488 bytes): the move gave back 382, the two headlines cost 185. **Recommended:** nothing now; the next thing to leave that file, when it is needed, is the Profile's six theme paths (250 bytes; "Where the kit fell short" above).
+
+**What stands behind it.** Checked, by number: the move of BS5's exceptions (the script's five lines, all `ok`); the gate, green before each of the four commits; the suite's counts, read from Playwright's summary and counted by project from its lines; each Playwright config run before the flag (stopped, a server left on its port) and after (ran, the port read free). Not read back: what Vercel served after the push; idea-pad's card beyond its one line. Not run: the dev-server suite whole (`pnpm e2e`), one smoke test of it only. Only my eye: the short design doc (call 9).

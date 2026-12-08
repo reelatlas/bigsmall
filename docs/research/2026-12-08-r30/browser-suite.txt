@@ -1,0 +1,108 @@
+The browser suite on sean-m1, 2026-12-08 (claude-kit R30, my call 5): pnpm build && pnpm e2e:preview
+Tree: 9953756 and the --ignore-lock flag in playwright.preview.config.ts. Started 14:10 PST, 430 tests, 4 workers, 8.7 minutes.
+Load average when it ended (uptime, 14:19): 237.60 178.15 108.24, three other sessions working on this Mac.
+What follows is Playwright's own output from the first failure to its summary, as printed.
+
+  1) [desktop-chromium] › e2e/settings.spec.ts:175:1 › the Hidden list brings a unit back into its section; Edit sends one to Hidden, which stays below it, Done in its place, and Done folds Hidden
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 262
+    Received: -292
+
+      229 |   await expect(edit).toBeFocused();
+      230 |   // Edit ends with the card where it was: focus goes back to Edit without the page moving.
+    > 231 |   expect(await top()).toBe(beforeDone);
+          |                       ^
+      232 |   await expect(row(page, 'us-teaspoon')).toHaveCount(0);
+      233 |   // Done closes Hidden, whoever just chose what to hide.
+      234 |   await expect(hiddenToggle(page)).toHaveAttribute('aria-expanded', 'false');
+        at apps/web/e2e/settings.spec.ts:231:23
+
+    Error Context: test-results/settings-the-Hidden-list-b-1d621-place-and-Done-folds-Hidden-desktop-chromium/error-context.md
+
+  2) [desktop-chromium] › e2e/sketchbook.spec.ts:654:1 › Blur, the turns, and Squash reach past the tile into the gap, over no neighbor, and leave nothing behind; the rest stay inside
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.evaluate: Test timeout of 30000ms exceeded.
+
+      198 |     tolerance = 8,
+      199 |   ): Promise<number> {
+    > 200 |     return page.evaluate(
+          |                 ^
+      201 |       ([first, second, rects, where, tolerance]) =>
+      202 |         new Promise<number>((resolve) => {
+      203 |           const load = (b64: string) =>
+        at Object.differingWhere (apps/web/e2e/sketchbook.spec.ts:200:17)
+        at apps/web/e2e/sketchbook.spec.ts:738:44
+
+    Error Context: test-results/sketchbook-Blur-the-turns--3d863-behind-the-rest-stay-inside-desktop-chromium/error-context.md
+
+  3) [desktop-chromium] › e2e/smoke.spec.ts:31:3 › /dev/gallery renders with no WCAG violations ────
+
+    Test timeout of 180000ms exceeded.
+
+    Error Context: test-results/smoke--dev-gallery-renders-with-no-WCAG-violations-desktop-chromium/error-context.md
+
+  4) [desktop-chromium] › e2e/table.spec.ts:934:1 › the chip gives up its name before the number shrinks, sooner in a narrower box
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('combobox', { name: 'Value', exact: true })
+
+
+      950 |     const seen: { digits: number; named: boolean; full: boolean }[] = [];
+      951 |     for (let digits = 1; digits <= 20; digits += 1) {
+    > 952 |       await box(page).fill('12345678901234567890'.slice(0, digits));
+          |                       ^
+      953 |       seen.push({ digits, named: await name.isVisible(), full: (await fontSize()) === largest });
+      954 |     }
+      955 |     return seen;
+        at sweep (apps/web/e2e/table.spec.ts:952:23)
+        at apps/web/e2e/table.spec.ts:973:24
+
+    Error Context: test-results/table-the-chip-gives-up-it-0c238-ks-sooner-in-a-narrower-box-desktop-chromium/error-context.md
+
+  5) [desktop-chromium] › e2e/table.spec.ts:1909:1 › a long number steps down a size and fits, or scrolls at the smallest; its exponent marker is bold, in the box and in a row
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('combobox', { name: 'Value', exact: true })
+        - locator resolved to <input value="" type="text" id="P1-9-input" role="combobox" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="decimal" enterkeyhint="done" aria-expanded="true" aria-controls="P1-6" aria-haspopup="grid" autocapitalize="off" placeholder="Number" aria-describedby="P1-2" aria-autocomplete="list" class="text-lg sm:text-xl h-full w-full bg-transparent font-numeric text-transparent caret-ink outline-none selection:bg-accent-soft placeholder:text-ink-muted"/>
+        - fill("1234567890123456")
+      - attempting fill action
+        - waiting for element to be visible, enabled and editable
+
+
+      1926 |     const smallest = await fontSize();
+      1927 |     for (let digits = 1; digits <= 24; digits += 1) {
+    > 1928 |       await box(page).fill('123456789012345678901234'.slice(0, digits));
+           |                       ^
+      1929 |       const ok = (await fits()) || (await fontSize()) === smallest;
+      1930 |       expect(ok, `${theme.id}, ${digits} digits`).toBe(true);
+      1931 |     }
+        at apps/web/e2e/table.spec.ts:1928:23
+
+    Error Context: test-results/table-a-long-number-steps--6deee-old-in-the-box-and-in-a-row-desktop-chromium/error-context.md
+
+  5 failed
+    [desktop-chromium] › e2e/settings.spec.ts:175:1 › the Hidden list brings a unit back into its section; Edit sends one to Hidden, which stays below it, Done in its place, and Done folds Hidden
+    [desktop-chromium] › e2e/sketchbook.spec.ts:654:1 › Blur, the turns, and Squash reach past the tile into the gap, over no neighbor, and leave nothing behind; the rest stay inside
+    [desktop-chromium] › e2e/smoke.spec.ts:31:3 › /dev/gallery renders with no WCAG violations ─────
+    [desktop-chromium] › e2e/table.spec.ts:934:1 › the chip gives up its name before the number shrinks, sooner in a narrower box
+    [desktop-chromium] › e2e/table.spec.ts:1909:1 › a long number steps down a size and fits, or scrolls at the smallest; its exponent marker is bold, in the box and in a row
+  65 skipped
+  360 passed (8.7m)
+
+The five alone, right after (playwright test --config playwright.preview.config.ts --last-failed), 1.9 minutes:
+
+  3 failed
+    [desktop-chromium] › e2e/sketchbook.spec.ts:654:1 › Blur, the turns, and Squash reach past the tile into the gap, over no neighbor, and leave nothing behind; the rest stay inside
+    [desktop-chromium] › e2e/table.spec.ts:934:1 › the chip gives up its name before the number shrinks, sooner in a narrower box
+    [desktop-chromium] › e2e/table.spec.ts:1909:1 › a long number steps down a size and fits, or scrolls at the smallest; its exponent marker is bold, in the box and in a row
+  2 passed (1.9m)

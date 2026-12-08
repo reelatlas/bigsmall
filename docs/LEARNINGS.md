@@ -1248,7 +1248,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** The segmented control draws 32 px and took a 44 px tap through its label, so with a mouse the pointer cursor and the click reached 6 px above and below the strip, which read as the control answering from outside itself (Sean, on the feedback form's kinds).
 **Rule.** A target larger than its drawing is for fingers: put the extra size under `pointer-coarse:` (`pointer-coarse:min-h-11`) and let a fine pointer's target be the drawing, as long as the drawing clears the 24 px minimum. The 44 px rule is a touch rule; a mouse needs no slack it can see.
-**Promoted** to docs/DESIGN-SYSTEM.md, component rule 4 and the `SegmentedControl` row.
+**Promoted** to docs/DESIGN-SYSTEM.md, component rule 4 and the `SegmentedControl` row. Kit rules, by the origins sweep of 2026-12-07: kit frontend F66.
 
 ## 2026-10-18 — A centered column steps aside for a classic scrollbar: keep its gutter
 
@@ -1461,7 +1461,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The browser test that scrolls a section's heading to just under the stuck head took the heading's `getBoundingClientRect().top + scrollY` as its place in the document. Once the Mixed units section made Length's table long enough for the page to be scrolled past that heading, the heading was already sticky-shifted when measured, the target landed past its group, and the heading pinned to its group's end, 10 px off; the test had passed before only because the page could not scroll that far. A probe of the geometry (the heading's rect, its group's bottom, the scroll) found it in one run where reasoning about it had not.
 **Rule.** A sticky element's rect is where the browser holds it, not where it sits in the flow. A test that computes a scroll target from an element that may be stuck scrolls to the top first, where nothing is stuck, then measures. And when a layout test fails by a few pixels after an unrelated change, probe the geometry before reasoning about it: a page that got longer can let a test scroll where it never could.
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (added)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (added) Kit rules, by the origins sweep of 2026-12-07: kit testing T29.
 
 ## 2026-10-19 — A measurement's DOM write is undone only by a render of the same prop
 

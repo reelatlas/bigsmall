@@ -17,7 +17,9 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: `pnpm dev --host ${HOST} --port ${PORT}`,
+    // `--ignore-lock`: a server in the foreground, which Playwright stops; in an AI agent's shell
+    // Astro 7 would send it to the background and exit (docs/LEARNINGS.md, 2026-12-08).
+    command: `pnpm dev --host ${HOST} --port ${PORT} --ignore-lock`,
     // No dev toolbar over the page under test (astro.config.mjs reads it).
     env: { ...process.env, BIGSMALL_E2E: '1' },
     url: `http://${HOST}:${PORT}`,

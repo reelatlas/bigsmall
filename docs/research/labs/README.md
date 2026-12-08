@@ -1,6 +1,6 @@
 # Retired labs
 
-A prototype lab answers a design question with a few working answers, built from the real engine and components, for Sean to try (docs/DESIGN-SYSTEM.md, "Tuning labs"). Once its answer ships, or a later round replaces it, it retires by `CLAUDE.md`'s "Retire a lab" recipe: no browsable copy is kept (Sean, 2026-10-14), so each lab leaves an entry here with what it explored, what was decided, what was left out and why, what it taught, its screenshots where they were taken, and the last commit where it lived, to bring it back from git (`git checkout <commit> -- <path>`).
+A prototype lab answers a design question with a few working answers, built from the real engine and components, for Sean to try (docs/DESIGN-SYSTEM.md, "Tuning labs"). Once its answer ships, or a later round replaces it, it retires by the "Retire a lab" recipe (`docs/PLAYBOOK.md`): no browsable copy is kept (Sean, 2026-10-14), so each lab leaves an entry here with what it explored, what was decided, what was left out and why, what it taught, its screenshots where they were taken, and the last commit where it lived, to bring it back from git (`git checkout <commit> -- <path>`).
 
 Newest first.
 

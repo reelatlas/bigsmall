@@ -1729,3 +1729,5 @@ Audited: 2026-12-05, through "2026-10-21 — Vitest's project reporter swallows 
 **Rule.** A generated file, and a file proven byte for byte against a commit, go into `.prettierignore` with a comment saying what writes or proves them, in the commit that adds them; `pnpm format` is never the fix.
 
 **Promoted:** `.prettierignore` (the two entries, each with its reason); `docs/PLAYBOOK.md` ▸ "How the docs and skills evolve"; general, proposed for the kit's `skills/lessons/SKILL.md` §1 step 5, which says it for the copied gate step alone, and `practices/frontend-and-design-system.md` ▸ "The design-system doc" (refines F31: the inventory is named in a repo's format-ignore file), kit: pending.
+
+Tidied: 2026-12-08 at cf0e053, area docs (fixed 22: the design doc under its number, the inventory written from the code, 12 citations, 7 old rule numbers, 1 recipe pointer; for Sean 9; logged 2: R92, R93; the product's code since the last tidy not walked, R2 holds it)

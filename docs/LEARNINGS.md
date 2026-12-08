@@ -99,7 +99,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** eslint-plugin-astro 3.x requires ESLint 10; eslint-plugin-jsx-a11y 6.10.2 declares ESLint ≤ 9. A grep of the plugin found none of the context APIs ESLint 10 removed, and it runs cleanly.
 **Rule.** Keep ESLint 10. The peer override lives in pnpm-workspace.yaml with its reason. Re-check when jsx-a11y publishes a new major, or move to eslint-plugin-jsx-a11y-x if the Astro plugin adopts it.
 
-**Promoted:** `docs/decisions/0005-toolchain-policy.md` ▸ "Decision" 2 and "Consequences" (the jsx-a11y override, its reason in `pnpm-workspace.yaml`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/decisions/0005-toolchain-policy.md` ▸ "Decision" 2 and "Consequences" (the jsx-a11y override, its reason in `pnpm-workspace.yaml`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit testing T77.
 
 ## 2026-10-06 — Interactions that must work before hydration
 
@@ -139,7 +139,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The first milestone 2 build measured 91.4 KB gzipped against the 90 KB budget. React Aria's press, hover, and focus machinery was bundled for a Button and a chip's remove control. Native `<button>` elements with Tailwind `hover:` and `active:` variants brought the page to 79.1 KB.
 **Rule.** Measure before adopting a component library and again after each milestone (`pnpm bundle`). Native elements first; a library only for a measured need, recorded in an ADR (0006).
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Component rules" (a library only for a measured need, recorded in an ADR); `docs/decisions/0006-smart-input-combobox.md`
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Component rules" (a library only for a measured need, recorded in an ADR); `docs/decisions/0006-smart-input-combobox.md` Kit rules, by the origins sweep of 2026-12-07: kit frontend F40.
 
 ## 2026-10-06 — Typing before hydration is lost on a server-rendered island
 
@@ -154,7 +154,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Typing a bare unit letter into the second box made it the source, which blanked the number in the first box. Unit tests had not covered "type a unit into the derived box". The browser test for switching categories did.
 **Rule.** Only a number transfers the source between boxes (docs/UX-SPEC.md §14). Keep at least one browser test per user flow in the spec; the reducer tests cover rules, the browser tests cover sequences people actually perform.
 **Since then.** Two boxes and the source rule retired with ADR 0013; the testing rule stands.
-**Promoted** to docs/TESTING.md, "End to end".
+**Promoted** to docs/TESTING.md, "End to end". Kit rules, by the origins sweep of 2026-12-07: kit testing T70.
 
 ## 2026-10-06 — jsx-a11y and virtual-focus listboxes
 
@@ -181,7 +181,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** When several children report state to a parent, key the report by child (`onBrowse(boxId, value)`) and derive the combined value in the parent. Never let a child's "nothing" overwrite a sibling's "something".
 **Superseded in part (2026-10-06).** `onBrowse` is gone, and so, later, the Back row and two boxes (ADR 0013). The general rule stands.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (reports keyed by child); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (reports keyed by child); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit frontend F9.
 
 ## 2026-10-06 — Rounded shells need overflow-hidden
 
@@ -212,7 +212,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** The number's size stepped down by character count (nine, then six for the chip), which is right on one width and wrong on every other. `useFitStep` now tries each size on the text layer inside a layout effect (`scrollWidth <= clientWidth`), commits the first that fits, and re-measures on resize through a `ResizeObserver`. Writing the class directly and then rendering the identical string through React keeps the DOM and the tree in agreement with no flash.
 **Rule.** Measure the real element when a decision depends on layout. Do it in `useLayoutEffect` so the user never sees the wrong size, and make the measured write and the rendered value the same string so React never fights the measurement.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Type that steps to fit".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Type that steps to fit". Kit rules, by the origins sweep of 2026-12-07: kit frontend F60.
 
 ## 2026-10-06 — Undo chunks need a clock, and the reducer should own it
 
@@ -231,7 +231,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Sean felt the field was cramped and slightly misaligned but could not say why. Measuring the boxes in the browser showed the 44 px chip and copy button sat 4 px from the top and bottom of a 52 px row but 12 px from the right edge, and the swap button had a 1 px edge beside 2 px fields. A 64 px field gives the chip and button the same 8 px on three sides, and corners that nest (`rounded-nested`, the field's radius minus border and inset) stop the inner curves looking swollen.
 **Rule.** When something "looks off", measure before restyling: read `getBoundingClientRect` for every edge and compare the insets. Keep an inner element's inset equal on the sides it shares with its container, give nested corners the outer radius minus the inset, and give every bordered control the same edge weight.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Corners" (concentric nested corners), "Fields" (Row: the chip 8 px from top, bottom, and right) and "Edges and borders" (2 px is a control's edge); `CLAUDE.md` ▸ "Working habits" (Measure, never count)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Corners" (concentric nested corners), "Fields" (Row: the chip 8 px from top, bottom, and right) and "Edges and borders" (2 px is a control's edge); `CLAUDE.md` ▸ "Working habits" (Measure, never count) Kit rules, by the origins sweep of 2026-12-07: kit frontend F64.
 
 ## 2026-10-06 — A header outside a scrolling list drifts by the scrollbar's width
 
@@ -252,13 +252,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** A component was rewritten with a block that used a new constant, and the constant was added by a second command a moment later. Vite transformed the file between the two writes and kept serving that version: "backRow is not defined" crashed the island in the browser pane and in the next Playwright run, although the file on disk was correct and every static check passed.
 **Rule.** Make each file change in one write. If a page or the browser suite fails in a way the source cannot explain, read the browser console, then restart the dev server before touching code (see the earlier entry on stale modules).
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (a file changed in one write; a dev server restarted before code is touched); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (a file changed in one write; a dev server restarted before code is touched); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit testing T82.
 
 ## 2026-10-06 — jsx-a11y cannot see attributes passed through a spread
 
 **What happened.** Building each list row from a shared props object (`{...common}`) made ESLint report the row's `click-events-have-key-events` exception as unused: the linter no longer saw `role` or `onClick`, so it was checking nothing.
 **Rule.** Write ARIA roles, handlers, and `aria-*` attributes out on the element so jsx-a11y can check them. Vary values, not the attribute list.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Component rules".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Component rules". Kit rules, by the origins sweep of 2026-12-07: kit frontend F69.
 
 ## 2026-10-06 — A number too large to hold is still a number
 
@@ -304,13 +304,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** Swap, clear all, undo, redo, copy, and the shortcuts icon showed no focus ring. Their classes paired `outline-none` with `focus-visible:outline-2`; in Tailwind v4 `outline-none` sets `--tw-outline-style: none`, and the focus variant's outline reads that variable, so the ring never drew. A keyboard walk test found it.
 **Rule.** One focus policy: the base layer gives every `:focus-visible` element the ring, and components add no outline classes. Only a field whose shell shows focus with its edge removes the input's own outline. The browser test "every Tab stop shows a visible focus indicator" guards it.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Focus".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Focus". Kit rules, by the origins sweep of 2026-12-07: kit frontend F65.
 
 ## 2026-10-06 — Unlayered theme tokens beat a layered reduced-motion override
 
 **What happened.** The reduced-motion rule zeroed the motion tokens inside `@layer base`, but the theme files set their tokens outside any layer, and unlayered styles beat every layer whatever the specificity. Theme transitions kept their durations.
 **Rule.** A rule that overrides theme tokens is unlayered and comes after the theme imports. A browser test reads `--motion-fast` under reduced motion in every theme.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Motion".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Motion". Kit rules, by the origins sweep of 2026-12-07: kit frontend F45.
 
 ## 2026-10-06 — Astro passes children to a React component as markup
 
@@ -346,7 +346,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** The token guard had to read class lists in React and Astro files. ESLint's built-in `no-restricted-syntax` matches string literals and template parts by regex (`Literal[value=/…/]`), and the Astro parser presents `class` and `class:list` strings as the same nodes, so one rule covers both without a Tailwind plugin or a new dependency.
 **Rule.** Write guard patterns without "/" (a selector's regex ends at the first slash). Before trusting a new pattern, lint a scratch file of deliberate violations and of allowed look-alikes, then delete it.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Token guard".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Token guard". Kit rules, by the origins sweep of 2026-12-07: kit frontend F17.
 
 ## 2026-10-06 — A control's edge and a divider need different colors
 
@@ -359,13 +359,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** CI warned that checkout, setup-node, and pnpm/action-setup v4 target Node 20. That is each action's own runtime (`runs.using` in its `action.yml`), separate from the Node 24 our code runs on. The current majors (checkout 7, setup-node 7, upload-artifact 7, pnpm/action-setup 6) run on Node 24 with our inputs unchanged. But pnpm/action-setup's `v6` tag still points at 6.0.10, and pnpm 12 support only arrived in 6.1.0 (pnpm/action-setup#289, open).
 **Rule.** Before bumping an action, resolve its major tag to a release (`gh api repos/<owner>/<repo>/git/refs/tags/v6`) and read the notes up to the newest. When the tag lags, pin the exact release with the reason in the workflow (6.1.0 is an immutable release, so that tag cannot move), and go back to the major tag at a milestone review once it catches up. Weigh `pnpm/setup` then too: the successor for pnpm 11 and later, it also installs Node, so it would replace two steps.
 
-**Promoted:** `docs/TESTING.md` ▸ "CI" (a major tag resolved before a bump; a lagging tag pinned with its reason); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/TESTING.md` ▸ "CI" (a major tag resolved before a bump; a lagging tag pinned with its reason); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit testing T89.
 
 ## 2026-10-06 — CI runs on a named Ubuntu image
 
 **What happened.** `ubuntu-latest` moves from Ubuntu 24.04 to 26.04 between October 19 and November 19, 2026 (actions/runner-images#14748), so during the rollout one commit could run on either image. Playwright supports 26.04 from 1.61, including the system packages `--with-deps` installs; the lockfile has 1.63.
 **Rule.** Both jobs name their image (`ubuntu-26.04`), so the OS changes in a commit we can test and revert. Before moving to a new image, check that the locked Playwright lists it as supported (its release notes, or `hostPlatform.ts` in its source), and include the workflow's action tags and image in the milestone pin review (ADR 0005).
-**Promoted** to docs/TESTING.md, "CI".
+**Promoted** to docs/TESTING.md, "CI". Kit rules, by the origins sweep of 2026-12-07: kit testing T64.
 
 ## 2026-10-06 — Playwright cannot check a visually hidden radio
 
@@ -390,13 +390,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** Three shells were merged into one class recipe to stop them drifting apart. The shared part took the fields' `transition-[border-color,box-shadow]`, which the shortcuts map had dropped on purpose to fix a lingering green edge, and the bug came back unnoticed until Sean saw it.
 **Rule.** A shared recipe holds only what every variant does the same way; anything a variant does differently, motion included, stays in the variant. When merging, compare each instance's computed style before and after, and turn the fix being preserved into a test (here, "the ghost edge cannot animate").
-**Promoted** to docs/DESIGN-SYSTEM.md, "Recipes".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Recipes". Kit rules, by the origins sweep of 2026-12-07: kit frontend F35.
 
 ## 2026-10-06 — A keyboard widget must take focus when it opens
 
 **What happened.** The first calculator opened under its toolbar icon and left focus on the icon. Typed digits went nowhere, and Enter pressed the icon again, which closed the calculator: it looked as if Enter closed it.
 **Rule.** A panel that owns keys moves focus into itself when it opens, onto the control Enter should press, and returns it to its trigger when it closes. Keys it handles respond only while focus is inside (WCAG 2.1.4), and a click on any of its keys brings focus back if it had left.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Component rules".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Component rules". Kit rules, by the origins sweep of 2026-12-07: kit frontend F68.
 
 ## 2026-10-06 — String.replace reads `$` patterns in the replacement text
 
@@ -562,14 +562,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The first launch build gave the not-found page a canonical link to `/404/`, though it answers every unknown address, and gave the `/dev` pages both `noindex` and a canonical link, which tell search engines opposite things.
 **Rule.** One prop decides both: `Base`'s `noindex` writes the robots tag in place of the canonical link. A browser test checks the converter page names its canonical address and the dev pages name none.
 
-**Promoted:** `docs/SEO.md` ▸ "1. The contract" (a page left out of the sitemap is `noindex` and names no canonical address); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/SEO.md` ▸ "1. The contract" (a page left out of the sitemap is `noindex` and names no canonical address); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit frontend F94.
 
 ## 2026-10-07 — Tab leaving the page for the browser is correct
 
 **What happened.** Sean noticed that Tab and Shift+Tab, past the first or last control, move focus into Chrome's own controls (the tabs, the address bar, Ask Gemini) and asked whether focus should stay in the app.
 **Rule.** Never hold focus inside a page: that is a keyboard trap (WCAG 2.1.2), and keyboard users need the Tab cycle to reach the address bar and other tabs. Only a modal dialog holds focus, and only while it is open. Within the page, order the DOM so Tab reaches what matters first, as the boxes do (docs/UX-SPEC.md §8).
 
-**Promoted:** `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" (Tab leaves the page; only a modal holds focus); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/UX-SPEC.md` ▸ "8. Keyboard and calculator" (Tab leaves the page; only a modal holds focus); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit frontend F92.
 
 ## 2026-10-07 — Move focus to another field after the commit renders
 
@@ -595,7 +595,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** On 2026-10-06 the number's size moved from a character count to measurement, but the chip still gave up its name past six characters, a count tuned for two boxes side by side. The table layout's box is wider, and its chip dropped "milliliters" with room to spare.
 **Rule.** Everything in a row that competes for room is decided by measuring that row, in one pass and a fixed order: `useFieldFit` tries the row with the chip's name, and only when the text does not fit at its largest size hides the name and steps the text down. To be measured, a part that may give way is hidden (`hidden`), not left out of the DOM.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Fields", "Type that steps to fit", and "Decide by the box, not the layout".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Fields", "Type that steps to fit", and "Decide by the box, not the layout". Kit rules, by the origins sweep of 2026-12-07: kit frontend F60.
 
 ## 2026-10-07 — The compiler lint and refs passed into a custom hook
 
@@ -646,7 +646,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** A test of a CSS value checks what it means (a zero duration, `/^0m?s$/`), not how one tool happens to write it. The suite should pass against a built site too, since that is what ships.
 **See also** "The build writes 400ms as .4s".
 
-**Promoted:** `docs/TIDY-CHECKLIST.md` ▸ "Tests" (assert what a value means, `/^0m?s$/`); `CLAUDE.md` ▸ "Working habits" (Verify on the built site); `docs/TESTING.md` ▸ "End to end" (`smoke.spec.ts`: `0ms` in dev, `0s` once minified)
+**Promoted:** `docs/TIDY-CHECKLIST.md` ▸ "Tests" (assert what a value means, `/^0m?s$/`); `CLAUDE.md` ▸ "Working habits" (Verify on the built site); `docs/TESTING.md` ▸ "End to end" (`smoke.spec.ts`: `0ms` in dev, `0s` once minified) Kit rules, by the origins sweep of 2026-12-07: kit testing T72.
 
 ## 2026-10-07 — getByRole's name matches part of a name
 
@@ -676,7 +676,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The selection lab's category menu applied a category on every radio change, copying the theme menu, whose arrows preview themes. In the converter, choosing a category takes the unit out of the box and is an undoable step, so arrowing past three categories would have lost the unit and left three steps to undo.
 **Rule.** Previewing on change suits choices that cost nothing to try (themes). A choice that changes the user's work moves without applying, and applies on Enter or a click; Escape then closes without changing anything.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the bullet added with "A radio group with nothing checked"); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (the bullet added with "A radio group with nothing checked"); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit frontend F7.
 
 ## 2026-10-07 — A page-wide key must yield to what the key already did
 
@@ -691,7 +691,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The category menu took its value from the table's view, and the matches' view carried no category, so while a unit was typed the menu fell back on the box's unit. With a unit in the box that named the same category; with a category chosen and no unit, the menu read "Choose a category" while the table still ranked that category's matches first. The second tidy pass found it by trying both states.
 **Rule.** Every view a control reads carries the state the control names (the units and the matches both carry the category the converter is in; the start, by definition, has none), so no consumer rebuilds it from a stand-in that agrees only some of the time. A control's test covers each state that reaches it: here, with and without a unit in the box.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (every view carries the state its controls name); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (every view carries the state its controls name); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit frontend F8.
 
 ## 2026-10-08 — An inline script can keep an attribute on an island's element
 
@@ -749,13 +749,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Adding categories and units broke browser tests that had the counts written in: eight tiles, nine volume rows, five speed rows, the start's two rows of tiles, and walks that pressed ↓ a set number of times to reach the last row. Each was right when written and wrong the moment the catalog grew.
 **Rule.** A test that counts what the registry holds imports it from `@bigsmall/core` (`categories.length`, `unitsIn('volume').length`) and derives the rest from it (rows of tiles, steps to the last row). It still names the units it checks by id, so a reordering fails loudly where it should.
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (counts read from `@bigsmall/core`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (counts read from `@bigsmall/core`); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit testing T40.
 
 ## 2026-10-10 — Dim text with the muted ink, never with opacity
 
 **What happened.** The settings lab dimmed hidden units' rows with `opacity-60`. Axe failed them on color contrast in every theme: fading the ink and the muted ink over the surface drops both below 4.5:1.
 **Rule.** A row or label that reads as set aside takes `text-ink-muted`, which every theme already holds to body-text contrast (docs/DESIGN-SYSTEM.md, colors), never an opacity on readable text. Opacity is for a control that is disabled and says so, where WCAG asks no contrast.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Semantic tokens".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Semantic tokens". Kit rules, by the origins sweep of 2026-12-07: kit frontend F20.
 
 ## 2026-10-10 — A word and a number in another font share a baseline, not a centre
 
@@ -806,14 +806,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** A check meant to draw itself in would have started hidden (a stroke offset its full length) and animated to drawn. This site's reduced-motion rule stops every animation outright (`animation: none !important`), so under it the check would have stayed hidden, the confirmation lost.
 **Rule.** Animate from the hidden state to the resting one (`@keyframes … { from { … } }`, the rule's own style the finished look), never the other way, so stopping the animation leaves what it was revealing. `check-draw` in `global.css` does so.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A check that draws itself in": it rests drawn and animates from hidden); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A check that draws itself in": it rests drawn and animates from hidden); the kit, in since 2026-12-05 (found by its words in the kit's `docs/LEARNINGS-INDEX.md`) Kit rules, by the origins sweep of 2026-12-07: kit frontend F83.
 
 ## 2026-10-11 — A listbox holds options and groups, never a button
 
 **What happened.** The matches offered hidden units with a line and a Show them button inside the listbox, between the groups. A listbox may hold only options and groups of options; a focusable control inside one breaks the combobox pattern and axe's required-children rule.
 **Rule.** A control that acts on a list sits outside it, in the card beside the listbox (the matches' line under it); what it adds to the list goes in as options (the revealed hidden units, a group named Hidden), so the field's cursor reaches them as it reaches the rest.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (a listbox holds options and groups; a control acting on it sits outside); kit `practices/frontend-and-design-system.md` ▸ 54 ("A composite control follows its WAI-ARIA pattern")
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" (a listbox holds options and groups; a control acting on it sits outside); kit `practices/frontend-and-design-system.md` ▸ 54 ("A composite control follows its WAI-ARIA pattern") Kit rules, by the origins sweep of 2026-12-07: kit frontend F67.
 
 ## 2026-10-11 — A popover's Escape on a toolbar control needs the capture phase
 
@@ -848,7 +848,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The settings lab's glide, a unit checked in Hidden travelling to its row, ran as a same-document view transition (`document.startViewTransition`). In the converter, a second unit checked straight after the first never showed: while a view transition runs, Chrome hit-tests every press to the document element, and `::view-transition { pointer-events: none }`, the usual advice, did not change it. A browser test clicking during the 400 ms also made Playwright scroll the page as it retried.
 **Rule.** For motion inside a page someone keeps working in, move the real elements (measure, render the change at once, animate each from where it was with the Web Animations API, the FLIP technique; `features/converter/glide.ts`), so it stays interactive throughout. Keep view transitions for changes that replace the view, where a moment without input costs nothing.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A unit moving between shown and hidden glides and flashes": it moves the rows themselves, so the page takes clicks throughout)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("A unit moving between shown and hidden glides and flashes": it moves the rows themselves, so the page takes clicks throughout) Kit rules, by the origins sweep of 2026-12-07: kit frontend F82.
 
 ## 2026-10-15 — Safari scrolls to the top as a list is swapped
 
@@ -863,13 +863,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** Travel uses an even curve (`--motion-glide`); a decelerating one suits things appearing in place. Check motion by pausing animations at a few moments (`animation.pause(); animation.currentTime = t`) and looking, not by counting them. Measure positions on the page (adding the scroll offsets), or a page that scrolls as content changes slides everything by the scroll.
 **Correction (the same day).** The curve was a real flaw but not why Sean saw no glide: on the live site every animation lasted under a millisecond (next entry). Frozen frames were taken on the dev server, and pausing an animation hides how long it runs.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Semantic tokens" (`--motion-glide`, the even curve for travel) and ▸ "Motion" (the glide measured on the page, never the screen); `docs/TESTING.md` ▸ "End to end" (`recordAnimations`; motion checked by state, animations held still)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Semantic tokens" (`--motion-glide`, the even curve for travel) and ▸ "Motion" (the glide measured on the page, never the screen); `docs/TESTING.md` ▸ "End to end" (`recordAnimations`; motion checked by state, animations held still) Kit rules, by the origins sweep of 2026-12-07: kit frontend F84, F85.
 
 ## 2026-10-15 — The build writes 400ms as .4s
 
 **What happened.** The glide and the flash read their lengths from the theme (`--motion-slow`, `--highlight-fade`) with `parseFloat`, which drops the unit. The themes say `400ms`, so on the dev server it worked; the build's CSS minifier rewrites times in their shortest form, `.4s` and `1.2s`, so on the live site the glide ran for 0.4 ms and the flash for 1.2 ms: each started and was gone the next frame. Sean saw it on a phone and a desktop, two rounds running; frozen frames on the dev server looked right. A probe that sampled every frame after a real click, on the built site, found it at once (the animations' count fell to 0 a frame after they began).
 **Rule.** Read a CSS time with its unit (`lib/css-time.ts`), never `parseFloat` alone. Check motion against the built site (`pnpm build`, then `astro preview`), in real time, sampling each frame; and assert an animation's `getTiming().duration`, not only that one exists.
-**Promoted** to CLAUDE.md, "Working habits" (verify on the built site), and the tidy skill's step 6.
+**Promoted** to CLAUDE.md, "Working habits" (verify on the built site), and the tidy skill's step 6. Kit rules, by the origins sweep of 2026-12-07: kit frontend F48; kit testing T72.
 
 ## 2026-10-15 — A glide's leavers go first and its arrivals last
 
@@ -896,7 +896,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** Settings were remembered whole: any change wrote every display setting, the defaults included. When Sean made Symbol and name the fresh default, a browser that had saved anything kept Symbol only, a choice nobody made, and his own browser would have shown the old default as if the change had not landed.
 **Rule.** Store only what differs from the defaults (`storedOf` in `settings.ts`), so a default changed later reaches everyone who never chose otherwise. Version the stored shape; reading an older version that stored everything, a setting whose default has since changed cannot tell a choice from the old default, so it takes the new one.
-**Promoted** to docs/ARCHITECTURE.md, "State and URLs".
+**Promoted** to docs/ARCHITECTURE.md, "State and URLs". Kit rules, by the origins sweep of 2026-12-07: kit backend B7.
 
 ## 2026-10-15 — A phone's number pad: `inputmode`, read at focus
 
@@ -916,7 +916,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** With the keyboard on the shortcuts icon, Sean saw no state at all, while Copy URL beside it showed its ring. The ring is drawn 2 px outside the button, and the map's shell kept `overflow-hidden` at rest (it came from the shared `SHELL` recipe, for the box's corners), so the ring was clipped away. A test that read `outline-style` passed: the ring was there, only hidden.
 **Rule.** Clip a shell only while it needs it (the shortcuts map only while open), and keep clipping out of shared recipes. Check a focus ring by looking, or by checking that nothing around it clips (`overflow` on its ancestors), not only by its computed style.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (each shell clips as its shape needs: the shortcuts map only while open, so its focus ring shows at rest) and ▸ "Focus" (the triggers' ring, nothing clipping them at rest)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Fluid shells" (each shell clips as its shape needs: the shortcuts map only while open, so its focus ring shows at rest) and ▸ "Focus" (the triggers' ring, nothing clipping them at rest) Kit rules, by the origins sweep of 2026-12-07: kit frontend F90.
 
 ## 2026-10-15 — A color read right after a change catches the transition's first frame
 
@@ -924,7 +924,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** After a change to something with a transition, poll for the settled value (`expect.poll`), or read the class or attribute that sets it.
 **Since then** (2026-10-19): axe is a color read too. The owner's switch, disabled until its island reads the browser's storage, eases from half opacity to full as it enables, and the smoke test's axe caught it mid-fade once in 341 runs; the test now waits for every load-time island (`islandsReady`) and for the page's animations (`settled`) before axe, on every page. Twice in four runs on 2026-10-20 it caught it again: the switch enables in an effect after hydration, so `islandsReady` had resolved and `settled` had found nothing running before the fade began; the test now waits for the line that effect writes, then settles. An island's effect runs after its hydration mark drops: wait on what the effect produces, never on the mark alone.
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (`settled`, `islandsReady`; `smoke.spec.ts` runs axe once islands have hydrated, animations have ended, and the owner's switch has written its line)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (`settled`, `islandsReady`; `smoke.spec.ts` runs axe once islands have hydrated, animations have ended, and the owner's switch has written its line) Kit rules, by the origins sweep of 2026-12-07: kit testing T28.
 
 ## 2026-10-15 — The gallery's axe run outgrows the default timeout on CI
 
@@ -933,13 +933,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **Since then** (2026-10-21). The gallery has grown to 52k nodes, every table sample in every theme, which WebKit lays out in about twenty seconds and axe sweeps in a minute or more beside the suite's other workers: the gallery's axe test has three minutes, the 16 px test, which visits every page in one test, is marked slow, and the plan's backlog carries a lighter gallery (docs/PLAN.md §2).
 
-**Promoted:** `docs/PLAN.md` ▸ "Hygiene backlog" ("The gallery's weight in WebKit": its smoke tests' own budgets, axe three minutes, the 16 px test marked slow)
+**Promoted:** `docs/PLAN.md` ▸ "Hygiene backlog" ("The gallery's weight in WebKit": its smoke tests' own budgets, axe three minutes, the 16 px test marked slow) Kit rules, by the origins sweep of 2026-12-07: kit frontend F70.
 
 ## 2026-10-15 — A see-through color is a mix, worked out once in the bridge
 
 **What happened.** The unit chip lightened on hover with `bg-surface/40` laid over its `bg-accent-soft`: a one-off alpha the token guard did not catch (the full tidy). Laid over an opaque fill, a see-through color composites in sRGB, so the result is exactly `color-mix(in srgb, var(--accent-soft) 60%, var(--surface))`. And a guard pattern cannot hold "/", since a selector's regex ends at the first one.
 **Rule.** A color that is one token toward another is a derived color in the bridge (`DERIVED_COLORS` in `themes.ts`), which follows every theme's palette and whose contrast the theme test checks; the guard now rejects a color token with an opacity modifier, its slash written `\x2F`.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Semantic tokens" and "Token guard".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Semantic tokens" and "Token guard". Kit rules, by the origins sweep of 2026-12-07: kit frontend F19.
 
 ## 2026-10-15 — An animation read after a step can already be over
 
@@ -971,7 +971,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** A new header test located `header`. On the preview build one element matched; CI runs the suite on the dev server, where Astro's dev toolbar draws headers of its own, so the locator found six and the test failed, twice, holding two deploys back. The second time went unseen at first: the watch ran in the background as `gh run watch …; gh run view …`, whose exit status is the last command's, so its notification read as a pass.
 **Rule.** Scope a locator to the page's own markup (`main > header`). Run a new browser test on a dev server too, not only on the build (a scratch config pointing at the running dev server, never starting or stopping it). Say CI passed only from the run's conclusion, read from its output or `gh run view <id> --json conclusion`.
-**Promoted** to `.claude/skills/ship/SKILL.md`, step 3.
+**Promoted** to `.claude/skills/ship/SKILL.md`, step 3. Kit rules, by the origins sweep of 2026-12-07: kit testing T63, T72.
 
 ## 2026-10-15 — A child's effect runs before its parent's
 
@@ -993,7 +993,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** A change swaps a picture's whole area once; what changes from frame to frame stays a small share of it (a quarter of a tile: bands, a few blocks, one row), and anything that repeats a whole change waits a third of a second between starts. Put the limits in the code (`FLICKER_SHARE`, `SKETCH_MIN_GAP_MS`) and test the frame planner against them, so no setting in a lab can cross them.
 **Since then.** The full tidy (2026-10-15) found that each frame keeps to a quarter, but from one frame to the next up to half changes, one frame's bands leaving as the next's arrive; at the shipped size the grid stays under WCAG 2.3.1's flash area, and Sean kept the look. State a limit on change between frames as the code keeps it, frame by frame and between frames.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("The sketchbook at play": `FLICKER_SHARE` and `SKETCH_MIN_GAP_MS` in the code, a unit test holding the frame planner to them); `docs/UX-SPEC.md` ▸ "1. Layout" (About: nothing strobes, WCAG 2.3.1)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Motion" ("The sketchbook at play": `FLICKER_SHARE` and `SKETCH_MIN_GAP_MS` in the code, a unit test holding the frame planner to them); `docs/UX-SPEC.md` ▸ "1. Layout" (About: nothing strobes, WCAG 2.3.1) Kit rules, by the origins sweep of 2026-12-07: kit frontend F86.
 
 ## 2026-10-15 — A filter is drawn before the clip-path
 
@@ -1007,7 +1007,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The sketchbook lab saved its rotation as the sketches in it. Round 3 added 27 sketches to the catalog, and Sean's saved rotation, from before, left every one of them out, so his Copy settings shipped without them unless caught.
 **Rule.** Save a choice from a growing list as what was left out, so whatever joins the list later joins the choice; write it out the same way in anything copied back as code.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (added)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "State and URLs" (added) Kit rules, by the origins sweep of 2026-12-07: kit backend B7.
 
 ## 2026-10-15 — Intl writes numbers a parser of ASCII cannot read back
 
@@ -1036,7 +1036,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Opening the category menu moves focus onto the chosen category, and `focus()` scrolls an element into view: with Force and Torque the list grew past the window, and a click with Torque chosen jumped the page 145 px on a desktop and 293 px on a phone (Sean: "clicking does not autoscroll the user").
 **Rule.** Move focus into a menu or panel with `focus({ preventScroll: true })`; when it opened from the keyboard (a click with `detail` 0), bring the focused choice into view with `scrollIntoView({ block: 'nearest' })`, as little as it takes. A browser test with the choice below the window's edge holds both.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Focus" ("Focus moves without a scroll of its own": `preventScroll`, the page scrolled only by the measured box) and ▸ "Fluid shells" (the chosen choice scrolled into view by the list's own `scrollTop`)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Focus" ("Focus moves without a scroll of its own": `preventScroll`, the page scrolled only by the measured box) and ▸ "Fluid shells" (the chosen choice scrolled into view by the list's own `scrollTop`) Kit rules, by the origins sweep of 2026-12-07: kit frontend F89.
 
 ## 2026-10-16 — A list held to the window scrolls itself, never the page
 
@@ -1079,7 +1079,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Every formula's category names stick under the bar while their units scroll past: `position: sticky` on each `<summary>`, which its `<details>` bounds, so the next name pushes the last one up with no script. Closing a category from its stuck name took its units out from above the window's top while the page kept its scroll position, so the window jumped on into categories far below.
 **Rule.** Around a change that collapses what sits above the window's top, measure where the header is on the screen before and scroll by the difference after, in the same task: prevent the summary's click and set `open` yourself, since `toggle` fires as a task of its own and a frame can paint in between. Do the same for opening or closing everything, anchored on the section being read. A sticky header's `top` is the bar over it, measured, so a bar that wraps in a narrow window still clears it.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Stuck layers": what must stay put across a change above it is kept by hand, `keeping`, the formulas' categories among them); `docs/TESTING.md` ▸ "End to end" (`formulas.spec.ts`: a category closed from under the bar leaves the one being read where it was)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Stuck layers": what must stay put across a change above it is kept by hand, `keeping`, the formulas' categories among them); `docs/TESTING.md` ▸ "End to end" (`formulas.spec.ts`: a category closed from under the bar leaves the one being read where it was) Kit rules, by the origins sweep of 2026-12-07: kit frontend F79.
 
 ## 2026-10-16 — WebKit draws a door hinged on the right half open through its own perspective()
 
@@ -1094,7 +1094,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** To choose Cooking's ingredient without typing, an Ingredient menu was built beside the category menu, the same component taught to list choices under headings. Measured, the toolbar's leading group grew by the menu's width: on a desktop the toolbar went from one line to two on entering Cooking, moving the box down, and on a phone the group overran the window, the ingredient's name breaking over three lines and Display cut off at the edge.
 **Rule.** The box is the combobox whose popup is the table's place, where every list to choose from shows (units, matches, the start's categories). A value that lives in the box, as a pill, is chosen there too: pressing the pill lists its choices in the popup, the current one marked and the cursor on it, so the toolbar stays the same in every category. Before adding a control to the toolbar, measure the row at a phone's width and the desktop's column with the widest label it can show.
 
-**Promoted:** `docs/decisions/0021-cooking-by-ingredient.md` ▸ "Alternatives considered" (an ingredient menu beside the category rejected: the toolbar would gain a control only Cooking uses); `docs/UX-SPEC.md` ▸ "5. The box and its unit" (the ingredient's pill lists every ingredient)
+**Promoted:** `docs/decisions/0021-cooking-by-ingredient.md` ▸ "Alternatives considered" (an ingredient menu beside the category rejected: the toolbar would gain a control only Cooking uses); `docs/UX-SPEC.md` ▸ "5. The box and its unit" (the ingredient's pill lists every ingredient) Kit rules, by the origins sweep of 2026-12-07: kit docs D11.
 
 ## 2026-10-16 — Stacked sticky headers leave a hairline between them: tuck the lower one a pixel under
 
@@ -1107,7 +1107,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** Cooking's figures were first reconciled by judgment from two blind reviews. Written down as a rule (which weighings count, their median, what to do with fewer than three) and applied to the checked sources, eleven moved, all-purpose flour 125 → 127 g and baking powder 192 → 177 g among them; and the citation check found sources' notes misreporting them (America's Test Kitchen's cups dipped, not spooned; USDA's 1969 shortening spooned, not packed; Milk Street's flour table an average of charts).
 **Rule.** Write how figures count and combine before deciding any: a screen (the method, the food, a weighing, read on its page, each source once), a median of what passes, a stated rule for thin data. Read the source, not the notes about it. Make a test recompute every figure from its sources, so a new source says what the figure becomes (docs/research/cooking-2.md, `cupFigure`).
 
-**Promoted:** `docs/RESEARCH.md` ▸ "2. Measured facts: the rule" (the screen, the median, thin data, the anchor, a test holding every figure to its sources); `docs/TESTING.md` ▸ "Parser" (`cooking.test.ts`: each figure the rule's from its sources)
+**Promoted:** `docs/RESEARCH.md` ▸ "2. Measured facts: the rule" (the screen, the median, thin data, the anchor, a test holding every figure to its sources); `docs/TESTING.md` ▸ "Parser" (`cooking.test.ts`: each figure the rule's from its sources) Kit rules, by the origins sweep of 2026-12-07: kit backend B53.
 
 ## 2026-10-16 — A list in the page is the box's listbox: opening it never scrolls the page, replacing it brings the box back
 
@@ -1121,7 +1121,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** On a 390 px phone the sketchbook's three tiles in a 358 px row measured 108.656, 108.672, and 108.672 px wide at x = 16, 140.656, and 265.328: the browser splits the third of a pixel in layout units, so every edge but the first sits between device pixels, on a 3× screen too, and a composited layer that settles there lands a hair from where the tile rests. Sean's iPhone showed the tiles snapping as a change ended.
 **Rule.** Where a track or a tile comes from a division, round it to the pixel in the stylesheet (`round(down, …, 1px)` behind `@supports`, the plain grid as the fallback) and start the row at a whole-pixel inset rather than centering on a half; test that every edge is whole at several widths. The measures come from the component as custom properties, so the lab's tuning still drives them.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" ("On whole pixels": tracks rounded down to the pixel, the row at a whole-pixel inset); `docs/TESTING.md` ▸ "End to end" (`sketchbook.spec.ts`: the tiles on whole pixels at every width)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" ("On whole pixels": tracks rounded down to the pixel, the row at a whole-pixel inset); `docs/TESTING.md` ▸ "End to end" (`sketchbook.spec.ts`: the tiles on whole pixels at every width) Kit rules, by the origins sweep of 2026-12-07: kit frontend F22.
 
 ## 2026-10-16 — What paints past a phone's edge lets iOS pan the page sideways: bleed and clip the block
 
@@ -1135,7 +1135,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** A `pnpm check` chain ran in the background with `; echo …` after it, so the run's notification carried the echo's exit code, 0, while the gate had failed on a doc's formatting; the commit chained after it landed on a red gate, and CI caught what the gate had not (`129056f` mended it). The day before, a background `gh run watch …; gh run view …` had read as a pass the same way.
 **Rule.** The commit runs in the same foreground command as the gate, `pnpm check && git commit …`, never after a `;` and never judged from a background run's notification, which is the last command's exit code and nothing more; and a chain of browser-test steps gates each on the one before with an explicit exit check (`&&`, or `|| exit 1`), so a failed step stops what follows.
-**Promoted** to CLAUDE.md, "Working habits" (commit on the gate's exit status), and `.claude/skills/ship/SKILL.md`, step 1.
+**Promoted** to CLAUDE.md, "Working habits" (commit on the gate's exit status), and `.claude/skills/ship/SKILL.md`, step 1. Kit rules, by the origins sweep of 2026-12-07: kit testing T52.
 
 ## 2026-10-17 — A table swapped in the page clamps the scroll to the top where the browser does not anchor: keep the box in place across the swap
 
@@ -1149,7 +1149,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** After the whole-pixel fix Sean still saw artifacts in the sketchbook, on his iPhone and a desktop: inside a tile, into the next one, and as a change ended. Measured frame by frame on the built site in headless Chromium and WebKit at 1×, 2×, and 3×, at 390, 375, and 1280 px (the lab forced to one effect; the stepped effects stepped on Playwright's clock, `page.clock.install()` then `pauseAt` and `runFor`; the rest paused at a time with `getAnimations()`), four things were wrong. Nothing clipped the tile: Glitch's bands crossed the whole gap into the next tile in every frame (up to a quarter of the tile sideways: 841 to 8,782 device pixels outside the tiles, 57 to 2,129 painted over a neighbor), Blur's halo reached 16 CSS px past every side, Squash's bounce 12 % above, and the perspective of Flip, Tumble, and Flap 6 % past. Where two clipped pieces met on a fractional device pixel, both edges were antialiased and a seam of what lay under showed between them: a Glitch frame built by hand at rest, which should equal the tile, differed in 3 to 28 rows (970 to 6,950 px) at every one of 13 sub-pixel positions, the canvas showing through the band's top and bottom; Scan's beam and its drawn part the same, Flap's halves at the middle where it fell between pixels (a 103 px tile at 1× or 3×). Glitch's last frame still had bands shifted a pixel or two and the 1 px colored fringe, so the settle snapped (422 to 14,119 px changed, by up to 241). And in WebKit only, Flip and Tumble began with a slab of the next sketch a quarter of the tile wide standing in the middle for the whole first half of the change, Flap with one across the midline: the arriving layer waited at exactly 90° through its own `perspective()`, which WebKit draws as a slab, as it drew Doors' right half (1,282 to 17,406 px differed from the picture at rest at the first frame; 0 in Chromium).
 **Rule.** A tile clips to its own corners at all times (`overflow-clip`, never `hidden`, which would make a scroll container; the focus ring, an outline, stays outside), so nothing a change paints leaves it and nothing toggles as a change starts or ends. Where pieces meet, put the shared edge on the device's pixel grid from the tile's measured box (`grainOf` in frames.ts: `inset(32.667px …)`, not `30.3%`), where nothing is antialiased, and let the piece on top reach one device pixel past it (`OVER`), which still covers the seam when the grid moves under the tile (a page scrolled to a fraction of a pixel); where there is a layer under everything (Flap's front), give the reach to it instead, since a reach on a layer above shows as a line of its own, and never to a piece that turns, where it would stay at the hinge. A stepped change's first frame and its last are the pictures at rest (the envelope 0 at both ends, nothing cut), so the settle paints nothing new. A layer waiting edge-on is hidden until its turn, a step in opacity at the midpoint, which changes nothing where edge-on is drawn as nothing. Measured again: 0 px outside any tile in every frame of every effect, in both engines at every scale; no row of a hand-built frame changed at any of the 13 positions, in 18 contexts; Glitch's first and last frames equal to the resting pictures; Flip, Tumble, and Flap starting from the picture at rest in WebKit. What remains is the engines' own: a composited layer's edges rasterize a few levels differently from the resting picture at a change's start and end (up to about 700 edge pixels, 20 to 100 levels, both engines; Flap's and Scan's the most), and Chromium re-rasterizes the neighbors' corners while a tile is composited (up to 69 levels at 3×). A clipped layer also draws a shape's antialiased edge a hair differently (single pixels, up to 40 levels), so a seam is tested by rows a quarter changed, never by pixels; and a hand-built probe needs a shape's edge inside the band, or it proves nothing.
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" ("On whole pixels, each tile clipping its own change": `overflow-clip`, `OVER`, edge-on layers hidden); `docs/TESTING.md` ▸ "End to end" (`sketchbook.spec.ts`: the reach frame by frame, a band meeting its hole without a seam)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "The sketchbook" ("On whole pixels, each tile clipping its own change": `overflow-clip`, `OVER`, edge-on layers hidden); `docs/TESTING.md` ▸ "End to end" (`sketchbook.spec.ts`: the reach frame by frame, a band meeting its hole without a seam) Kit rules, by the origins sweep of 2026-12-07: kit testing T18.
 
 ## 2026-10-17 — A sentinel a pixel over a sticky edge still touches the window: put it 2 px over
 
@@ -1222,7 +1222,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The feedback form's test scrolled the About page to the form and clicked a kind at once. The island hydrates on `client:visible`, so the click sometimes landed first: the radio moved and the example did not, and the test waited on a render that never came; a retry passed, which is how a race looks.
 **Rule.** Before the first interaction with an island that hydrates on its own schedule, wait for Astro's own signal: the `astro-island` element drops its `ssr` attribute once hydrated (`expect(island).not.toHaveAttribute('ssr')`). The converter's `data-hydrated` mark (`ready(page)`) is the same wait for the island that has one. A change the island makes to the page is not the signal, since a click lost before hydration never makes it.
 
-**Promoted:** `docs/TESTING.md` ▸ "End to end" (`islandReady(locator)`: waits for an Astro island's `ssr` mark to go)
+**Promoted:** `docs/TESTING.md` ▸ "End to end" (`islandReady(locator)`: waits for an Astro island's `ssr` mark to go) Kit rules, by the origins sweep of 2026-12-07: kit testing T30.
 
 ## 2026-10-17 — getByLabel finds a hidden field: a role query says whether the tree holds it
 
@@ -1278,7 +1278,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** The page's frame, 16 px on a phone and 24 from `sm`, was first written as `px-4 sm:px-6`, `py-4 sm:py-6`, `pb-4 sm:pb-6`, and `-mx-4 px-4 sm:-mx-6 sm:px-6` in four recipes: the same step four times, which Sean called out (one-offs, where a token should be). Tailwind v4 takes a named spacing key in `@theme inline` (`--spacing-frame: var(--page-frame)`), and the variable it points at can change at a breakpoint in the base layer (`--page-frame`, with `@variant sm` inside the `html` rule), so `px-frame`, `py-frame`, `pb-frame`, and `-mx-frame` all follow one step set once; the token guard passes a named key as it passes the scale, and the built CSS carries the variable at both values.
 **Rule.** A spacing that several recipes share, with or without a step, is one spacing key in the bridge over one variable in the base layer, documented in the bridge's table; the recipes read the key. A per-theme token stays in the themes' files and the contract; a per-screen one lives in the base layer, since no theme changes it.
-**Promoted** to docs/DESIGN-SYSTEM.md, "Sections step by the frame".
+**Promoted** to docs/DESIGN-SYSTEM.md, "Sections step by the frame". Kit rules, by the origins sweep of 2026-12-07: kit frontend F21.
 
 ## 2026-10-18 — Playwright scrolls a control into view before it clicks: a test of a page that must not move brings the control into view first
 
@@ -1325,7 +1325,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** A background chain of three gated stages began each stage with `pnpm format > log;` before its `pnpm check && …`. The `;` ends the `&&` list, so when the WebKit stage's browser run failed and its `exit 1` stopped that list, the next stage's `pnpm check` ran anyway, `git add -A` swept up the WebKit stage's edits, and they were committed under the outcomes' message (`9925246`) and pushed, the outcomes themselves never written. The ship skill's rule covered the commit after the check; a `;` anywhere in a chain breaks it the same way.
 **Rule.** A chain joins every command with `&&`, `pnpm format` included (`pnpm format && pnpm check && …`), with `|| exit 1` after a subshell that must gate what follows; a `;` appears only where what follows must run whatever happened (an `echo` of an exit code, nothing that commits or pushes). A chain of several commits is several chains, or one `&&` list end to end.
-**Promoted** to `.claude/skills/ship/SKILL.md`, step 1 (every stage joined with `&&`, `pnpm format` included).
+**Promoted** to `.claude/skills/ship/SKILL.md`, step 1 (every stage joined with `&&`, `pnpm format` included). Kit rules, by the origins sweep of 2026-12-07: kit testing T52.
 
 ## 2026-10-18 — Tailwind v4 leaves a button on the browser's arrow: the hand is one base rule, never a class here and there
 
@@ -1361,19 +1361,19 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **Rule.** A sticky bar over controls smaller than 24 px fails WCAG 2.5.8's size test at some scroll offset, since spacing cannot be guaranteed under a bar; probing a few offsets proves nothing, and a passing probe is not a passing suite. Either the bar lets go over such controls (today's rule) or the controls grow to the minimum target: for a 16 px look, the design system's own pattern, the input visually hidden inside a 44 px label and the box drawn beside it, as the segmented control's radios already are. Measure a sticky rule with the suite, at every offset a test chooses, before calling an exception false.
 **Since then** (the same night). The controls grew: every checkbox is drawn inside its 44 px row (`Checkbox`, `0c51726`), and the head lets go nowhere ("The head let go for 16 px targets; the targets grew, and the exception went").
 
-**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Stuck layers": a control that may pass under a stuck part meets the target minimum on its own) and ▸ "Settings" ("A list of choices": the checkbox drawn in its 44 px row)
+**Promoted:** `docs/DESIGN-SYSTEM.md` ▸ "Lists" ("Stuck layers": a control that may pass under a stuck part meets the target minimum on its own) and ▸ "Settings" ("A list of choices": the checkbox drawn in its 44 px row) Kit rules, by the origins sweep of 2026-12-07: kit frontend F91.
 
 ## 2026-10-18 — A push deploys on its own: Actions starts only by hand, and Vercel must not wait for it
 
 **What happened.** Every push to `main` started two Actions jobs, and Vercel held the production deploy until both passed. The lint-and-build job took about a minute; the browser job about eleven, including on docs-only pushes. The `reelatlas` account's 2,000 included minutes, shared by every repo, were at 90% with this repo the only one running Actions (Sean, 2026-10-18).
 **Rule.** A push deploys when Vercel's own build finishes. `pnpm check` before a push, and `pnpm e2e` when behavior changed. The workflow (`.github/workflows/ci.yml`) starts only from Actions → Run workflow or `gh workflow run CI`. The Deployment Checks list in the Vercel project stays empty: a listed check that the workflow no longer runs leaves the deploy waiting.
-**Promoted** to CLAUDE.md, rule 7, docs/DEPLOYMENT.md, "How it works", and docs/TESTING.md, "CI".
+**Promoted** to CLAUDE.md, rule 7, docs/DEPLOYMENT.md, "How it works", and docs/TESTING.md, "CI". Kit rules, by the origins sweep of 2026-12-07: kit testing T61.
 
 ## 2026-10-18 — The head let go for 16 px targets; the targets grew, and the exception went
 
 **What happened.** From 2026-10-17 the stuck head let go while Edit was on, Hidden was open, or a panel sat between the box and the table below md: their 16 px native checkboxes passed under the stuck box within a target's safe space of the field, and axe's target-size fired. Sean asked for the bar to stay, as a sticky bar does everywhere, with the panels and lists formatted to live under it. Probes with the head forced stuck passed at four scroll offsets, the rule was built, and the suite's settings test, scrolling to a place of its own, failed on that same finding: the probes had never put a box half under a stuck control ("A probe at one scroll offset is not a measurement"). The cause was the control, not the bar: a 16 px box is under WCAG 2.5.8's 24 px and passed by spacing alone, which no sticky bar can guarantee.
 **Rule.** A control that may pass under a sticky bar meets the target minimum on its own. The design system's pattern, the segmented control's: the native input visually hidden inside a 44 px label and the look drawn beside it (`Checkbox`), which keeps keys, labels, and screen readers as they were and makes the row the target. With that, the sticky rule is one rule again, and the exception for small boxes is gone rather than remembered.
-**Promoted** to docs/DESIGN-SYSTEM.md, "A list of choices" (`Checkbox`), "Stuck layers", and "Side panels".
+**Promoted** to docs/DESIGN-SYSTEM.md, "A list of choices" (`Checkbox`), "Stuck layers", and "Side panels". Kit rules, by the origins sweep of 2026-12-07: kit frontend F91.
 
 ## 2026-10-18 — Chrome scrolls to a focused control's static place inside a sticky bar
 
@@ -1398,13 +1398,13 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **What happened.** The tidy's reviewer found a button fading whole at 50 %, a segmented strip taking the muted ink, and the drawn checkbox fading its box alone, each built on its own day with its own answer to "can do nothing now"; and a soft-accent fill under the pointer was opacity on the button and a themed tone on the chip.
 **Rule.** A state is defined once, in the design system's "States", with its utility and its variants named; a component takes its look from there and adds none of its own. Disabled fades as a whole (opacity, which WCAG allows an inert control), with two named variants: a fixed switch fades its box alone, and a segment inert alone in a joined strip takes the muted ink; a soft-accent fill under the pointer takes `accent-soft-hover` wherever it is.
-**Promoted** to docs/DESIGN-SYSTEM.md, "States".
+**Promoted** to docs/DESIGN-SYSTEM.md, "States". Kit rules, by the origins sweep of 2026-12-07: kit frontend F37.
 
 ## 2026-10-18 — A hover by opacity let a label's contrast fall under the pair its theme passes: a derived color toward the ink holds it
 
 **What happened.** The primary button hovered at 90 % opacity, the accent let through to the canvas. Measured in every theme while making it a color (`accent-hover`), the label on that lighter fill fell to 4.19:1 in Sakura and 4.55 in Daylight, under or at the 4.5 the theme test holds `on-accent` on `accent` to; nothing had tested the hovered state.
 **Rule.** A state's color is derived, never an opacity on a control with text, and its contrast pair joins `CONTRAST_PAIRS`. A hover tone mixes the fill toward the ink, the page's own text color, which is deeper on a light theme and brighter on a dark one and always away from the label's color, so the label's contrast can only rise (Sakura 4.87 to 5.41). Measure the candidates in every theme before choosing the mix; the themes' tokens are on disk.
-**Promoted** to docs/DESIGN-SYSTEM.md, "States" and the bridge's derived colors.
+**Promoted** to docs/DESIGN-SYSTEM.md, "States" and the bridge's derived colors. Kit rules, by the origins sweep of 2026-12-07: kit frontend F80.
 
 ## 2026-10-18 — A theme's corner token on a 16 px box made a circle: a mark's corner scales to its own side
 
@@ -1468,7 +1468,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** `useFieldFit` measures a field by writing `hidden` straight onto the chip's name while it tries each step, and the chip renders the name with the `hidden` the fit decided, so the DOM and the render agree. A pair's chip was given its name alone, rendered with `hidden` never set; where the number took the name's room (a pair taken from the table on Sean's iPhone), the fit's write stayed: Preact saw a prop that had not changed and left the attribute as it was, and the chip went blank, with no symbol to fall back on. A phone-sized Chromium showed the name, its shorter number fitting beside it, so the live check had passed.
 **Rule.** An element a measurement hides is rendered with the measurement's own result, prop for prop, with no exception by element: a render writes what changed in its props, never what the DOM holds. An exception belongs upstream, in what the measurement is given (the field's `parts`), not in the render of what it measured. And a chip always has its symbol, so nothing it gives way to leaves it blank.
 
-**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (added); `docs/DESIGN-SYSTEM.md` ▸ "Fields" ("Chip of a pair": a chip always has its symbol)
+**Promoted:** `docs/ARCHITECTURE.md` ▸ "Conventions" (added); `docs/DESIGN-SYSTEM.md` ▸ "Fields" ("Chip of a pair": a chip always has its symbol) Kit rules, by the origins sweep of 2026-12-07: kit frontend F87.
 
 ## 2026-10-20 — A fit that only hides in order never gives back: decide each column with the ones before it hidden
 
@@ -1489,7 +1489,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The ninety-eighth pass drew a pair with no symbol, so four surfaces took a `pair` exception: the row, the chip, the matches, and the lines in Edit and Hidden. The hundredth and hundred-and-first passes brought the symbol back where Sean saw it missing, the chip, the matches, the row, each as its own fix; the lines in Edit and Hidden kept theirs, and with Display at Symbol only a pair's line there was a checkbox and nothing visible, its name being for screen readers alone. The tidy after the hundred-and-fifth pass found it by reading the file, not from a report.
 **Rule.** When a rule is reversed, search for the condition its exceptions were written on (`row.pair`, `!unit.pair`) on every surface and in every file, and take each exception out or justify it in its comment: a fix made where the fault showed is not the reversal. The tidy skill says so beside its rule for a rename.
 
-**Promoted** to the tidy skill (`.claude/skills/tidy/SKILL.md`, step 5: after a rename, search the old name everywhere it can hide).
+**Promoted** to the tidy skill (`.claude/skills/tidy/SKILL.md`, step 5: after a rename, search the old name everywhere it can hide). Kit rules, by the origins sweep of 2026-12-07: kit testing T26.
 
 ## 2026-10-20 — Windows renders a PDF's pages where poppler is missing: WinRT's PdfDocument from PowerShell, and a scan's text layer keeps its digits but loses its blanks
 
@@ -1624,7 +1624,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 
 **Since then.** The move happened the same day (ADR 0029).
 
-**Promoted** to ADR 0029.
+**Promoted** to ADR 0029. Kit rules, by the origins sweep of 2026-12-07: kit backend B40; kit testing T56.
 
 ## 2026-10-20 — A cell written across two columns that line up on a mark ends where the wider column ends
 
@@ -1645,14 +1645,14 @@ Entries are cited by their titles, which stay as written; this index finds them.
 **What happened.** The brands' charts left core's bundle for a JSON file (ADR 0029). Core cannot fetch (no I/O, ADR 0003), the island must, the About page builds from the same data, and the tests need it before any test runs. One registry in core (`setBrandCharts`, `hasBrandCharts`, `brandChartsOf`) serves all three: the island hands over what it fetched, the Astro page's frontmatter what it imported, Vitest's `setupFiles` the same import; a lookup asked before the file is given throws, so a missing hand-over is loud, never a silent dash. Vite's `?url` import of the file names it with a hash beside the page's assets, outside the JS bundle, which the budget script follows only through imports.
 **Rule.** A dataset that grows ships as a file core is given through a setter, with a schema name the receiver checks; every environment that runs core hands the file over its own way (fetch, build import, test setup), the lookups throw until then, and the UI carries the file's state in its options so rows wait with dashes and say when the fetch failed. Prefer `?url` for the asset's hashed, cached URL over a copy in `public/`.
 
-**Promoted** to ADR 0029.
+**Promoted** to ADR 0029. Kit rules, by the origins sweep of 2026-12-07: kit frontend F72.
 
 ## 2026-10-21 — A reviewer's path check compares normalized paths: a Windows glob returns backslashes
 
 **What happened.** The tidy of 2026-10-18 night briefed a reviewer agent to check that every file under a folder had its row in ARCHITECTURE.md; its `endswith` against the doc's forward-slash paths missed every file, since the glob gave backslashes. The rule went into the tidy skill then and stood there alone; the tidy of 2026-10-21 found it had no entry here.
 **Rule.** A path check normalizes both sides (`Path(...).as_posix()`, or the backslashes replaced) before comparing, and a reviewer's "missing" list is read against the tree before anything is added for it.
 
-**Promoted** to the tidy skill (`.claude/skills/tidy/SKILL.md`, step 5).
+**Promoted** to the tidy skill (`.claude/skills/tidy/SKILL.md`, step 5). Kit rules, by the origins sweep of 2026-12-07: kit docs D46.
 
 ## 2026-10-21 — A mark written into a number's cell floats with the number's width: set it at the column's start, the column sized to the widest mark and number together
 

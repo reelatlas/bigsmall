@@ -106,3 +106,11 @@ The five alone, right after (playwright test --config playwright.preview.config.
     [desktop-chromium] › e2e/table.spec.ts:934:1 › the chip gives up its name before the number shrinks, sooner in a narrower box
     [desktop-chromium] › e2e/table.spec.ts:1909:1 › a long number steps down a size and fits, or scrolls at the smallest; its exponent marker is bold, in the box and in a row
   2 passed (1.9m)
+
+The three that timed out, alone on a quiet machine (14:54 PST, load averages 6.45 28.77 76.94 by uptime), desktop Chromium:
+
+Running 3 tests using 3 workers
+  ✓  2 [desktop-chromium] › e2e/table.spec.ts:1909:1 › a long number steps down a size and fits, or scrolls at the smallest; its exponent marker is bold, in the box and in a row (3.4s)
+  ✓  3 [desktop-chromium] › e2e/table.spec.ts:934:1 › the chip gives up its name before the number shrinks, sooner in a narrower box (3.8s)
+  ✓  1 [desktop-chromium] › e2e/sketchbook.spec.ts:654:1 › Blur, the turns, and Squash reach past the tile into the gap, over no neighbor, and leave nothing behind; the rest stay inside (5.6s)
+  3 passed (7.4s)

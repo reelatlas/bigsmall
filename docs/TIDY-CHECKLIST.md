@@ -29,13 +29,13 @@ What the kit's `tidy` skill reads for this repo (the Profile's `tidy-checklist`)
 - A look that depends on a state is a small function returning class lists (`rowFill`), not competing variants on one element.
 - A list only one file uses stays in that file as an UPPER_SNAKE constant. A recipe holds only what every use shares.
 - TSX joins with `cx()`, Astro with `class:list`; never a template string with `? '' :`.
-- `recipes.ts` and the "Recipes" paragraph of `DESIGN-SYSTEM.md` name the same recipes.
+- `recipes.ts` is the list of recipes; every recipe `DESIGN-SYSTEM.md` names is in it (the doc no longer lists them all: kit frontend F108, 2026-12-08).
 
 ## Components and variants
 
 - Markup repeated in two places is a component in `src/components/`, or a prop or variant of one that exists. Extend before adding; never fork.
 - A component defined inside a page or a lab that the product uses, or one a second feature needs, moves to `src/components/`; a feature's own parts stay in `features/<name>/`. Search: `^function [A-Z]` and `^export function [A-Z]` outside `src/components/`. Lab-only tools under `src/pages/dev/_<lab>/` stay there.
-- Every component in `src/components/` has an inventory row in `DESIGN-SYSTEM.md` and a gallery sample (`src/pages/dev/gallery.astro` and its islands in `src/pages/dev/_gallery/`) in the states that ship.
+- Every component in `src/components/` has a row in `docs/DESIGN-INVENTORY.md`, which the kit's script writes and the gate's shape step checks (`python3 -I ~/Projects/claude-kit/tooling/inventory.py --write`, then `--check`), and a gallery sample (`src/pages/dev/gallery.astro` and its islands in `src/pages/dev/_gallery/`) in the states that ship.
 - Component rules (`DESIGN-SYSTEM.md`, "Component rules"): tokens only, keyboard-operable with visible focus, a name, 44 px targets, 320 px and 400 % zoom, reduced motion, what it branches on as a prop, ARIA written on the element, a labelled container with a role.
 - A prop, option, or variant that no caller uses anymore is dead code (below).
 
@@ -107,7 +107,7 @@ What the kit's `tidy` skill reads for this repo (the Profile's `tidy-checklist`)
 ## Docs and skills
 
 - `UX-SPEC.md`: current behavior only; §14 holds what is not built yet, a built item moved into its section with its date; open questions in §15 still open.
-- `DESIGN-SYSTEM.md`: the recipes paragraph, the patterns, the inventory, and the gallery paragraph match the code. The spacing rules hold: a line sits evenly between the ink on either side, and a fill (hovered, focused, switched on) keeps 4 px from a line. A control shown in one state that screen readers should still reach stays reachable (`opacity-0 pointer-events-none`, never `hidden`; the copy button did, 2026-10-15 to 2026-10-19); dim text takes the muted ink, never opacity.
+- `DESIGN-SYSTEM.md`: the patterns match the code, every code name it gives is in the code, and it stands under its 24,000 bytes (`project-shape.py --sizes`), a rule's story going to its part in `docs/DESIGN-SYSTEM/`; `docs/DESIGN-INVENTORY.md` is current. The spacing rules hold: a line sits evenly between the ink on either side, and a fill (hovered, focused, switched on) keeps 4 px from a line. A control shown in one state that screen readers should still reach stays reachable (`opacity-0 pointer-events-none`, never `hidden`; the copy button did, 2026-10-15 to 2026-10-19); dim text takes the muted ink, never opacity.
 - `ARCHITECTURE.md`: the file tables match the tree, and the conventions hold.
 - ADRs: a decision explained twice has one; a replaced one says so in its status line; the index lists all.
 - `LEARNINGS.md`: every gotcha found has a dated entry, listed in its topic index; one that keeps coming back is promoted into `CLAUDE.md`, an ADR, or the doc where the rule lives, its entry saying **Promoted** to where.

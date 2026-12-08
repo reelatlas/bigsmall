@@ -7,7 +7,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 /**
- * Token guard (CLAUDE.md rule 3; docs/DESIGN-SYSTEM.md, "Token guard"). Each pattern is a way to
+ * Token guard (CLAUDE.md BS3; docs/DESIGN-SYSTEM.md, "Token guard"). Each pattern is a way to
  * bypass the semantic tokens inside a string, usually a class list. Patterns cannot contain "/",
  * because selectors end a regex at the first one.
  */

@@ -1,6 +1,6 @@
 # Testing
 
-What is tested where, how to run it, and what gates a push (CLAUDE.md, rule 7).
+What is tested where, how to run it, and what gates a push (CLAUDE.md, BS7).
 
 ## Layers
 

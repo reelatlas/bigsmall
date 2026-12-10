@@ -29,7 +29,7 @@ What the kit's `tidy` skill reads for this repo (the Profile's `tidy-checklist`)
 - A look that depends on a state is a small function returning class lists (`rowFill`), not competing variants on one element.
 - A list only one file uses stays in that file as an UPPER_SNAKE constant. A recipe holds only what every use shares.
 - TSX joins with `cx()`, Astro with `class:list`; never a template string with `? '' :`.
-- `recipes.ts` is the list of recipes; every recipe `DESIGN-SYSTEM.md` names is in it (the doc no longer lists them all: kit frontend F108, 2026-12-08).
+- `recipes.ts` is the list of recipes; every recipe `DESIGN-SYSTEM.md` names is in it (the doc no longer lists them all: kit:F108, 2026-12-08).
 
 ## Components and variants
 

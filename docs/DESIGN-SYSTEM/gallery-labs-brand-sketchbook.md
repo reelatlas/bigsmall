@@ -1,7 +1,7 @@
 # Design system, the long form: the gallery, the labs, the brand assets and the sketchbook
 
-Moved word for word from `docs/DESIGN-SYSTEM.md` on 2026-12-08 (claude-kit R30), when that doc went back to rules and
-reasons under its size rule (kit frontend F108). It holds "The gallery" (every sample it holds), "Tuning labs" (the roster of dev pages, each with its reason and its retirement, and how a lab is built), "Brand assets", "The sketchbook" and "Adding a component" as it read.
+Moved word for word from `docs/DESIGN-SYSTEM.md` on 2026-12-08 (kit:R30), when that doc went back to rules and
+reasons under its size rule (kit:F108). It holds "The gallery" (every sample it holds), "Tuning labs" (the roster of dev pages, each with its reason and its retirement, and how a lab is built), "Brand assets", "The sketchbook" and "Adding a component" as it read.
 
 The rule is the one in `docs/DESIGN-SYSTEM.md`; this is its long form as written up to that day: each case, each
 measurement, what was tried and when. Read by search, by a section's name or a bold lead. A value written here is

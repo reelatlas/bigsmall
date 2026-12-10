@@ -1,7 +1,7 @@
 # Design system, the long form: lists
 
-Moved word for word from `docs/DESIGN-SYSTEM.md` on 2026-12-08 (claude-kit R30), when that doc went back to rules and
-reasons under its size rule (kit frontend F108). It holds "Lists": the cursor's lists, the copied check, the scrollbar's room, stuck layers, the table's sections and sizer, values on the decimal point, the matches.
+Moved word for word from `docs/DESIGN-SYSTEM.md` on 2026-12-08 (kit:R30), when that doc went back to rules and
+reasons under its size rule (kit:F108). It holds "Lists": the cursor's lists, the copied check, the scrollbar's room, stuck layers, the table's sections and sizer, values on the decimal point, the matches.
 
 The rule is the one in `docs/DESIGN-SYSTEM.md`; this is its long form as written up to that day: each case, each
 measurement, what was tried and when. Read by search, by a section's name or a bold lead. A value written here is

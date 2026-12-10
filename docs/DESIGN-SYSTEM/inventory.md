@@ -1,7 +1,7 @@
 # Design system, the long form: the inventory as kept by hand
 
-Moved word for word from `docs/DESIGN-SYSTEM.md` on 2026-12-08 (claude-kit R30), when that doc went back to rules and
-reasons under its size rule (kit frontend F108). It holds "Inventory": the table of 26 components kept by hand until 2026-12-08, each row with its notes (props, variants, what it draws and why), and the note on static rendering and on where `TableLayout` lives. The list of parts is now written from the code (`docs/DESIGN-INVENTORY.md`); these notes are not in it.
+Moved word for word from `docs/DESIGN-SYSTEM.md` on 2026-12-08 (kit:R30), when that doc went back to rules and
+reasons under its size rule (kit:F108). It holds "Inventory": the table of 26 components kept by hand until 2026-12-08, each row with its notes (props, variants, what it draws and why), and the note on static rendering and on where `TableLayout` lives. The list of parts is now written from the code (`docs/DESIGN-INVENTORY.md`); these notes are not in it.
 
 The rule is the one in `docs/DESIGN-SYSTEM.md`; this is its long form as written up to that day: each case, each
 measurement, what was tried and when. Read by search, by a section's name or a bold lead. A value written here is

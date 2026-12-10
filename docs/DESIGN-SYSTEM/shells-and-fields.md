@@ -1,7 +1,7 @@
 # Design system, the long form: fluid shells and fields
 
-Moved word for word from `docs/DESIGN-SYSTEM.md` on 2026-12-08 (claude-kit R30), when that doc went back to rules and
-reasons under its size rule (kit frontend F108). It holds "Fluid shells" (the placeholder, the shell, a menu, the top layer, what closes one) and "Fields" (the box's row, its text layer, the size steps, the pills, the chip, the clear).
+Moved word for word from `docs/DESIGN-SYSTEM.md` on 2026-12-08 (kit:R30), when that doc went back to rules and
+reasons under its size rule (kit:F108). It holds "Fluid shells" (the placeholder, the shell, a menu, the top layer, what closes one) and "Fields" (the box's row, its text layer, the size steps, the pills, the chip, the clear).
 
 The rule is the one in `docs/DESIGN-SYSTEM.md`; this is its long form as written up to that day: each case, each
 measurement, what was tried and when. Read by search, by a section's name or a bold lead. A value written here is

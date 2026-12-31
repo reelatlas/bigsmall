@@ -1,6 +1,6 @@
 # Accuracy audit 1: every factor, formula, and rule that makes a number
 
-Done 2026-10-15. Asked for by Sean the same day ("verifying the accuracy of all equations and formulas", the fifty-sixth pass in docs/research/findings-0-first-pass.md), under ADR 0020: every factor checked on our own against the standard that defines it, wherever it was found. Two fixes shipped (`5203bb6`, `cfddbb3`), and Sean settled the two choices the same day (below).
+Done 2026-10-15. Asked for by Sean the same day (verifying the accuracy of all equations and formulas, the fifty-sixth pass in docs/research/findings-0-first-pass.md), under ADR 0020: every factor checked on our own against the standard that defines it, wherever it was found. Two fixes shipped (`5203bb6`, `cfddbb3`), and Sean settled the two choices the same day (below).
 
 ## Method
 

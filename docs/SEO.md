@@ -1,6 +1,6 @@
 # SEO: the contract every page meets, the conventions, and the plan
 
-v0.1, 2026-10-15. How bigsmall is found in search, kept true as pages, categories, and formulas are added (Sean, 2026-10-15: "conventions in place, so whatever we add is updated with the SEO strategy"). The research behind it is docs/research/seo-1.md; the phased plan is below and on the page published for Sean (CLAUDE.md, "Pick up here").
+v0.1, 2026-10-15. How bigsmall is found in search, kept true as pages, categories, and formulas are added (Sean, 2026-10-15: conventions in place, so whatever is added is updated with the SEO strategy). The research behind it is docs/research/seo-1.md; the phased plan is below and on the page published for Sean (CLAUDE.md, "Pick up here").
 
 ## 1. The contract
 

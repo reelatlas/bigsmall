@@ -11,7 +11,7 @@ is this part being old, not a bug. "Above" and "below" in the text are as the se
 `docs/DESIGN-SYSTEM.md` ▸ "Where each section went" maps every old heading to its part. What is learned later is added at
 the end of the part it belongs to, under a heading that starts with its day.
 
-<!-- word for word below this line: docs/DESIGN-SYSTEM.md at 97c7e35, lines 291-308 -->
+<!-- word for word below this line: docs/DESIGN-SYSTEM.md at fbfe967, lines 291-308 -->
 ### Links
 
 - A link is ink in the medium weight, underlined in the accent (`font-medium underline decoration-accent decoration-2 underline-offset-4`), and at least 44 px tall when it stands on its own line (`inline-flex min-h-11 items-center`): the `LINK` recipe. The accent passes 3:1 against the page in every theme, enough for an underline, but not the 4.5:1 text needs, so the words stay ink. The one today is the not-found page's way back.

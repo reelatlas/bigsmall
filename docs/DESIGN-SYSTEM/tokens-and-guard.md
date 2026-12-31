@@ -11,7 +11,7 @@ is this part being old, not a bug. "Above" and "below" in the text are as the se
 `docs/DESIGN-SYSTEM.md` ▸ "Where each section went" maps every old heading to its part. What is learned later is added at
 the end of the part it belongs to, under a heading that starts with its day.
 
-<!-- word for word below this line: docs/DESIGN-SYSTEM.md at 97c7e35, lines 2-98 -->
+<!-- word for word below this line: docs/DESIGN-SYSTEM.md at fbfe967, lines 2-98 -->
 
 Tokens, the Tailwind bridge, the patterns every control follows, and the component inventory. Behavior lives in docs/UX-SPEC.md; this file is how things look and are built.
 

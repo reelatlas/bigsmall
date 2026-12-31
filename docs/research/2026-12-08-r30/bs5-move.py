@@ -19,7 +19,7 @@ bullet under "Conventions". Those were read by eye.
 import subprocess
 import sys
 
-BASE = "c48d57f"
+BASE = "07a1ca9"
 RULES = "CLAUDE.md"
 HOME = "docs/ARCHITECTURE.md"
 FIRST = "Exceptions: the header menus"

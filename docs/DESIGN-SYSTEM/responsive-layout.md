@@ -11,7 +11,7 @@ is this part being old, not a bug. "Above" and "below" in the text are as the se
 `docs/DESIGN-SYSTEM.md` ▸ "Where each section went" maps every old heading to its part. What is learned later is added at
 the end of the part it belongs to, under a heading that starts with its day.
 
-<!-- word for word below this line: docs/DESIGN-SYSTEM.md at 97c7e35, lines 188-206 -->
+<!-- word for word below this line: docs/DESIGN-SYSTEM.md at fbfe967, lines 188-206 -->
 ### Responsive layout
 
 - **Decide by the box, not the layout.** Whether something fits is decided by measuring its own box (a field's number and chip, `useFieldFit`) or by its container's size (the header's menus, the start's tiles), never by which layout it is in, a breakpoint standing in for its width, or a count of characters, so one component reads right in a wide box and on a phone. Where the converter places its pieces lives in one place, as named class lists (`TABLE_GRID` and its cells in `TableLayout.tsx`), never inside a component.

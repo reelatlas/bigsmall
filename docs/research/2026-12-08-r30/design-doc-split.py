@@ -16,7 +16,7 @@ import os
 import subprocess
 import sys
 
-BASE = "97c7e35"                     # the last commit that holds the doc whole
+BASE = "fbfe967"                     # the last commit that holds the doc whole
 DOC = "docs/DESIGN-SYSTEM.md"
 FOLDER = "docs/DESIGN-SYSTEM"
 MARK = "<!-- word for word below this line: {doc} at {base}, lines {spans} -->"

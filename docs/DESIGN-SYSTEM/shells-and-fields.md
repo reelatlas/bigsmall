@@ -11,7 +11,7 @@ is this part being old, not a bug. "Above" and "below" in the text are as the se
 `docs/DESIGN-SYSTEM.md` ▸ "Where each section went" maps every old heading to its part. What is learned later is added at
 the end of the part it belongs to, under a heading that starts with its day.
 
-<!-- word for word below this line: docs/DESIGN-SYSTEM.md at 97c7e35, lines 207-236 -->
+<!-- word for word below this line: docs/DESIGN-SYSTEM.md at fbfe967, lines 207-236 -->
 ### Fluid shells
 
 A control that opens a list or panel keeps both in one shape, drawn over the page so nothing reflows. Its native semantics stay inside the shell (the theme menu is a `fieldset` of radios), because a native popup such as a `<select>`'s list is drawn by the OS, where no token reaches. Its recipes live in `src/lib/recipes.ts` and every instance builds from them:

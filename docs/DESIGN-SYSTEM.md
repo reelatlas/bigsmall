@@ -224,7 +224,7 @@ The steps are the "Add a component" recipe (docs/PLAYBOOK.md): check the invento
 
 ## Where each section went
 
-Every line of this doc as it stood at `97c7e35` is in one of these, byte for byte (`python3 -I docs/research/2026-12-08-r30/design-doc-split.py prove`):
+Every line of this doc as it stood at `fbfe967` is in one of these, byte for byte (`python3 -I docs/research/2026-12-08-r30/design-doc-split.py prove`):
 
 `tokens-and-guard.md` (Token layers to Token guard), `component-rules.md`, `recipes-edges-focus-states.md`, `motion-and-corners.md`, `responsive-layout.md`, `shells-and-fields.md` (Fluid shells, Fields), `lists.md`, `toolbar-settings-panels.md` (Icon buttons and the toolbar to Calculator), `links-cursors-copy.md`, `inventory.md`, `gallery-labs-brand-sketchbook.md` (The gallery to Adding a component).
 

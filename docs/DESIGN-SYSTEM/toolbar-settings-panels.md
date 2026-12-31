@@ -11,7 +11,7 @@ is this part being old, not a bug. "Above" and "below" in the text are as the se
 `docs/DESIGN-SYSTEM.md` ▸ "Where each section went" maps every old heading to its part. What is learned later is added at
 the end of the part it belongs to, under a heading that starts with its day.
 
-<!-- word for word below this line: docs/DESIGN-SYSTEM.md at 97c7e35, lines 253-290 -->
+<!-- word for word below this line: docs/DESIGN-SYSTEM.md at fbfe967, lines 253-290 -->
 ### Icon buttons and the toolbar
 
 - An icon-only action on the page is `Button variant="ghost" square` with an `aria-label`: undo, redo, clear all, the box's clear and a row's copy (also `nested`, inside the field or a row), Copy URL, and the shortcuts map at rest. One that can do nothing right now drops to 50 % opacity; in a toolbar it is `aria-disabled` rather than `disabled`, so it keeps its place in the toolbar's order.

@@ -1,5 +1,5 @@
 The browser suite on sean-m1, 2026-12-08 (claude-kit R30, my call 5): pnpm build && pnpm e2e:preview
-Tree: 9953756 and the --ignore-lock flag in playwright.preview.config.ts. Started 14:10 PST, 430 tests, 4 workers, 8.7 minutes.
+Tree: 7031461 and the --ignore-lock flag in playwright.preview.config.ts. Started 14:10 PST, 430 tests, 4 workers, 8.7 minutes.
 Load average when it ended (uptime, 14:19): 237.60 178.15 108.24, three other sessions working on this Mac.
 What follows is Playwright's own output from the first failure to its summary, as printed.
 

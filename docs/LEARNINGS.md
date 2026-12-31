@@ -1589,7 +1589,7 @@ Entries are cited by their titles, which stay as written; this index finds them.
 ## 2026-10-20 — Screenshots sent while a turn runs do not land as files
 
 **What happened.** Sean's first message's screenshots were saved in the session's images folder and copied into the sources; the screenshots in his later messages the same turn were shown in the conversation and never written to disk, so Converse's, Crocs', Skechers', Reebok's, Under Armour's, and On's could not be filed.
-**Rule.** When screenshots arrive mid-turn, say so at once, keep the pasted text as the source of record, name the screenshots as shown and not saved, and ask for a re-send at a turn's start if the files matter: re-sent that way, all 36 landed and were filed the same evening. A filing script numbers new files after the folder's existing ones, never from 01: the On folder held six from the manual capture, and the FAQ shot overwrote the first until git gave it back (`54be5b7`, mended in the next commit).
+**Rule.** When screenshots arrive mid-turn, say so at once, keep the pasted text as the source of record, name the screenshots as shown and not saved, and ask for a re-send at a turn's start if the files matter: re-sent that way, all 36 landed and were filed the same evening. A filing script numbers new files after the folder's existing ones, never from 01: the On folder held six from the manual capture, and the FAQ shot overwrote the first until git gave it back (`1b427d9`, mended in the next commit).
 
 **Promoted:** kit `skills/orchestrate/SKILL.md` ▸ "6. Fallbacks" (screenshots sent while a turn runs: ask at a turn's start, name where each is filed)
 
@@ -1730,7 +1730,7 @@ Audited: 2026-12-05, through "2026-10-21 — Vitest's project reporter swallows 
 
 **Promoted:** `.prettierignore` (the two entries, each with its reason); `docs/PLAYBOOK.md` ▸ "How the docs and skills evolve"; general, proposed for the kit's `skills/lessons/SKILL.md` §1 step 5, which says it for the copied gate step alone, and `practices/frontend-and-design-system.md` ▸ "The design-system doc" (refines F31: the inventory is named in a repo's format-ignore file), in the kit: kit:F31 (carried 2026-12-08, kit:R30).
 
-Tidied: 2026-12-08 at cf0e053, area docs (fixed 22: the design doc under its number, the inventory written from the code, 12 citations, 7 old rule numbers, 1 recipe pointer; for Sean 9; logged 2: R92, R93; the product's code since the last tidy not walked, R2 holds it)
+Tidied: 2026-12-08 at 6495189, area docs (fixed 22: the design doc under its number, the inventory written from the code, 12 citations, 7 old rule numbers, 1 recipe pointer; for Sean 9; logged 2: R92, R93; the product's code since the last tidy not walked, R2 holds it)
 
 ## 2026-12-08 — Astro 7 sends `astro preview` to the background in an AI agent's shell: Playwright reads its server as exiting early
 

@@ -11,7 +11,7 @@ is this part being old, not a bug. "Above" and "below" in the text are as the se
 `docs/DESIGN-SYSTEM.md` ▸ "Where each section went" maps every old heading to its part. What is learned later is added at
 the end of the part it belongs to, under a heading that starts with its day.
 
-<!-- word for word below this line: docs/DESIGN-SYSTEM.md at 97c7e35, lines 165-187 -->
+<!-- word for word below this line: docs/DESIGN-SYSTEM.md at fbfe967, lines 165-187 -->
 ### Motion
 
 - **The wordmark at play** is driven frame by frame from script, as the sketchbook's stepped changes are: frames come from `requestAnimationFrame` only while the heading (the name and its art) is hovered or a tap plays it, its pace comes from the pointer's speed, and it never starts under `prefers-reduced-motion`. Other motion is a CSS transition on the motion tokens, or, where a script must place it, an animation on the Web Animations API: the glide and the flash below, and the sketchbook.

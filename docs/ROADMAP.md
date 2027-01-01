@@ -2,14 +2,16 @@
 
 Owner: Sean. Started 2026-10-06. Goal: a static, client-side unit converter, one box and its table, launched on bigsmall.work with its pair pages.
 
+MVP: the converter as it is live, its shoe size and cooking facts researched again, every word reviewed, easy to use for everyone, and its first search pages up. An item tagged `mvp` is needed for it, `assess` is mine to judge first, and no tag means after it.
+
 The order work is taken in. An item keeps its id for good (`R1`, `R2`, …); a learning, a decision, a research pass, or a commit that comes from it names the id, so each can be found from the other. No dates ahead. An idea not chosen for the project yet is not here: it is on the project's card in idea-pad. Where things stand today is `CLAUDE.md` ▸ "Pick up here"; my notes and what changed for them are the findings log. What each item is and why is the project plan (`docs/PLAN.md`, its §2 and §13), which keeps its section numbers because 128 lines in the docs cite them; this file is the order and the status. Built 2026-12-05 from the repo's state of 2026-10-21, so an item may already be done: I check that when I am next in the project.
 
 ## Now
 
 In work this stretch; few enough to finish.
 
-- **R1 Shoe size strings and states**: every string of every Shoe size state, from the published inventory (`docs/research/strings-1.md`), my rewrite and then the words applied by key. Done when: my rewrite is applied by key, the tests pin the words, and the practices that carry over are confirmed (the doc's §6).
-- **R2 Tidy over the shoe stretch**: one tidy over the sources pass's build, the kids' charts, the range fix, and the strings, the category's close before the next area. With it, a test of about thirty lines in `apps/web/test/` that holds the code names the design doc gives in backticks to the code, so a renamed recipe fails the gate until the doc follows (my yes, 2026-12-08; `docs/research/2026-12-08-r30-level-with-kit.md`, my call 7). Done when: the tidy pass is in the findings log, its calls are put to me, and that test is in the gate.
+- **R1 Shoe size strings and states** `mvp`: every string of every Shoe size state, from the published inventory (`docs/research/strings-1.md`), my rewrite and then the words applied by key. Done when: my rewrite is applied by key, the tests pin the words, and the practices that carry over are confirmed (the doc's §6).
+- **R2 Tidy over the shoe stretch** `mvp`: one tidy over the sources pass's build, the kids' charts, the range fix, and the strings, the category's close before the next area. With it, a test of about thirty lines in `apps/web/test/` that holds the code names the design doc gives in backticks to the code, so a renamed recipe fails the gate until the doc follows (my yes, 2026-12-08; `docs/research/2026-12-08-r30-level-with-kit.md`, my call 7). Done when: the tidy pass is in the findings log, its calls are put to me, and that test is in the gate.
 
 ## Next
 
@@ -19,11 +21,17 @@ Ready to start, in order (`docs/research/demand-map-1.md` §5, the order after m
 - **R4 The five defined-fact categories**: Data rate, Frequency (rpm inside it), Density, Flow, and Acceleration (the demand map's decision 1). Done when: each is in core with every unit cited and its golden rows, and live.
 - **R5 Blood sugar**: glucose, then HbA1c, NGSP's equation held in one direction and the other derived. Done when: it is live with its units cited.
 - **R6 The start and the menu at 23**: the flat 23 with the folded sections (my yes, the ninety-seventh pass). Done when: built and tried by me on my phone.
-- **R7 The pair page template and the hubs**: one static page per popular unit pair, opening the converter on its pair, its description reviewed by me, the breadcrumb a quiet line on pair pages and hubs (`docs/SEO.md` §5). Done when: the template and the hubs are live on bigsmall.work and meet the SEO contract.
+- **R7 The pair page template and the hubs** `mvp`: one static page per popular unit pair, opening the converter on its pair, its description reviewed by me, the breadcrumb a quiet line on pair pages and hubs (`docs/SEO.md` §5). For the MVP, about ten popular pairs (my call, 2027-01-01); the rest are R8. Done when: the template and the hubs are live on bigsmall.work and meet the SEO contract.
 - **R8 The batch**: the batch in the demand map's order (§5), after the pair template. Done when: the batch the doc names is live.
 - **R9 The second accuracy audit**: every factor checked blind against its standard again, once the demand map's categories land. Done when: its record is written and every disagreement is settled.
 - **R10 Launch (M5)**: SEO pair pages, analytics, a PWA manifest and offline, the domain, Lighthouse gates passing; then, just before launch, the manual passes once (VoiceOver on my iPhone and NVDA from a checklist to write, the keyboard and zoom passes scripted, every string of every state read with me, the loading and failed lines first) and the full tidy. Done when: the Lighthouse gates pass, the manual passes are done, and v1 is on bigsmall.work.
 - **R90 The roadmap takes the name `docs/PLAN.md`**: in the other repos the roadmap is `docs/PLAN.md`; here that name is the project plan, cited by section number in 128 lines. One commit, when I am next in the project: `git mv docs/PLAN.md docs/PROJECT.md`, `git mv docs/ROADMAP.md docs/PLAN.md`, every `PLAN.md §` pointer rewritten to `PROJECT.md §` (`git grep -n 'PLAN\.md'`; the research files' claim tables included, `scripts/bundle-size.mjs`'s comment too), the Profile's `plan:` line back to `docs/PLAN.md`, `pnpm format && pnpm check`. Done when: the gate is green and `git grep 'ROADMAP.md'` finds nothing.
+- **R94 Shoe sizes researched again** `mvp` (my call, 2027-01-01): the shoe facts read again with the newer research method and wider sources, to see whether the logic is still sound. Done when: every scale and brand chart is confirmed, corrected, or marked as an estimate, in a research record of its own.
+- **R95 Cooking researched again** `mvp` (my call, 2027-01-01): the same pass over Cooking's ingredients and measures. Done when: every figure is confirmed, corrected, or marked as an estimate, in a research record of its own.
+- **R96 Values and units read together** `mvp` (my call, 2027-01-01): a row's value sits at the far left and its unit at the far right; try bringing them closer to the middle so they read as one. Done when: I have compared it with today's on my phone and on a desktop, and picked.
+- **R97 Every other word reviewed** `mvp` (my call, 2027-01-01): the strings outside Shoe size (R1), read with me. Done when: my words are applied and the tests hold them.
+- **R98 The About page tidied** `mvp` (my call, 2027-01-01). Done when: I have signed it off on my phone and on a desktop.
+- **R99 The accessibility checks** `mvp` (my call, 2027-01-01): the keyboard, zoom, contrast and screen reader passes of R10, taken before the rest of the launch. Done when: each pass is run and what it found is fixed.
 
 ## Later
 
